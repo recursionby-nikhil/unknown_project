@@ -9,4 +9,10 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.ts'
+export type * from './models/Event.ts'
+export type * from './models/EventRegistration.ts'
+export type * from './models/Squad.ts'
+export type * from './models/SquadMember.ts'
+export type * from './models/Session.ts'
+export type * from './models/VerificationToken.ts'
 export type * from './commonInputTypes.ts'

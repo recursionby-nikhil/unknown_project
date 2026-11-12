@@ -9,7 +9,57 @@
 * 🟢 You can import this file directly.
 */
 
+export const StudyYear = {
+  FIRST: 'FIRST',
+  SECOND: 'SECOND',
+  THIRD: 'THIRD',
+  FOURTH: 'FOURTH'
+} as const
+
+export type StudyYear = (typeof StudyYear)[keyof typeof StudyYear]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const EventStatus = {
+  DRAFT: 'DRAFT',
+  UPCOMING: 'UPCOMING',
+  LIVE: 'LIVE',
+  PAUSED: 'PAUSED',
+  COMPLETED: 'COMPLETED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
+
+
+export const ParticipationMode = {
+  SOLO: 'SOLO',
+  TEAM: 'TEAM'
+} as const
+
+export type ParticipationMode = (typeof ParticipationMode)[keyof typeof ParticipationMode]
+
+
+export const RegistrationStatus = {
+  ACTIVE: 'ACTIVE',
+  WITHDRAWN: 'WITHDRAWN',
+  DISQUALIFIED: 'DISQUALIFIED'
+} as const
+
+export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof RegistrationStatus]
+
+
+export const SquadStatus = {
+  FORMING: 'FORMING',
+  LOCKED: 'LOCKED',
+  DISBANDED: 'DISBANDED'
+} as const
+
+export type SquadStatus = (typeof SquadStatus)[keyof typeof SquadStatus]
+
+
+export const TokenPurpose = {
+  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
+  PASSWORD_RESET: 'PASSWORD_RESET'
+} as const
+
+export type TokenPurpose = (typeof TokenPurpose)[keyof typeof TokenPurpose]

@@ -1,0 +1,87 @@
+
+import { randomBytes, createHash } from 'node:crypto'
+import { prisma } from '../config/database.js'
+import { sendVerificationEmail } from '../config/email.js'
+
+const TOKEN_TTL_MS = 30 * 60 * 1000
+
+function hashToken(token) {
+  return createHash('sha256')
+    .update(token)
+    .digest('hex')
+}
+
+export async function issueVerificationToken(userId, email) {
+  const token = randomBytes(32).toString('base64url')
+  const tokenHash = hashToken(token)
+
+  const expiresAt = new Date(Date.now() + TOKEN_TTL_MS)
+
+  await prisma.$transaction(async (tx) => {
+    await tx.verificationToken.deleteMany({
+      where: {
+        userId,
+        purpose: 'EMAIL_VERIFICATION',
+        usedAt: null
+      }
+    })
+
+    await tx.verificationToken.create({
+      data: {
+        userId,
+        tokenHash,
+        purpose: 'EMAIL_VERIFICATION',
+        expiresAt
+      }
+    })
+  })
+
+  const baseUrl = process.env.APP_URL || 'http://localhost:4000'
+
+  const verificationUrl =
+    `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(token)}`
+
+  await sendVerificationEmail(email, verificationUrl)
+}
+
+export async function verifyEmailToken(token) {
+  const tokenHash = hashToken(token)
+  const now = new Date()
+
+  return prisma.$transaction(async (tx) => {
+    const record = await tx.verificationToken.findUnique({
+      where: { tokenHash }
+    })
+
+    if (
+      !record ||
+      record.purpose !== 'EMAIL_VERIFICATION' ||
+      record.usedAt ||
+      record.expiresAt <= now
+    ) {
+      return false
+    }
+
+    const claimed = await tx.verificationToken.updateMany({
+      where: {
+        id: record.id,
+        usedAt: null,
+        expiresAt: { gt: now }
+      },
+      data: {
+        usedAt: now
+      }
+    })
+
+    if (claimed.count !== 1) {
+      return false
+    }
+
+    await tx.user.update({
+      where: { id: record.userId },
+      data: { emailVerifiedAt: now }
+    })
+
+    return true
+  })
+}
