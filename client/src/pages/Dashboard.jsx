@@ -1,10 +1,10 @@
 
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../context/AuthContext'
 import api from '../lib/api'
-
-const EVENT_SLUG = 'project-unknown-2026'
+import { EVENT_SLUG, challengesPath } from '../lib/event'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -274,6 +274,21 @@ export default function Dashboard() {
               <p className="event-status">
                 STATUS: {registration.status}
               </p>
+            </div>
+
+            <div className="event-card">
+              <p className="eyebrow">CHALLENGE ACCESS</p>
+
+              <h3>MISSION ARCHIVE</h3>
+
+              <p>
+                Open the mission archive to access unlocked challenges,
+                recovered files, progressive hints and flag submission.
+              </p>
+
+              <Link className="secondary mission-link" to={challengesPath}>
+                OPEN MISSIONS
+              </Link>
             </div>
 
             <div className="event-card">

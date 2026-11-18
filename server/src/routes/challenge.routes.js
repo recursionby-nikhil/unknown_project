@@ -1,11 +1,35 @@
 
 import { Router } from 'express'
+import { z } from 'zod'
+import rateLimit from 'express-rate-limit'
+import { fileURLToPath } from 'node:url'
+
 import { prisma } from '../config/database.js'
 import { requireAuth } from '../middleware/auth.middleware.js'
 import { getParticipantChallenges } from '../services/challenge.service.js'
-import { fileURLToPath } from 'node:url'
+import { submitChallengeFlag } from '../services/challenge-submission.service.js'
+import {
+  getChallengeHints,
+  unlockChallengeHint
+} from '../services/challenge-hint.service.js'
 
 const router = Router()
+
+const submitSchema = z.object({
+  flag: z.string().trim().min(1).max(256)
+})
+
+// Flag submissions are rate limited per participant to blunt brute force.
+const submitLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  keyGenerator: req => req.user.id,
+  message: {
+    error: 'Too many flag submissions. Wait a minute and try again.'
+  }
+})
 
 const challengeFiles = {
   'challenge-1': {
@@ -30,6 +54,35 @@ function handleServiceError(error, res, next) {
     case 'PARTICIPATION_STATE_INVALID':
       return res.status(409).json({
     	error: 'Your participation status is inconsistent. Please contact the organizers.'
+      })
+
+    case 'PARTICIPATION_STATE_CHANGED':
+      return res.status(409).json({
+        error: 'Your team membership changed. Reload and try again.'
+      })
+
+    case 'CHALLENGE_NOT_FOUND':
+      return res.status(404).json({ error: 'Challenge not found' })
+
+    case 'CHALLENGE_MODE_UNAVAILABLE':
+      return res.status(403).json({
+        error: 'This challenge is not available in your participation mode'
+      })
+
+    case 'CHALLENGE_LOCKED':
+      return res.status(403).json({
+        error: 'Complete the previous challenges to unlock this one'
+      })
+
+    case 'INVALID_FLAG':
+      return res.status(400).json({ error: 'A valid flag is required' })
+
+    case 'HINT_NOT_FOUND':
+      return res.status(404).json({ error: 'Hint not found' })
+
+    case 'HINT_ORDER_VIOLATION':
+      return res.status(409).json({
+        error: 'Unlock the earlier hints for this challenge first'
       })
 
     default:
@@ -111,6 +164,7 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
     return res.json({
       challenge: {
         ...challenge,
+        hasFile: Boolean(challengeFiles[challenge.slug]),
         isSolved: challengeProgress.isSolved
       }
     })
@@ -119,6 +173,81 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
   }
 })
 
+
+// Submit a flag for an unlocked challenge
+router.post(
+  '/:slug/challenges/:challengeSlug/submit',
+  requireAuth,
+  submitLimiter,
+  async (req, res, next) => {
+    try {
+      const parsed = submitSchema.safeParse(req.body)
+
+      if (!parsed.success) {
+        return res.status(400).json({
+          error: 'A valid flag is required',
+          details: parsed.error.flatten().fieldErrors
+        })
+      }
+
+      const result = await submitChallengeFlag(
+        req.params.slug,
+        req.params.challengeSlug,
+        req.user.id,
+        parsed.data.flag
+      )
+
+      return res.json(result)
+    } catch (error) {
+      return handleServiceError(error, res, next)
+    }
+  }
+)
+
+// List hints. Locked hint content is never returned.
+router.get(
+  '/:slug/challenges/:challengeSlug/hints',
+  requireAuth,
+  async (req, res, next) => {
+    try {
+      const result = await getChallengeHints(
+        req.params.slug,
+        req.params.challengeSlug,
+        req.user.id
+      )
+
+      return res.json(result)
+    } catch (error) {
+      return handleServiceError(error, res, next)
+    }
+  }
+)
+
+// Unlock one hint, in order. Team unlocks are shared with current members.
+router.post(
+  '/:slug/challenges/:challengeSlug/hints/:hintId/unlock',
+  requireAuth,
+  async (req, res, next) => {
+    try {
+      const hintId = z.string().min(1).max(64).safeParse(req.params.hintId)
+
+      if (!hintId.success) {
+        return res.status(400).json({ error: 'Invalid hint id' })
+      }
+
+      const result = await unlockChallengeHint(
+        req.params.slug,
+        req.params.challengeSlug,
+        hintId.data,
+        req.user.id
+      )
+
+      return res.json(result)
+    } catch (error) {
+      return handleServiceError(error, res, next)
+    }
+  }
+)
 
 router.get(
   '/:slug/challenges/:challengeSlug/file',

@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "event": "node scripts/set-event-state.mjs",
+    "smoke:challenges": "node scripts/smoke-challenges.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

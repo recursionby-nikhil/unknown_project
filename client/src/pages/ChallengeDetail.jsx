@@ -1,0 +1,279 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, Download, FileText, LockKeyhole } from 'lucide-react'
+
+import Navbar from '../components/Navbar'
+import api from '../lib/api'
+import { EVENT_SLUG } from '../lib/event'
+
+export default function ChallengeDetail() {
+  const { slug = EVENT_SLUG, challengeSlug } = useParams()
+
+  const [challenge, setChallenge] = useState(null)
+  const [hints, setHints] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  const [flag, setFlag] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [result, setResult] = useState(null)
+
+  const [unlockingHintId, setUnlockingHintId] = useState(null)
+  const [hintError, setHintError] = useState('')
+
+  const challengeApiPath =
+    `/events/${slug}/challenges/${challengeSlug}`
+
+  const missionsPath = `/events/${slug}/challenges`
+
+  async function loadChallenge() {
+    setError('')
+
+    try {
+      const [challengeResponse, hintResponse] = await Promise.all([
+        api.get(challengeApiPath),
+        api.get(`${challengeApiPath}/hints`)
+      ])
+
+      setChallenge(challengeResponse.data.challenge)
+      setHints(hintResponse.data.hints)
+    } catch (err) {
+      setError(
+        err.response?.data?.error ||
+        'Unable to open this mission.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    setLoading(true)
+    setChallenge(null)
+    setHints([])
+    setResult(null)
+    setFlag('')
+    loadChallenge()
+  }, [slug, challengeSlug])
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setResult(null)
+    setSubmitting(true)
+
+    try {
+      const response = await api.post(`${challengeApiPath}/submit`, {
+        flag
+      })
+
+      setResult(response.data)
+
+      if (response.data.correct) {
+        setFlag('')
+        const refreshed = await api.get(challengeApiPath)
+        setChallenge(refreshed.data.challenge)
+      }
+    } catch (err) {
+      setResult({
+        correct: false,
+        message: err.response?.data?.error || 'Flag submission failed.'
+      })
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  async function handleUnlockHint(hintId) {
+    setHintError('')
+    setUnlockingHintId(hintId)
+
+    try {
+      await api.post(`${challengeApiPath}/hints/${hintId}/unlock`)
+
+      const hintResponse = await api.get(`${challengeApiPath}/hints`)
+      setHints(hintResponse.data.hints)
+    } catch (err) {
+      setHintError(
+        err.response?.data?.error || 'Unable to unlock this hint.'
+      )
+    } finally {
+      setUnlockingHintId(null)
+    }
+  }
+
+  return (
+    <main className="page">
+      <Navbar />
+
+      <section className="challenge-panel">
+        <Link className="back-link" to={missionsPath}>
+          <ArrowLeft size={14} /> ALL MISSIONS
+        </Link>
+
+        {loading && <p className="page-message">DECRYPTING MISSION FILE...</p>}
+
+        {!loading && error && (
+          <>
+            <p className="form-error">{error}</p>
+            <Link className="secondary" to={missionsPath}>
+              RETURN TO MISSIONS
+            </Link>
+          </>
+        )}
+
+        {!loading && !error && challenge && (
+          <>
+            <p className="eyebrow">
+              {challenge.category.toUpperCase()} //{' '}
+              {challenge.difficulty} // {challenge.points} PTS
+            </p>
+
+            <h2>{challenge.title}</h2>
+
+            <p className="event-status">
+              MODE: {challenge.mode} //{' '}
+              {challenge.isSolved ? 'STATUS: SOLVED' : 'STATUS: ACTIVE'}
+            </p>
+
+            <div className="event-card">
+              <p className="eyebrow">BRIEFING</p>
+
+              {challenge.description
+                .split('\n')
+                .filter(line => line.trim())
+                .map((line, index) => (
+                  <p key={index}>{line}</p>
+                ))}
+
+              {challenge.hasFile && (
+                <a
+                  className="secondary evidence-link"
+                  href={`/api${challengeApiPath}/file`}
+                >
+                  <Download size={14} /> RECOVERED FILE
+                </a>
+              )}
+            </div>
+
+            <div className="event-card">
+              <p className="eyebrow">FLAG SUBMISSION</p>
+
+              {challenge.isSolved ? (
+                <p className="form-success">
+                  MISSION COMPLETE. No further submission is required.
+                </p>
+              ) : (
+                <form onSubmit={handleSubmit} className="auth-form">
+                  <label>FLAG</label>
+
+                  <input
+                    value={flag}
+                    onChange={e => setFlag(e.target.value)}
+                    placeholder="Enter the recovered flag"
+                    maxLength={256}
+                    required
+                  />
+
+                  <button className="primary" disabled={submitting}>
+                    {submitting ? 'VERIFYING...' : 'SUBMIT FLAG'}
+                  </button>
+                </form>
+              )}
+
+              {result && (
+                <p
+                  className={
+                    result.correct && !result.alreadySolved
+                      ? 'form-success'
+                      : result.alreadySolved
+                        ? 'form-note'
+                        : 'form-error'
+                  }
+                >
+                  {result.message}
+                  {result.correct &&
+                    !result.alreadySolved &&
+                    typeof result.individualPointsAwarded === 'number' &&
+                    ` +${result.individualPointsAwarded} individual points, +${result.teamPointsAwarded} team points.`}
+
+                  {result.correct &&
+                    !result.alreadySolved &&
+                    typeof result.pointsAwarded === 'number' &&
+                    typeof result.individualPointsAwarded !== 'number' &&
+                    ` +${result.pointsAwarded} points.`}
+                </p>
+              )}
+            </div>
+
+            <div className="event-card">
+              <p className="eyebrow">PROGRESSIVE HINTS</p>
+
+              <p className="description">
+                Hints carry no score penalty. Unlock them one at a time.
+              </p>
+
+              {hintError && <p className="form-error">{hintError}</p>}
+
+              {hints.length === 0 && (
+                <p className="description">
+                  No hints have been released for this mission.
+                </p>
+              )}
+
+              <div className="hint-list">
+                {hints.map(hint => (
+                  <div
+                    key={hint.id}
+                    className={`hint-card ${
+                      hint.isUnlocked ? 'hint-unlocked' : ''
+                    }`}
+                  >
+                    <div className="hint-head">
+                      <span>HINT {hint.orderNumber}</span>
+
+                      <span
+                        className={
+                          hint.isUnlocked
+                            ? 'hint-state revealed'
+                            : 'hint-state'
+                        }
+                      >
+                        {hint.isUnlocked ? 'REVEALED' : 'SEALED'}
+                      </span>
+                    </div>
+
+                    {hint.isUnlocked && <p>{hint.content}</p>}
+
+                    {!hint.isUnlocked && hint.isNext && (
+                      <button
+                        className="secondary hint-button"
+                        onClick={() => handleUnlockHint(hint.id)}
+                        disabled={unlockingHintId === hint.id}
+                      >
+                        {unlockingHintId === hint.id
+                          ? 'UNLOCKING...'
+                          : `UNLOCK HINT ${hint.orderNumber}`}
+                      </button>
+                    )}
+
+                    {!hint.isUnlocked && !hint.isNext && (
+                      <p className="description">
+                        <LockKeyhole size={12} /> Unlock the earlier hint
+                        first.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="description challenge-note">
+              <FileText size={13} /> Flag submissions are rate limited and
+              every attempt is recorded against your participant record.
+            </p>
+          </>
+        )}
+      </section>
+    </main>
+  )
+}

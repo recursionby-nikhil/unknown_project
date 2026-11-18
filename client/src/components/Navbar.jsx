@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { Shield } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { challengesPath } from '../lib/event'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -22,6 +23,7 @@ export default function Navbar() {
         {user ? (
           <>
             <Link to="/dashboard">DASHBOARD</Link>
+            <Link to={challengesPath}>MISSIONS</Link>
             <button onClick={handleLogout}>LOG OUT</button>
           </>
         ) : (

@@ -7,6 +7,8 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import VerifyEmail from './pages/VerifyEmail'
 import Dashboard from './pages/Dashboard'
+import Challenges from './pages/Challenges'
+import ChallengeDetail from './pages/ChallengeDetail'
 
 export default function App() {
   return (
@@ -23,6 +25,24 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/events/:slug/challenges"
+            element={
+              <ProtectedRoute>
+                <Challenges />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/events/:slug/challenges/:challengeSlug"
+            element={
+              <ProtectedRoute>
+                <ChallengeDetail />
               </ProtectedRoute>
             }
           />
