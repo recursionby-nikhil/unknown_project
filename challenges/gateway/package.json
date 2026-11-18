@@ -1,0 +1,13 @@
+{
+  "name": "gateway",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mission 2 sandbox for PROJECT UNKNOWN. Zero dependencies.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

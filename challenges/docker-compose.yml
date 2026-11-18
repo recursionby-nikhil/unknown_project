@@ -1,0 +1,50 @@
+# Isolated challenge sandboxes for PROJECT UNKNOWN.
+#
+# Deliberately NOT part of the platform stack: no database, no platform
+# network, no application secrets. The only thing shared with the platform
+# is the flag, supplied through the environment.
+#
+#   FLAG_CHALLENGE_2='...' FLAG_CHALLENGE_3='...' docker compose up --build
+#
+services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # decoy entry point
+      - "2026:2026"   # archive node
+    environment:
+      ENTRY_PORT: "8080"
+      ARCHIVE_PORT: "2026"
+      FLAG_CHALLENGE_2: ${FLAG_CHALLENGE_2:?set FLAG_CHALLENGE_2 before starting}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - sandbox
+
+  northstar:
+    build: ./northstar
+    restart: unless-stopped
+    ports:
+      - "3000:3000"   # fictional archive site
+    environment:
+      NORTHSTAR_PORT: "3000"
+      FLAG_CHALLENGE_3: ${FLAG_CHALLENGE_3:?set FLAG_CHALLENGE_3 before starting}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - sandbox
+
+networks:
+  sandbox:
+    internal: true

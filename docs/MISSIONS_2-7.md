@@ -1,0 +1,513 @@
+# Missions 2–7 — Design Proposal
+
+> Status: **proposal for approval.** No challenge rows are created and no code is
+> changed until this is signed off.
+>
+> Companion to mission 1 (*The Forgotten Document*, `challenge-1`, 100 pts),
+> which already exists in the database as `DRAFT`.
+
+---
+
+## 1. Fixed constraints (from the platform, non-negotiable)
+
+These come from the schema and services, not from taste:
+
+| Constraint | Source | Effect on design |
+|---|---|---|
+| Max **3 hints** per challenge | `ChallengeHint_order_check` (`orderNumber BETWEEN 1 AND 3`) | Every mission gets exactly 3 hints. |
+| Main missions unlock **strictly sequentially** in `sortOrder` | `challenge.service.js` | Mission 2 is locked until mission 1 is solved, 3 until 2, etc. |
+| Optional challenges never block and are always visible | `challenge.service.js` | Side missions can be picked up at any time. |
+| A non-optional challenge that is `SOLO`-only blocks every team, and vice versa | same | **All main-chain missions must be `mode: BOTH`.** Mode-specific challenges may only be optional. |
+| Points must be positive; solves and rewards are immutable | DB checks, `challenge-submission.service.js` | No negative or penalty scoring; hints are free. |
+| Flags stored only as HMAC-SHA256; plaintext never persisted | `flag.util.js` | Organizers must keep the plaintext list safe; `FLAG_HMAC_SECRET` must not rotate. |
+| No real campus or third-party infrastructure | `AGENTS.md` | Missions 2–4 need project-owned sandbox services with explicit scope statements in the briefing. |
+
+**Current inconsistency to decide:** mission 1's flag is `i_use_arch_btw_2026` with no
+wrapper. Proposal: missions 2–7 use `PU{...}`; mission 1 is left untouched because
+its hash is already stored and its content is already promoted in the story.
+
+---
+
+## 2. Chain overview
+
+| # | Slug | Title | Category | Difficulty | Mode | Points | Optional |
+|---|---|---|---|---|---|---|---|
+| 1 | `challenge-1` | The Forgotten Document | Investigation | BEGINNER | BOTH | 100 | no |
+| 2 | `challenge-2` | The Hidden Gateway | Network Recon | BEGINNER | BOTH | 150 | no |
+| 3 | `challenge-3` | The Forgotten Directory | Web Recon | EASY | BOTH | 200 | no |
+| 4 | `challenge-4` | The Administrator | Authentication | MEDIUM | BOTH | 250 | no |
+| 5 | `challenge-5` | The Encrypted Transmission | Cryptography | EASY | BOTH | 200 | no |
+| 6 | `challenge-6` | The Missing Records | Forensics | MEDIUM | BOTH | 250 | no |
+| 7 | `challenge-7` | Final Transmission | Investigation | HARD | BOTH | 500 | no |
+
+Total main chain: **1650 points**.
+
+Two optional side missions are proposed in §10. They are not part of the chain and
+can be added later without affecting anything above.
+
+Suggested optional split once the chain works: keep one `TEAM`-only and one
+`SOLO`-only side mission, which is the only place mode-specific play is safe.
+
+---
+
+## 3. Mission 2 — The Hidden Gateway  *(implemented)*
+
+```yaml
+slug: challenge-2
+title: The Hidden Gateway
+category: Web Recon
+difficulty: BEGINNER
+mode: BOTH
+points: 150
+sortOrder: 2
+isOptional: false
+status: PUBLISHED
+```
+
+**Briefing** (seeded copy, `GATEWAY_URL` interpolated at seed time)
+
+> The document was not the only thing left behind.
+>
+> A backup gateway from the decommissioned archive service is still reachable.
+> It was never shut down properly, and it is not the entrance you want.
+>
+> Start here: `http://localhost:8080`
+>
+> The archive behind it was meant to be cleaned out. It was not. Records were
+> sealed, then forgotten, and the index no longer agrees with the storage.
+>
+> Your task: find a way into the archive node behind that gateway and recover the
+> sealed record.
+>
+> Scope: the gateway host only. Do not scan or attack any other system.
+
+**Mechanic**
+
+- Entry point on port `8080` is a decoy. It answers every path with exactly:
+  > You need to find another way to enter this challenge, the path leads to
+  > current year.
+- The archive node on port `2026` (the operation's year) answers on **any path**,
+  on purpose. Participants arrive by changing the port in the platform URL, so
+  `http://HOST:2026/events/.../challenge-2` must land on the index rather than a
+  404. Only the `archive` query parameter is read; the path is ignored.
+- The index lists records 001–003:
+  - `record001` — Access Log
+  - `record002` — System Note
+  - `record003` — Archive Index
+- Each record opens as `?archive=recordNNN` (relative link, so the current path is
+  kept).
+- `record004` — Final Transmission is not listed. It exists, and it holds the flag.
+- The index says "3 of 4 records available", and record 002 says the visible list
+  does not contain everything, so the missing id is inferable without being given.
+
+**Solve path**
+
+1. Open the advertised host on the entry port.
+2. Read the decoy literally: the path leads to the current year.
+3. Change the port to `2026`, keeping the rest of the URL.
+4. Open a listed record to learn the id format.
+5. Request `...challenge-2?archive=record004` and read the final transmission.
+
+**Hints** (seeded, no score penalty)
+
+1. `The front door is a decoy, and it tells you so. Read what it says very literally.`
+2. `Ports are numbers. The clue points at a year, and this operation has one.`
+3. `The archive is indexed by record id. Three records are listed; the index does not have to stop at three.`
+
+**Assets**: none on the platform side. The sandbox lives in `challenges/gateway`.
+
+**Infrastructure** (`challenges/docker-compose.yml`)
+
+- Zero-dependency Node HTTP service, two listeners, no filesystem or database.
+- Read-only container, all capabilities dropped, non-root, internal network.
+- Only the two published ports are reachable; nothing shared with the platform.
+- User input is used only as a lookup key and is never reflected, so the page
+  cannot be used for XSS. Unknown records return `404` without echoing the id;
+  non-GET methods return `405`.
+
+**Flag**: returned inside `record004`, supplied through `FLAG_CHALLENGE_2`.
+The plaintext is deliberately not recorded in this repository; only its HMAC is
+stored in the database. The same value must be set on the sandbox container and
+used when seeding, or the challenge becomes unsolvable.
+
+**Host link**: the briefing contains `GATEWAY_URL` (default
+`http://localhost:8080`), so the player has a clickable entry point. Re-seed with
+the real hostname once the sandbox is deployed.
+
+**Unlock behaviour**: non-optional and `sortOrder: 2`, so it stays **locked**
+until mission 1 is solved on the participant's own registration or team. It is
+seeded `PUBLISHED` alongside mission 1.
+
+## 4. Mission 3 — The Forgotten Directory  *(implemented)*
+
+```yaml
+slug: challenge-3
+title: The Forgotten Directory
+category: Web Recon
+difficulty: EASY
+mode: BOTH
+points: 200
+sortOrder: 3
+isOptional: false
+status: PUBLISHED
+```
+
+**Briefing** (seeded copy, `NORTHSTAR_URL` interpolated at seed time)
+
+> Northstar Records is still online.
+>
+> It presents itself as an ordinary digitised-document archive, and it does not
+> advertise that anything is hidden. Its robots.txt asks search engines to stay
+> out of a directory that was never properly deleted.
+>
+> Your task: find the directory the site asks crawlers to ignore, open it in a
+> normal browser, and read the record left inside.
+>
+> No special tools are required. A browser is enough.
+>
+> Start here: `http://localhost:3000`
+>
+> Scope: this site only. Do not scan or attack any other system.
+
+**Mechanic**
+
+- Fictional site `Northstar Records`: Home, About, Public Records. Realistic,
+  restrained archival styling; nothing advertises a puzzle.
+- `/robots.txt` is served as `text/plain` with `Disallow: /archive/` and
+  `Disallow: /archive/old-records/`, plus commented maintenance-note pointers.
+- `/archive/maintenance.txt` carries the maintenance note ("legacy records were
+  moved, not deleted") and is referenced from a comment in `robots.txt`.
+- `/archive/` exists as a page so the trail does not dead-end, but it does **not**
+  link to the hidden directory.
+- `/archive/old-records/` is a directory index listing three files with
+  descriptions and dates. It is not linked from the navigation.
+- `record_01.txt` (system documentation), `record_02.txt` (maintenance note),
+  `record_03.txt` (final operator record) are plain text.
+- `record_03.txt` ends with `FLAG 03: <flag>` and hands off to mission 4.
+- Trailing slash is optional: `/archive/old-records` and
+  `/archive/old-records/` serve the same page.
+
+**Solve path**
+
+1. Open the site from the briefing link.
+2. Request `/robots.txt`.
+3. Read the disallowed path `/archive/old-records/`.
+4. Open it directly in the browser.
+5. Open `record_03.txt` and read the flag.
+
+Browser only: no scanning, no devtools, no source inspection, no terminal.
+
+**Hints** (seeded, no score penalty)
+
+1. `Websites publish a small file that tells search-engine crawlers what they may read. It also lists the directories they should leave alone.`
+2. `Look for robots.txt at the root of the site: http://localhost:3000/robots.txt`
+3. `robots.txt names a directory under /archive/. Open that path directly in your browser and read the records inside.`
+
+Hints 2 and 3 interpolate `NORTHSTAR_URL`, so re-seed after the site gets a real
+hostname.
+
+**Assets**: none on the platform side. The site lives in `challenges/northstar`.
+
+**Infrastructure** (`challenges/docker-compose.yml`, service `northstar`)
+
+- Zero-dependency Node HTTP service serving a fixed in-memory route map. No
+  static-file handling, no filesystem access, so path traversal is structurally
+  impossible.
+- Read-only container, all capabilities dropped, non-root, internal network.
+- Unknown paths return a styled `404` that does not echo the requested path;
+  non-GET methods return `405`; query strings are ignored.
+- No database, no platform secrets, no outbound network.
+
+**Flag**: returned inside `record_03.txt`, supplied through `FLAG_CHALLENGE_3`.
+Only its HMAC is stored in the database. The same value must be set on the
+sandbox container and used when seeding, or the challenge becomes unsolvable.
+
+**Unlock behaviour**: non-optional and `sortOrder: 3`, so it stays **locked**
+until missions 1 and 2 are solved on the participant's own registration or team.
+
+## 5. Mission 4 — The Administrator
+
+```yaml
+slug: challenge-4
+title: The Administrator
+category: Authentication
+difficulty: MEDIUM
+mode: BOTH
+points: 250
+sortOrder: 4
+isOptional: false
+```
+
+**Briefing**
+
+> We recovered a guest login for an internal administration tool.
+>
+> The tool is deliberately broken. It was rebuilt for this investigation, it holds no
+> real records, and it is not connected to the event platform, its database, or any
+> account you use here. Attacking it is authorized.
+>
+> Your task: become an administrator on that tool and recover the flag from the admin
+> panel.
+>
+> Scope: `ADMIN_HOST` only. Guest credentials are supplied below.
+
+**Solve path**
+
+1. Log in as the provided guest account.
+2. Decode the JWT — it is signed, not encrypted; the role claim is readable.
+3. The HS256 secret is a single common word; recover it offline, or exploit the
+   `alg: none` handling.
+4. Forge a token with `role: admin` (or no signature) and open `/admin`.
+5. The admin panel returns the flag.
+
+**Hints**
+
+1. `The token is encoded, not encrypted. Read what is inside it.`
+2. `The signing secret is one common word. You can test candidates offline.`
+3. `Change the role claim and re-sign it — or try a token with no signature at all.`
+
+**Assets to produce**
+
+- Seeded fake users (guest + admin), fake records that are obviously fictional.
+- A clearly labelled banner: "Deliberately vulnerable sandbox — no real data".
+
+**Infrastructure (security critical)**
+
+- Its **own** container and its own throwaway SQLite/in-memory store.
+- **No** platform database credentials, no platform JWT secret, no SMTP, no shared
+  network with `postgres`.
+- Separate compose file from the platform; internet egress disabled.
+- Guest credentials are public by design; the admin account password is random and
+  never published.
+
+**Flag**: `PU{...}` in the admin panel. Env: `FLAG_CHALLENGE_4`.
+
+---
+
+## 6. Mission 5 — The Encrypted Transmission
+
+```yaml
+slug: challenge-5
+title: The Encrypted Transmission
+category: Cryptography
+difficulty: EASY
+mode: BOTH
+points: 200
+sortOrder: 5
+isOptional: false
+```
+
+**Briefing**
+
+> The intercept is short, and layered the way an amateur hides something: encoded,
+> then shifted, then mixed with a key it also carries.
+>
+> The first layer is not encryption at all. The last one is barely.
+>
+> Your task: peel the transmission and read the message. The flag is inside it.
+>
+> Recovered file: `transmission.txt`
+
+**Solve path**
+
+1. `transmission.txt` is Base64 → decode.
+2. The result is Caesar-shifted; brute force all 25 shifts.
+3. The plaintext carries a four-character XOR key in a header comment.
+4. XOR the remaining line with that key to reveal the flag.
+
+**Hints**
+
+1. `The file's first layer is encoding, not secrecy.`
+2. `Caesar was here. There are only twenty-five shifts to try.`
+3. `The XOR key is four characters long and is written in the file's header comment.`
+
+**Assets to produce**
+
+- `transmission.txt` (about 40 lines, generated by the authoring script from the
+  plaintext so the pipeline can hash consistently).
+
+**Infrastructure**: none. File download only.
+
+**Flag**: `PU{...}` inside the decoded text. Env: `FLAG_CHALLENGE_5`.
+
+---
+
+## 7. Mission 6 — The Missing Records
+
+```yaml
+slug: challenge-6
+title: The Missing Records
+category: Forensics
+difficulty: MEDIUM
+mode: BOTH
+points: 250
+sortOrder: 6
+isOptional: false
+```
+
+**Briefing**
+
+> One incident log survived the cleanup. It is incomplete, but it is honest.
+>
+> Between 02:00 and 03:00 something moved that should not have moved, and one line
+> was never written in plain text.
+>
+> Your task: reconstruct the timeline and identify the file that left the system.
+>
+> The flag is the exfiltrated file's name — no path, no extension — wrapped in
+> `PU{}`. For example, a file called `/exports/example.csv` would be `PU{example}`.
+>
+> Recovered file: `incident.log`
+
+**Solve path**
+
+1. Sort events by timestamp; notice the missing minutes and a login from an unusual
+   address.
+2. One audit line is Base64 rather than plaintext; decode it.
+3. The decoded line reads `UPLOAD target=/exports/q3_student_records.csv status=complete`.
+4. Submit `PU{q3_student_records}`.
+
+**Hints**
+
+1. `Sort by time first. The gap is the story.`
+2. `One audit line is Base64, not plaintext.`
+3. `The upload target names the file. Drop the path and the extension.`
+
+**Assets to produce**
+
+- `incident.log`, roughly 150–300 fictional lines, no real names, emails, IPs or
+  identifiers from campus systems.
+
+**Infrastructure**: none. File download only.
+
+**Flag**: `PU{...}` derived from the log. Env: `FLAG_CHALLENGE_6`.
+
+---
+
+## 8. Mission 7 — Final Transmission
+
+```yaml
+slug: challenge-7
+title: Final Transmission
+category: Investigation
+difficulty: HARD
+mode: BOTH
+points: 500
+sortOrder: 7
+isOptional: false
+```
+
+**Briefing**
+
+> Six fragments. One archive.
+>
+> Everything you recovered was a piece of the same key, and the archive will only
+> open when they are assembled in the order the investigation gave them to you.
+>
+> Assemble the six flags in mission order, join them with a single pipe character,
+> and take the SHA-256 fingerprint. The first sixteen hexadecimal characters,
+> lowercase, wrapped in `PU{}`, is the archive key.
+>
+> Nothing new is hidden here. Everything you need, you already have.
+
+**Solve path**
+
+1. Collect the six flags.
+2. Join in mission order with `|` between them.
+3. `printf '%s' "<joined>" | sha256sum`
+4. Take the first 16 hex characters, lowercase, wrap: `PU{<16 hex>}`.
+5. Submit.
+
+**Hints**
+
+1. `You need all six flags. There is no partial answer.`
+2. `Mission order, one pipe between each flag, no spaces.`
+3. `Only the first sixteen hex characters, lowercase, inside PU{}.`
+
+**Infrastructure**: none. The challenge exists only in the platform.
+
+**Flag**: **computed at seed time** from the six plaintext flags, so organizers never
+type it by hand and it cannot drift. Env: `FLAG_CHALLENGE_7` is not needed —
+the seeder derives it. (Requires the seeder change in §11.)
+
+**Why this rule:** it is objectively verifiable, needs no server-side plaintext
+storage (the value is hashed once at seed time like any other flag), and is
+reproducible if the flags ever change.
+
+### Alternative if you don't want hashing in the finale
+
+Join the *inner* text of the six flags with `-` and submit the concatenation wrapped
+in `PU{}`. Simpler to solve by hand, but the final flag becomes long and typo-prone.
+Recommendation: stay with the SHA-256 fingerprint.
+
+---
+
+## 9. Organizer checklist (what must exist before seeding)
+
+| Item | Format | Owner | Notes |
+|---|---|---|---|
+| Flag 2–6 | plaintext, no wrapper | organizers | Kept out of Git; entered as env vars. |
+| Flag 7 | derived | seeder | Rule above. |
+| `GATEWAY_URL` | host or IP in sandbox | organizers | `challenges/gateway`; default `http://localhost:8080`. |
+| `NORTHSTAR_URL` | host or IP in sandbox | organizers | `challenges/northstar`; default `http://localhost:3000`. |
+| `ADMIN_HOST` | host or IP in sandbox | organizers | Isolated container. |
+| Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
+| `transmission.txt` | text | content + script | Script can generate. |
+| `incident.log` | text | content | Fictional only. |
+| 3 hints × 7 missions | text | content | Missions 1–3 seeded; 4–7 drafted above. |
+
+**Scope wording:** every mission that involves a host must name it explicitly and
+state that nothing else is in scope. No mission may reference campus IP ranges,
+real domains, staff accounts or physical locations.
+
+---
+
+## 10. Optional side missions (later, not blocking)
+
+| Slug | Title | Mode | Points | Idea |
+|---|---|---|---|---|
+| `optional-1` | The Broken Signature | TEAM | 150 | Tamper with a signed download; flag in the rejected response. |
+| `optional-2` | Night Watch | SOLO | 100 | Timed: a rotating code in a page that changes every 90 seconds. |
+
+Kept out of the main chain because mode-specific challenges block the wrong
+participants if they are non-optional.
+
+---
+
+## 11. Platform work this design requires
+
+Before any mission can be published:
+
+1. **Generic evidence assets.** Replace the hardcoded allowlist in
+   `challenge.routes.js` with `uploads/challenges/<challenge-slug>/<file>` resolved
+   through a slug allowlist and path validation, so a challenge can have zero,
+   one or several files without code edits.
+2. **Repeatable seeder.** One script driven by a mission definition file that can
+   create *or update* a challenge, its hints and its assets, read flags from env,
+   and compute the finale flag. Replaces the one-shot
+   `create-challenge-1.js` pattern.
+3. **Asset generation.** Small generator for `transmission.txt` so the cipher layers
+   are reproducible.
+4. **Sandbox compose file** for missions 2–4, separate from the platform, with no
+   shared network and no database access.
+5. **Instructional copy check.** Briefings must be published with the scope warning
+   intact; the platform should not auto-strip it.
+
+---
+
+## 12. Approval needed on
+
+1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
+2. **Flag format** — decided: no wrapper, matching mission 1
+   (`i_use_arch_btw_2026`). A `PU{...}` wrapper would have been inconsistent.
+3. **Point values** — table in §2, total 1650.
+4. **Mission 4 as non-optional MEDIUM at 250** — it is the hardest gate in the chain;
+   confirm beginner participants are expected to get help or that it should drop to
+   EASY / 150.
+5. **Content ownership** — who writes `maintenance_notice.txt`, `incident.log` and
+   the recon site copy.
+6. **Sandbox hosts** — do they exist yet, or should the seeder ship placeholders in
+   `DRAFT` state?
+
+Once these are answered, the next step is the asset pipeline + seeder (§11), then the
+six drafts created as `DRAFT` with their flags, ready to publish.
