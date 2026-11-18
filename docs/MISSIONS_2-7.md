@@ -225,7 +225,7 @@ sandbox container and used when seeding, or the challenge becomes unsolvable.
 **Unlock behaviour**: non-optional and `sortOrder: 3`, so it stays **locked**
 until missions 1 and 2 are solved on the participant's own registration or team.
 
-## 5. Mission 4 — The Administrator
+## 5. Mission 4 — The Administrator  *(implemented, DRAFT)*
 
 ```yaml
 slug: challenge-4
@@ -236,53 +236,91 @@ mode: BOTH
 points: 250
 sortOrder: 4
 isOptional: false
+status: DRAFT
 ```
 
-**Briefing**
+Seeded as `DRAFT` on purpose: the flag below is provisional until the organizers
+confirm it. Publishing is a separate step.
 
-> We recovered a guest login for an internal administration tool.
+**Briefing** (seeded copy, `ADMIN_URL` interpolated at seed time)
+
+> RECOVERED SECURITY INCIDENT #004
 >
-> The tool is deliberately broken. It was rebuilt for this investigation, it holds no
-> real records, and it is not connected to the event platform, its database, or any
-> account you use here. Attacking it is authorized.
+> An old employee account was discovered with administrative privileges that were
+> never granted. The operator insisted the account had always been a normal user,
+> and the audit log agrees: no grant was ever recorded.
 >
-> Your task: become an administrator on that tool and recover the flag from the admin
-> panel.
+> A backup of the abandoned Northstar Records access portal is still online. It
+> has an ordinary account area and a restricted administrator section.
 >
-> Scope: `ADMIN_HOST` only. Guest credentials are supplied below.
+> Your task: sign in with the supplied guest account, work out how the portal
+> represents your session, and reach the administrator area.
+>
+> The portal is a deliberately broken rebuild, made only for this investigation.
+> It holds no real records and shares nothing with the PROJECT UNKNOWN platform.
+>
+> Start here: `http://localhost:4001`
+>
+> Guest credentials: `archive_operator` / `reading-room-2018`
+>
+> Scope: this portal only. Do not attack any other system.
+
+**Mechanic**
+
+- The portal represents the session as a JWT in an `HttpOnly` cookie
+  (`northstar_admin_session`), scoped to the sandbox host.
+- The dashboard shows the account, the role badge, the decoded header, payload and
+  signature, the raw token, and two tools:
+  - **Rebuild token** — edit the payload JSON; the token is re-encoded and the
+    existing signature segment is kept unchanged.
+  - **Restore session** — paste a token; the portal sets it as the session cookie.
+- The administrator route reads `payload.role` and **never verifies the
+  signature**.
+- `POST /session/restore` accepts any well-formed token, so a tampered or
+  unsigned token is accepted.
+- No developer tools and no external JWT sites are needed: the whole challenge
+  runs through normal page forms. The page has no JavaScript.
+
+**Planted vulnerabilities (do not fix)**
+
+1. `/admin` trusts the role claim without signature verification.
+2. `/session/restore` accepts any token that decodes to two JSON objects.
 
 **Solve path**
 
-1. Log in as the provided guest account.
-2. Decode the JWT — it is signed, not encrypted; the role claim is readable.
-3. The HS256 secret is a single common word; recover it offline, or exploit the
-   `alg: none` handling.
-4. Forge a token with `role: admin` (or no signature) and open `/admin`.
-5. The admin panel returns the flag.
+1. Open the portal from the briefing link.
+2. Sign in as the guest account.
+3. Read the session panel: the payload contains `"role": "user"`.
+4. Edit the payload to `"role": "admin"` and rebuild the token.
+5. Restore the rebuilt token, then open `/admin`.
 
-**Hints**
+**Hints** (seeded, no score penalty)
 
-1. `The token is encoded, not encrypted. Read what is inside it.`
-2. `The signing secret is one common word. You can test candidates offline.`
-3. `Change the role claim and re-sign it — or try a token with no signature at all.`
+1. `Your dashboard shows how your session is represented. Read the token it displays.`
+2. `The middle section of a token is readable JSON. Look for the field that describes what your account is allowed to do.`
+3. `This legacy build never verifies the signature, so a changed payload is still trusted. Rebuild the token with the administrator role and restore it.`
 
-**Assets to produce**
+**Assets**: none. The portal lives in `challenges/admin`.
 
-- Seeded fake users (guest + admin), fake records that are obviously fictional.
-- A clearly labelled banner: "Deliberately vulnerable sandbox — no real data".
+**Infrastructure** (`challenges/docker-compose.yml`, service `admin`)
 
-**Infrastructure (security critical)**
+- Zero-dependency Node service, port `4001`, all state in memory.
+- One guest account with a scrypt-hashed published password; one administrator
+  account whose password is random at startup and never revealed.
+- Read-only container, all capabilities dropped, non-root, internal network, no
+  database, no outbound network.
+- No platform cookie, secret or user table is read. In production the portal must
+  have its **own hostname**: cookies are scoped by host, not port, so sharing a
+  host would send the platform's `pu_session` cookie to the sandbox.
+- `SECURE_COOKIES=1` behind TLS.
 
-- Its **own** container and its own throwaway SQLite/in-memory store.
-- **No** platform database credentials, no platform JWT secret, no SMTP, no shared
-  network with `postgres`.
-- Separate compose file from the platform; internet egress disabled.
-- Guest credentials are public by design; the admin account password is random and
-  never published.
+**Flag**: revealed on `/admin`, supplied through `FLAG_CHALLENGE_4`. The current
+value is provisional (`the_signature_was_never_checked`) and is not written in
+this repository. Confirm it before publishing; after any participant solves, the
+flag must not change.
 
-**Flag**: `PU{...}` in the admin panel. Env: `FLAG_CHALLENGE_4`.
-
----
+**Unlock behaviour**: non-optional and `sortOrder: 4`, so it stays **locked**
+until missions 1–3 are solved on the participant's own registration or team.
 
 ## 6. Mission 5 — The Encrypted Transmission
 
@@ -450,7 +488,7 @@ Recommendation: stay with the SHA-256 fingerprint.
 | Flag 7 | derived | seeder | Rule above. |
 | `GATEWAY_URL` | host or IP in sandbox | organizers | `challenges/gateway`; default `http://localhost:8080`. |
 | `NORTHSTAR_URL` | host or IP in sandbox | organizers | `challenges/northstar`; default `http://localhost:3000`. |
-| `ADMIN_HOST` | host or IP in sandbox | organizers | Isolated container. |
+| `ADMIN_URL` | host or IP in sandbox | organizers | `challenges/admin`; default `http://localhost:4001`. |
 | Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
 | `transmission.txt` | text | content + script | Script can generate. |
 | `incident.log` | text | content | Fictional only. |
@@ -495,19 +533,18 @@ Before any mission can be published:
 
 ---
 
-## 12. Approval needed on
+## 12. Decisions still open
 
 1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
-2. **Flag format** — decided: no wrapper, matching mission 1
-   (`i_use_arch_btw_2026`). A `PU{...}` wrapper would have been inconsistent.
-3. **Point values** — table in §2, total 1650.
-4. **Mission 4 as non-optional MEDIUM at 250** — it is the hardest gate in the chain;
-   confirm beginner participants are expected to get help or that it should drop to
-   EASY / 150.
-5. **Content ownership** — who writes `maintenance_notice.txt`, `incident.log` and
-   the recon site copy.
-6. **Sandbox hosts** — do they exist yet, or should the seeder ship placeholders in
-   `DRAFT` state?
+2. **Point values** — table in §2, total 1650.
+3. **Flag 4 value** — the sandbox and the seeded hash currently use the
+   provisional `the_signature_was_never_checked`. Confirm or replace before
+   publishing; after a solve the flag must not change.
+4. **Content ownership for missions 5–6** — who writes `transmission.txt` and
+   `incident.log`.
+5. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
+   Re-seed with real URLs during the deployment pass (`docs/DEPLOYMENT.md`).
 
-Once these are answered, the next step is the asset pipeline + seeder (§11), then the
-six drafts created as `DRAFT` with their flags, ready to publish.
+**Decided:** flag format is unwrapped (§12.2 above), missions 2–4 are built,
+mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required),
+and every main-chain mission is `BOTH` and non-optional.
