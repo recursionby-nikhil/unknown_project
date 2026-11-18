@@ -76,3 +76,43 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type VerificationToken = Prisma.VerificationTokenModel
+/**
+ * Model TeamChange
+ * 
+ */
+export type TeamChange = Prisma.TeamChangeModel
+/**
+ * Model Challenge
+ * 
+ */
+export type Challenge = Prisma.ChallengeModel
+/**
+ * Model ChallengeSolve
+ * 
+ */
+export type ChallengeSolve = Prisma.ChallengeSolveModel
+/**
+ * Model ChallengeSubmission
+ * 
+ */
+export type ChallengeSubmission = Prisma.ChallengeSubmissionModel
+/**
+ * Model ChallengeHint
+ * 
+ */
+export type ChallengeHint = Prisma.ChallengeHintModel
+/**
+ * Model HintUnlock
+ * 
+ */
+export type HintUnlock = Prisma.HintUnlockModel
+/**
+ * Model TeamReward
+ * 
+ */
+export type TeamReward = Prisma.TeamRewardModel
+/**
+ * Model IndividualReward
+ * 
+ */
+export type IndividualReward = Prisma.IndividualRewardModel

@@ -63,3 +63,40 @@ export const TokenPurpose = {
 } as const
 
 export type TokenPurpose = (typeof TokenPurpose)[keyof typeof TokenPurpose]
+
+
+export const TeamChangeType = {
+  JOINED: 'JOINED',
+  LEFT: 'LEFT',
+  SWITCHED: 'SWITCHED'
+} as const
+
+export type TeamChangeType = (typeof TeamChangeType)[keyof typeof TeamChangeType]
+
+
+export const ChallengeMode = {
+  SOLO: 'SOLO',
+  TEAM: 'TEAM',
+  BOTH: 'BOTH'
+} as const
+
+export type ChallengeMode = (typeof ChallengeMode)[keyof typeof ChallengeMode]
+
+
+export const ChallengeStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ChallengeStatus = (typeof ChallengeStatus)[keyof typeof ChallengeStatus]
+
+
+export const ChallengeDifficulty = {
+  BEGINNER: 'BEGINNER',
+  EASY: 'EASY',
+  MEDIUM: 'MEDIUM',
+  HARD: 'HARD'
+} as const
+
+export type ChallengeDifficulty = (typeof ChallengeDifficulty)[keyof typeof ChallengeDifficulty]

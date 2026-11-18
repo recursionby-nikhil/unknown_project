@@ -162,3 +162,260 @@ footer {
   .meta { margin-top: 65px; }
   footer { line-height: 1.8; }
 }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a,
+.nav-links button {
+  color: var(--text, #e8e5df);
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-panel,
+.dashboard-panel {
+  width: min(100% - 40px, 520px);
+  margin: 90px auto;
+}
+
+.auth-panel h2,
+.dashboard-panel h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 18px 0;
+  letter-spacing: 1px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.auth-form label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 8px;
+  color: #b4aa98;
+}
+
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  color: #eee9df;
+  background: #151513;
+  border: 1px solid #39352e;
+  outline: none;
+  font: inherit;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #bd965b;
+}
+
+.auth-form .primary,
+.auth-panel > .primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin-top: 14px;
+  padding: 14px 20px;
+  color: #15120d;
+  background: #c49b5e;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin-top: 24px;
+  color: #aaa398;
+  font-size: 13px;
+}
+
+.auth-switch a,
+.auth-panel a:not(.primary) {
+  color: #d1a96c;
+}
+
+.form-error {
+  color: #e58b7e;
+  font-size: 13px;
+}
+
+.form-success {
+  color: #a7c99a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.page-message {
+  padding: 100px 24px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  color: #c49b5e;
+}
+
+.event-card {
+  margin-top: 30px;
+  padding: 24px;
+  border: 1px solid #39352e;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.event-card h3 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.event-card p {
+  line-height: 1.7;
+  color: #aaa398;
+}
+
+.event-status {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .auth-panel,
+  .dashboard-panel {
+    margin-top: 55px;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+  }
+}
+
+
+
+.form-success {
+  color: #8bc99a;
+  font-size: 0.9rem;
+  margin: 12px 0;
+}
+
+.team-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.team-actions h4,
+.event-card h4 {
+  color: #d5a64b;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.team-divider {
+  display: none;
+}
+
+.invite-box {
+  border: 1px solid rgba(213, 166, 75, 0.25);
+  padding: 16px;
+  margin: 22px 0;
+  background: rgba(213, 166, 75, 0.04);
+}
+
+.invite-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.invite-code code {
+  overflow-wrap: anywhere;
+  color: #e0bd78;
+  font-size: 1rem;
+}
+
+.secondary,
+.danger-button {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.secondary {
+  background: transparent;
+  color: #d5a64b;
+  border: 1px solid #d5a64b;
+}
+
+.danger-button {
+  background: transparent;
+  color: #e28c83;
+  border: 1px solid rgba(226, 140, 131, 0.5);
+  margin-top: 20px;
+}
+
+.team-members {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.team-member {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+}
+
+.team-member p {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+  .team-actions {
+    grid-template-columns: 1fr;
+  }
+}

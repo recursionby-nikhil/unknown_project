@@ -36,10 +36,15 @@ export async function issueVerificationToken(userId, email) {
     })
   })
 
-  const baseUrl = process.env.APP_URL || 'http://localhost:4000'
+  // const baseUrl = process.env.APP_URL || 'http://localhost:4000'
+
+  // const verificationUrl =
+  //   `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(token)}`
+
+  const frontendUrl = process.env.APP_URL || 'http://localhost:5173'
 
   const verificationUrl =
-    `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(token)}`
+  `${frontendUrl}/verify-email?token=${encodeURIComponent(token)}`
 
   await sendVerificationEmail(email, verificationUrl)
 }

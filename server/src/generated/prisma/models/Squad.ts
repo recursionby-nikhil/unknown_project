@@ -217,7 +217,11 @@ export type SquadWhereInput = {
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   creatorRegistration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
+  changesFrom?: Prisma.TeamChangeListRelationFilter
+  changesTo?: Prisma.TeamChangeListRelationFilter
+  challengeSolves?: Prisma.ChallengeSolveListRelationFilter
   members?: Prisma.SquadMemberListRelationFilter
+  challengeSubmissions?: Prisma.ChallengeSubmissionListRelationFilter
 }
 
 export type SquadOrderByWithRelationInput = {
@@ -233,7 +237,11 @@ export type SquadOrderByWithRelationInput = {
   event?: Prisma.EventOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   creatorRegistration?: Prisma.EventRegistrationOrderByWithRelationInput
+  changesFrom?: Prisma.TeamChangeOrderByRelationAggregateInput
+  changesTo?: Prisma.TeamChangeOrderByRelationAggregateInput
+  challengeSolves?: Prisma.ChallengeSolveOrderByRelationAggregateInput
   members?: Prisma.SquadMemberOrderByRelationAggregateInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionOrderByRelationAggregateInput
 }
 
 export type SquadWhereUniqueInput = Prisma.AtLeast<{
@@ -254,7 +262,11 @@ export type SquadWhereUniqueInput = Prisma.AtLeast<{
   event?: Prisma.XOR<Prisma.EventScalarRelationFilter, Prisma.EventWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   creatorRegistration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
+  changesFrom?: Prisma.TeamChangeListRelationFilter
+  changesTo?: Prisma.TeamChangeListRelationFilter
+  challengeSolves?: Prisma.ChallengeSolveListRelationFilter
   members?: Prisma.SquadMemberListRelationFilter
+  challengeSubmissions?: Prisma.ChallengeSubmissionListRelationFilter
 }, "id" | "inviteCode" | "eventId_name" | "id_eventId">
 
 export type SquadOrderByWithAggregationInput = {
@@ -297,7 +309,11 @@ export type SquadCreateInput = {
   event: Prisma.EventCreateNestedOneWithoutSquadsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
   creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUncheckedCreateInput = {
@@ -310,7 +326,11 @@ export type SquadUncheckedCreateInput = {
   createdByRegistrationId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUpdateInput = {
@@ -323,7 +343,11 @@ export type SquadUpdateInput = {
   event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
   creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateInput = {
@@ -336,7 +360,11 @@ export type SquadUncheckedUpdateInput = {
   createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadCreateManyInput = {
@@ -431,6 +459,11 @@ export type SquadMinOrderByAggregateInput = {
 export type SquadScalarRelationFilter = {
   is?: Prisma.SquadWhereInput
   isNot?: Prisma.SquadWhereInput
+}
+
+export type SquadNullableScalarRelationFilter = {
+  is?: Prisma.SquadWhereInput | null
+  isNot?: Prisma.SquadWhereInput | null
 }
 
 export type SquadCreateNestedManyWithoutCreatedByInput = {
@@ -577,6 +610,70 @@ export type SquadUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SquadUpdateToOneWithWhereWithoutMembersInput, Prisma.SquadUpdateWithoutMembersInput>, Prisma.SquadUncheckedUpdateWithoutMembersInput>
 }
 
+export type SquadCreateNestedOneWithoutChangesFromInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChangesFromInput, Prisma.SquadUncheckedCreateWithoutChangesFromInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChangesFromInput
+  connect?: Prisma.SquadWhereUniqueInput
+}
+
+export type SquadCreateNestedOneWithoutChangesToInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChangesToInput, Prisma.SquadUncheckedCreateWithoutChangesToInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChangesToInput
+  connect?: Prisma.SquadWhereUniqueInput
+}
+
+export type SquadUpdateOneWithoutChangesFromNestedInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChangesFromInput, Prisma.SquadUncheckedCreateWithoutChangesFromInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChangesFromInput
+  upsert?: Prisma.SquadUpsertWithoutChangesFromInput
+  disconnect?: Prisma.SquadWhereInput | boolean
+  delete?: Prisma.SquadWhereInput | boolean
+  connect?: Prisma.SquadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SquadUpdateToOneWithWhereWithoutChangesFromInput, Prisma.SquadUpdateWithoutChangesFromInput>, Prisma.SquadUncheckedUpdateWithoutChangesFromInput>
+}
+
+export type SquadUpdateOneWithoutChangesToNestedInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChangesToInput, Prisma.SquadUncheckedCreateWithoutChangesToInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChangesToInput
+  upsert?: Prisma.SquadUpsertWithoutChangesToInput
+  disconnect?: Prisma.SquadWhereInput | boolean
+  delete?: Prisma.SquadWhereInput | boolean
+  connect?: Prisma.SquadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SquadUpdateToOneWithWhereWithoutChangesToInput, Prisma.SquadUpdateWithoutChangesToInput>, Prisma.SquadUncheckedUpdateWithoutChangesToInput>
+}
+
+export type SquadCreateNestedOneWithoutChallengeSolvesInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSolvesInput, Prisma.SquadUncheckedCreateWithoutChallengeSolvesInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChallengeSolvesInput
+  connect?: Prisma.SquadWhereUniqueInput
+}
+
+export type SquadUpdateOneWithoutChallengeSolvesNestedInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSolvesInput, Prisma.SquadUncheckedCreateWithoutChallengeSolvesInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChallengeSolvesInput
+  upsert?: Prisma.SquadUpsertWithoutChallengeSolvesInput
+  disconnect?: Prisma.SquadWhereInput | boolean
+  delete?: Prisma.SquadWhereInput | boolean
+  connect?: Prisma.SquadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SquadUpdateToOneWithWhereWithoutChallengeSolvesInput, Prisma.SquadUpdateWithoutChallengeSolvesInput>, Prisma.SquadUncheckedUpdateWithoutChallengeSolvesInput>
+}
+
+export type SquadCreateNestedOneWithoutChallengeSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedCreateWithoutChallengeSubmissionsInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChallengeSubmissionsInput
+  connect?: Prisma.SquadWhereUniqueInput
+}
+
+export type SquadUpdateOneWithoutChallengeSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedCreateWithoutChallengeSubmissionsInput>
+  connectOrCreate?: Prisma.SquadCreateOrConnectWithoutChallengeSubmissionsInput
+  upsert?: Prisma.SquadUpsertWithoutChallengeSubmissionsInput
+  disconnect?: Prisma.SquadWhereInput | boolean
+  delete?: Prisma.SquadWhereInput | boolean
+  connect?: Prisma.SquadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SquadUpdateToOneWithWhereWithoutChallengeSubmissionsInput, Prisma.SquadUpdateWithoutChallengeSubmissionsInput>, Prisma.SquadUncheckedUpdateWithoutChallengeSubmissionsInput>
+}
+
 export type SquadCreateWithoutCreatedByInput = {
   id?: string
   name: string
@@ -586,7 +683,11 @@ export type SquadCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutSquadsInput
   creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUncheckedCreateWithoutCreatedByInput = {
@@ -598,7 +699,11 @@ export type SquadUncheckedCreateWithoutCreatedByInput = {
   createdByRegistrationId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
 }
 
 export type SquadCreateOrConnectWithoutCreatedByInput = {
@@ -651,7 +756,11 @@ export type SquadCreateWithoutEventInput = {
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
   creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUncheckedCreateWithoutEventInput = {
@@ -663,7 +772,11 @@ export type SquadUncheckedCreateWithoutEventInput = {
   createdByRegistrationId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
 }
 
 export type SquadCreateOrConnectWithoutEventInput = {
@@ -701,7 +814,11 @@ export type SquadCreateWithoutCreatorRegistrationInput = {
   updatedAt?: Date | string
   event: Prisma.EventCreateNestedOneWithoutSquadsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUncheckedCreateWithoutCreatorRegistrationInput = {
@@ -712,7 +829,11 @@ export type SquadUncheckedCreateWithoutCreatorRegistrationInput = {
   createdByUserId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
   members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
 }
 
 export type SquadCreateOrConnectWithoutCreatorRegistrationInput = {
@@ -751,6 +872,10 @@ export type SquadCreateWithoutMembersInput = {
   event: Prisma.EventCreateNestedOneWithoutSquadsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
   creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
 }
 
 export type SquadUncheckedCreateWithoutMembersInput = {
@@ -763,6 +888,10 @@ export type SquadUncheckedCreateWithoutMembersInput = {
   createdByRegistrationId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
 }
 
 export type SquadCreateOrConnectWithoutMembersInput = {
@@ -791,6 +920,10 @@ export type SquadUpdateWithoutMembersInput = {
   event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
   creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateWithoutMembersInput = {
@@ -803,6 +936,330 @@ export type SquadUncheckedUpdateWithoutMembersInput = {
   createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadCreateWithoutChangesFromInput = {
+  id?: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutSquadsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
+  creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
+}
+
+export type SquadUncheckedCreateWithoutChangesFromInput = {
+  id?: string
+  eventId: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdByUserId: string
+  createdByRegistrationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
+}
+
+export type SquadCreateOrConnectWithoutChangesFromInput = {
+  where: Prisma.SquadWhereUniqueInput
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChangesFromInput, Prisma.SquadUncheckedCreateWithoutChangesFromInput>
+}
+
+export type SquadCreateWithoutChangesToInput = {
+  id?: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutSquadsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
+  creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
+}
+
+export type SquadUncheckedCreateWithoutChangesToInput = {
+  id?: string
+  eventId: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdByUserId: string
+  createdByRegistrationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
+}
+
+export type SquadCreateOrConnectWithoutChangesToInput = {
+  where: Prisma.SquadWhereUniqueInput
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChangesToInput, Prisma.SquadUncheckedCreateWithoutChangesToInput>
+}
+
+export type SquadUpsertWithoutChangesFromInput = {
+  update: Prisma.XOR<Prisma.SquadUpdateWithoutChangesFromInput, Prisma.SquadUncheckedUpdateWithoutChangesFromInput>
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChangesFromInput, Prisma.SquadUncheckedCreateWithoutChangesFromInput>
+  where?: Prisma.SquadWhereInput
+}
+
+export type SquadUpdateToOneWithWhereWithoutChangesFromInput = {
+  where?: Prisma.SquadWhereInput
+  data: Prisma.XOR<Prisma.SquadUpdateWithoutChangesFromInput, Prisma.SquadUncheckedUpdateWithoutChangesFromInput>
+}
+
+export type SquadUpdateWithoutChangesFromInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadUncheckedUpdateWithoutChangesFromInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadUpsertWithoutChangesToInput = {
+  update: Prisma.XOR<Prisma.SquadUpdateWithoutChangesToInput, Prisma.SquadUncheckedUpdateWithoutChangesToInput>
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChangesToInput, Prisma.SquadUncheckedCreateWithoutChangesToInput>
+  where?: Prisma.SquadWhereInput
+}
+
+export type SquadUpdateToOneWithWhereWithoutChangesToInput = {
+  where?: Prisma.SquadWhereInput
+  data: Prisma.XOR<Prisma.SquadUpdateWithoutChangesToInput, Prisma.SquadUncheckedUpdateWithoutChangesToInput>
+}
+
+export type SquadUpdateWithoutChangesToInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadUncheckedUpdateWithoutChangesToInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadCreateWithoutChallengeSolvesInput = {
+  id?: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutSquadsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
+  creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionCreateNestedManyWithoutSquadInput
+}
+
+export type SquadUncheckedCreateWithoutChallengeSolvesInput = {
+  id?: string
+  eventId: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdByUserId: string
+  createdByRegistrationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput
+}
+
+export type SquadCreateOrConnectWithoutChallengeSolvesInput = {
+  where: Prisma.SquadWhereUniqueInput
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSolvesInput, Prisma.SquadUncheckedCreateWithoutChallengeSolvesInput>
+}
+
+export type SquadUpsertWithoutChallengeSolvesInput = {
+  update: Prisma.XOR<Prisma.SquadUpdateWithoutChallengeSolvesInput, Prisma.SquadUncheckedUpdateWithoutChallengeSolvesInput>
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSolvesInput, Prisma.SquadUncheckedCreateWithoutChallengeSolvesInput>
+  where?: Prisma.SquadWhereInput
+}
+
+export type SquadUpdateToOneWithWhereWithoutChallengeSolvesInput = {
+  where?: Prisma.SquadWhereInput
+  data: Prisma.XOR<Prisma.SquadUpdateWithoutChallengeSolvesInput, Prisma.SquadUncheckedUpdateWithoutChallengeSolvesInput>
+}
+
+export type SquadUpdateWithoutChallengeSolvesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadUncheckedUpdateWithoutChallengeSolvesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadCreateWithoutChallengeSubmissionsInput = {
+  id?: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  event: Prisma.EventCreateNestedOneWithoutSquadsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedSquadsInput
+  creatorRegistration: Prisma.EventRegistrationCreateNestedOneWithoutCreatedSquadsInput
+  changesFrom?: Prisma.TeamChangeCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberCreateNestedManyWithoutSquadInput
+}
+
+export type SquadUncheckedCreateWithoutChallengeSubmissionsInput = {
+  id?: string
+  eventId: string
+  name: string
+  inviteCode: string
+  status?: $Enums.SquadStatus
+  createdByUserId: string
+  createdByRegistrationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutFromSquadInput
+  changesTo?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutToSquadInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput
+  members?: Prisma.SquadMemberUncheckedCreateNestedManyWithoutSquadInput
+}
+
+export type SquadCreateOrConnectWithoutChallengeSubmissionsInput = {
+  where: Prisma.SquadWhereUniqueInput
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedCreateWithoutChallengeSubmissionsInput>
+}
+
+export type SquadUpsertWithoutChallengeSubmissionsInput = {
+  update: Prisma.XOR<Prisma.SquadUpdateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedUpdateWithoutChallengeSubmissionsInput>
+  create: Prisma.XOR<Prisma.SquadCreateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedCreateWithoutChallengeSubmissionsInput>
+  where?: Prisma.SquadWhereInput
+}
+
+export type SquadUpdateToOneWithWhereWithoutChallengeSubmissionsInput = {
+  where?: Prisma.SquadWhereInput
+  data: Prisma.XOR<Prisma.SquadUpdateWithoutChallengeSubmissionsInput, Prisma.SquadUncheckedUpdateWithoutChallengeSubmissionsInput>
+}
+
+export type SquadUpdateWithoutChallengeSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+}
+
+export type SquadUncheckedUpdateWithoutChallengeSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  eventId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  inviteCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSquadStatusFieldUpdateOperationsInput | $Enums.SquadStatus
+  createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
+  members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadCreateManyCreatedByInput = {
@@ -825,7 +1282,11 @@ export type SquadUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
   creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateWithoutCreatedByInput = {
@@ -837,7 +1298,11 @@ export type SquadUncheckedUpdateWithoutCreatedByInput = {
   createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateManyWithoutCreatedByInput = {
@@ -871,7 +1336,11 @@ export type SquadUpdateWithoutEventInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
   creatorRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateWithoutEventInput = {
@@ -883,7 +1352,11 @@ export type SquadUncheckedUpdateWithoutEventInput = {
   createdByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateManyWithoutEventInput = {
@@ -916,7 +1389,11 @@ export type SquadUpdateWithoutCreatorRegistrationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   event?: Prisma.EventUpdateOneRequiredWithoutSquadsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedSquadsNestedInput
+  changesFrom?: Prisma.TeamChangeUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateWithoutCreatorRegistrationInput = {
@@ -927,7 +1404,11 @@ export type SquadUncheckedUpdateWithoutCreatorRegistrationInput = {
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  changesFrom?: Prisma.TeamChangeUncheckedUpdateManyWithoutFromSquadNestedInput
+  changesTo?: Prisma.TeamChangeUncheckedUpdateManyWithoutToSquadNestedInput
+  challengeSolves?: Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput
   members?: Prisma.SquadMemberUncheckedUpdateManyWithoutSquadNestedInput
+  challengeSubmissions?: Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput
 }
 
 export type SquadUncheckedUpdateManyWithoutCreatorRegistrationInput = {
@@ -946,11 +1427,19 @@ export type SquadUncheckedUpdateManyWithoutCreatorRegistrationInput = {
  */
 
 export type SquadCountOutputType = {
+  changesFrom: number
+  changesTo: number
+  challengeSolves: number
   members: number
+  challengeSubmissions: number
 }
 
 export type SquadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  changesFrom?: boolean | SquadCountOutputTypeCountChangesFromArgs
+  changesTo?: boolean | SquadCountOutputTypeCountChangesToArgs
+  challengeSolves?: boolean | SquadCountOutputTypeCountChallengeSolvesArgs
   members?: boolean | SquadCountOutputTypeCountMembersArgs
+  challengeSubmissions?: boolean | SquadCountOutputTypeCountChallengeSubmissionsArgs
 }
 
 /**
@@ -966,8 +1455,36 @@ export type SquadCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * SquadCountOutputType without action
  */
+export type SquadCountOutputTypeCountChangesFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamChangeWhereInput
+}
+
+/**
+ * SquadCountOutputType without action
+ */
+export type SquadCountOutputTypeCountChangesToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeamChangeWhereInput
+}
+
+/**
+ * SquadCountOutputType without action
+ */
+export type SquadCountOutputTypeCountChallengeSolvesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChallengeSolveWhereInput
+}
+
+/**
+ * SquadCountOutputType without action
+ */
 export type SquadCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SquadMemberWhereInput
+}
+
+/**
+ * SquadCountOutputType without action
+ */
+export type SquadCountOutputTypeCountChallengeSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChallengeSubmissionWhereInput
 }
 
 
@@ -984,7 +1501,11 @@ export type SquadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   creatorRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  changesFrom?: boolean | Prisma.Squad$changesFromArgs<ExtArgs>
+  changesTo?: boolean | Prisma.Squad$changesToArgs<ExtArgs>
+  challengeSolves?: boolean | Prisma.Squad$challengeSolvesArgs<ExtArgs>
   members?: boolean | Prisma.Squad$membersArgs<ExtArgs>
+  challengeSubmissions?: boolean | Prisma.Squad$challengeSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.SquadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["squad"]>
 
@@ -1035,7 +1556,11 @@ export type SquadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   creatorRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  changesFrom?: boolean | Prisma.Squad$changesFromArgs<ExtArgs>
+  changesTo?: boolean | Prisma.Squad$changesToArgs<ExtArgs>
+  challengeSolves?: boolean | Prisma.Squad$challengeSolvesArgs<ExtArgs>
   members?: boolean | Prisma.Squad$membersArgs<ExtArgs>
+  challengeSubmissions?: boolean | Prisma.Squad$challengeSubmissionsArgs<ExtArgs>
   _count?: boolean | Prisma.SquadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SquadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1055,7 +1580,11 @@ export type $SquadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     event: Prisma.$EventPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     creatorRegistration: Prisma.$EventRegistrationPayload<ExtArgs>
+    changesFrom: Prisma.$TeamChangePayload<ExtArgs>[]
+    changesTo: Prisma.$TeamChangePayload<ExtArgs>[]
+    challengeSolves: Prisma.$ChallengeSolvePayload<ExtArgs>[]
     members: Prisma.$SquadMemberPayload<ExtArgs>[]
+    challengeSubmissions: Prisma.$ChallengeSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1464,7 +1993,11 @@ export interface Prisma__SquadClient<T, Null = never, ExtArgs extends runtime.Ty
   event<T extends Prisma.EventDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventDefaultArgs<ExtArgs>>): Prisma.Prisma__EventClient<runtime.Types.Result.GetResult<Prisma.$EventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   creatorRegistration<T extends Prisma.EventRegistrationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventRegistrationDefaultArgs<ExtArgs>>): Prisma.Prisma__EventRegistrationClient<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  changesFrom<T extends Prisma.Squad$changesFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Squad$changesFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  changesTo<T extends Prisma.Squad$changesToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Squad$changesToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challengeSolves<T extends Prisma.Squad$challengeSolvesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Squad$challengeSolvesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChallengeSolvePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.Squad$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Squad$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SquadMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challengeSubmissions<T extends Prisma.Squad$challengeSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Squad$challengeSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChallengeSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1904,6 +2437,78 @@ export type SquadDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Squad.changesFrom
+ */
+export type Squad$changesFromArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamChange
+   */
+  select?: Prisma.TeamChangeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamChange
+   */
+  omit?: Prisma.TeamChangeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamChangeInclude<ExtArgs> | null
+  where?: Prisma.TeamChangeWhereInput
+  orderBy?: Prisma.TeamChangeOrderByWithRelationInput | Prisma.TeamChangeOrderByWithRelationInput[]
+  cursor?: Prisma.TeamChangeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamChangeScalarFieldEnum | Prisma.TeamChangeScalarFieldEnum[]
+}
+
+/**
+ * Squad.changesTo
+ */
+export type Squad$changesToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeamChange
+   */
+  select?: Prisma.TeamChangeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeamChange
+   */
+  omit?: Prisma.TeamChangeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamChangeInclude<ExtArgs> | null
+  where?: Prisma.TeamChangeWhereInput
+  orderBy?: Prisma.TeamChangeOrderByWithRelationInput | Prisma.TeamChangeOrderByWithRelationInput[]
+  cursor?: Prisma.TeamChangeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeamChangeScalarFieldEnum | Prisma.TeamChangeScalarFieldEnum[]
+}
+
+/**
+ * Squad.challengeSolves
+ */
+export type Squad$challengeSolvesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChallengeSolve
+   */
+  select?: Prisma.ChallengeSolveSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChallengeSolve
+   */
+  omit?: Prisma.ChallengeSolveOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChallengeSolveInclude<ExtArgs> | null
+  where?: Prisma.ChallengeSolveWhereInput
+  orderBy?: Prisma.ChallengeSolveOrderByWithRelationInput | Prisma.ChallengeSolveOrderByWithRelationInput[]
+  cursor?: Prisma.ChallengeSolveWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChallengeSolveScalarFieldEnum | Prisma.ChallengeSolveScalarFieldEnum[]
+}
+
+/**
  * Squad.members
  */
 export type Squad$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1925,6 +2530,30 @@ export type Squad$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SquadMemberScalarFieldEnum | Prisma.SquadMemberScalarFieldEnum[]
+}
+
+/**
+ * Squad.challengeSubmissions
+ */
+export type Squad$challengeSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChallengeSubmission
+   */
+  select?: Prisma.ChallengeSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChallengeSubmission
+   */
+  omit?: Prisma.ChallengeSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChallengeSubmissionInclude<ExtArgs> | null
+  where?: Prisma.ChallengeSubmissionWhereInput
+  orderBy?: Prisma.ChallengeSubmissionOrderByWithRelationInput | Prisma.ChallengeSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.ChallengeSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChallengeSubmissionScalarFieldEnum | Prisma.ChallengeSubmissionScalarFieldEnum[]
 }
 
 /**

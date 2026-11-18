@@ -57,7 +57,15 @@ export const ModelName = {
   Squad: 'Squad',
   SquadMember: 'SquadMember',
   Session: 'Session',
-  VerificationToken: 'VerificationToken'
+  VerificationToken: 'VerificationToken',
+  TeamChange: 'TeamChange',
+  Challenge: 'Challenge',
+  ChallengeSolve: 'ChallengeSolve',
+  ChallengeSubmission: 'ChallengeSubmission',
+  ChallengeHint: 'ChallengeHint',
+  HintUnlock: 'HintUnlock',
+  TeamReward: 'TeamReward',
+  IndividualReward: 'IndividualReward'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -171,6 +179,115 @@ export const VerificationTokenScalarFieldEnum = {
 } as const
 
 export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
+
+
+export const TeamChangeScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  registrationId: 'registrationId',
+  fromSquadId: 'fromSquadId',
+  toSquadId: 'toSquadId',
+  type: 'type',
+  changedAt: 'changedAt'
+} as const
+
+export type TeamChangeScalarFieldEnum = (typeof TeamChangeScalarFieldEnum)[keyof typeof TeamChangeScalarFieldEnum]
+
+
+export const ChallengeScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  title: 'title',
+  slug: 'slug',
+  description: 'description',
+  category: 'category',
+  difficulty: 'difficulty',
+  mode: 'mode',
+  status: 'status',
+  isOptional: 'isOptional',
+  points: 'points',
+  sortOrder: 'sortOrder',
+  flagHash: 'flagHash',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ChallengeScalarFieldEnum = (typeof ChallengeScalarFieldEnum)[keyof typeof ChallengeScalarFieldEnum]
+
+
+export const ChallengeSolveScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  challengeId: 'challengeId',
+  soloRegistrationId: 'soloRegistrationId',
+  squadId: 'squadId',
+  submittedByRegistrationId: 'submittedByRegistrationId',
+  pointsAwarded: 'pointsAwarded',
+  solvedAt: 'solvedAt'
+} as const
+
+export type ChallengeSolveScalarFieldEnum = (typeof ChallengeSolveScalarFieldEnum)[keyof typeof ChallengeSolveScalarFieldEnum]
+
+
+export const ChallengeSubmissionScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  challengeId: 'challengeId',
+  registrationId: 'registrationId',
+  squadId: 'squadId',
+  submittedFlagHash: 'submittedFlagHash',
+  isCorrect: 'isCorrect',
+  attemptedAt: 'attemptedAt'
+} as const
+
+export type ChallengeSubmissionScalarFieldEnum = (typeof ChallengeSubmissionScalarFieldEnum)[keyof typeof ChallengeSubmissionScalarFieldEnum]
+
+
+export const ChallengeHintScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  challengeId: 'challengeId',
+  orderNumber: 'orderNumber',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type ChallengeHintScalarFieldEnum = (typeof ChallengeHintScalarFieldEnum)[keyof typeof ChallengeHintScalarFieldEnum]
+
+
+export const HintUnlockScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  hintId: 'hintId',
+  registrationId: 'registrationId',
+  unlockedAt: 'unlockedAt'
+} as const
+
+export type HintUnlockScalarFieldEnum = (typeof HintUnlockScalarFieldEnum)[keyof typeof HintUnlockScalarFieldEnum]
+
+
+export const TeamRewardScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  solveId: 'solveId',
+  points: 'points',
+  awardedAt: 'awardedAt'
+} as const
+
+export type TeamRewardScalarFieldEnum = (typeof TeamRewardScalarFieldEnum)[keyof typeof TeamRewardScalarFieldEnum]
+
+
+export const IndividualRewardScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  solveId: 'solveId',
+  registrationId: 'registrationId',
+  points: 'points',
+  awardedAt: 'awardedAt'
+} as const
+
+export type IndividualRewardScalarFieldEnum = (typeof IndividualRewardScalarFieldEnum)[keyof typeof IndividualRewardScalarFieldEnum]
 
 
 export const SortOrder = {
