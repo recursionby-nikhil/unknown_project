@@ -1,0 +1,87 @@
+# Deployment checklist (final pass)
+
+> **Status: deferred.** Everything below runs once, after missions 1–7 are built.
+> None of it blocks development, and none of it changes challenge logic — only
+> where the services live and what URL the briefings advertise.
+
+## 1. Per-challenge invariants (already true for 1–3)
+
+Every mission must satisfy these before it counts as built:
+
+- [ ] Sandbox in `challenges/<name>`, zero dependencies, in-memory routes only.
+- [ ] No filesystem, database or platform secret access.
+- [ ] Flag read from `FLAG_CHALLENGE_N`; only the HMAC is stored.
+- [ ] Seeded `PUBLISHED` with 3 hints and the correct `sortOrder`.
+- [ ] Chain test passes: locked before the previous mission, unlocked after.
+- [ ] Flag accepted end-to-end; a near-miss variant rejected.
+- [ ] `docs/MISSIONS_2-7.md` section matches what was built.
+- [ ] Committed.
+
+## 2. Hosting (once, at the end)
+
+- [ ] Choose hostnames for the sandboxes:
+  - gateway: `:8080` decoy + `:2026` archive
+  - northstar: `:3000` (or `443` behind a proxy)
+  - admin (mission 4): own container, never on the platform host
+- [ ] Build and start everything: `cd challenges && docker compose up --build`.
+  - [ ] Confirm read-only, `cap_drop: ALL`, non-root, internal network.
+  - [ ] Confirm only the published ports are reachable.
+- [ ] Put a TLS-terminating proxy in front if participants need `https://`.
+- [ ] Rate limit at the edge. The services deliberately do no throttling.
+- [ ] Keep sandboxes off the platform database host and off the platform network.
+
+## 3. Re-seed with real URLs
+
+Descriptions and hints are seeded text, so this is a re-run, not a code change:
+
+```bash
+cd server
+
+GATEWAY_URL='http://gateway.example.edu:8080' \
+FLAG_CHALLENGE_2='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-2.mjs --publish
+
+NORTHSTAR_URL='https://northstar.example.edu' \
+FLAG_CHALLENGE_3='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-3.mjs --publish
+```
+
+- [ ] Mission 2 briefing links to the decoy port, not the archive port.
+- [ ] Mission 3 briefing links to the site root.
+- [ ] Every hint that names a URL matches the deployed host.
+
+## 4. Verification on the real hosts
+
+- [ ] Create a throwaway participant; solve 1 → 7 in order.
+- [ ] Check each unlock happens only after the previous solve.
+- [ ] Check every flag in the briefings is the deployed one.
+- [ ] Check a wrong flag is rejected on every mission.
+- [ ] Remove the throwaway participant, solves and rewards.
+- [ ] Confirm no plaintext flag exists in the database or the repo.
+
+## 5. Launch state
+
+- [ ] `node scripts/set-event-state.mjs status` shows `LIVE`.
+- [ ] All seven challenges `PUBLISHED` with the intended points.
+- [ ] Leaderboards show no test data.
+- [ ] Reset progress only if this is still pre-launch:
+      `node scripts/set-event-state.mjs reset-progress --yes`.
+
+## Never do once participants have started
+
+- **Change a flag.** Solves and rewards are immutable; the stored hash is the only
+  answer the platform knows. Changing it makes an already-solved challenge
+  unsolvable and leaves the leaderboard inconsistent.
+- **Rotate `FLAG_HMAC_SECRET`.** Every stored flag hash becomes unverifiable.
+- **Delete a challenge that has solves** (the schema blocks it, but do not try).
+- **Re-point a briefing at a different host** without re-testing the solve path.
+
+## Current deferred items
+
+| Item | State |
+|---|---|
+| Gateway host | `http://localhost:8080` placeholder |
+| Northstar host | `http://localhost:3000` placeholder |
+| Container images | compose config validated; never built on this machine (Docker socket permission denied) |
+| TLS / rate limiting | not implemented, documented in `challenges/README.md` |
+| Mission 4–7 hosts | not chosen yet |
