@@ -401,7 +401,7 @@ HMAC is stored; the plaintext is not in this repository or the database.
 **Unlock behaviour**: non-optional and `sortOrder: 5`, so it stays **locked**
 until missions 1–4 are solved on the participant's own registration or team.
 
-## 7. Mission 6 — The Missing Records
+## 7. Mission 6 — The Missing Records  *(implemented)*
 
 ```yaml
 slug: challenge-6
@@ -409,49 +409,79 @@ title: The Missing Records
 category: Forensics
 difficulty: MEDIUM
 mode: BOTH
-points: 250
+points: 350
 sortOrder: 6
 isOptional: false
+status: PUBLISHED
 ```
 
-**Briefing**
+**Briefing** (seeded copy)
 
+> NORTHSTAR RECORDS — RECOVERED INCIDENT LOG
+> 17 APRIL 2018
+>
 > One incident log survived the cleanup. It is incomplete, but it is honest.
 >
-> Between 02:00 and 03:00 something moved that should not have moved, and one line
-> was never written in plain text.
+> Between 02:00 and 03:00 something moved that should not have moved, and one
+> audit line was never written in plain text.
 >
-> Your task: reconstruct the timeline and identify the file that left the system.
+> Your task: reconstruct the timeline, find the export that did not belong, and
+> identify the file that left the system.
 >
-> The flag is the exfiltrated file's name — no path, no extension — wrapped in
-> `PU{}`. For example, a file called `/exports/example.csv` would be `PU{example}`.
+> The flag is that file's name: drop the directory and the extension. A file at
+> `/exports/example.csv` would be `example`.
 >
 > Recovered file: `incident.log`
+>
+> The reference sheet from transmission 05 still applies. No decoder is provided.
+
+**The log** (`challenges/assets/challenge-6/incident.log`, 95 lines)
+
+- Archive node `northstar-archive-01`, 17 April 2018, 01:41–03:12 UTC — the same
+  night as transmission 05.
+- Routine maintenance and a normal `monthly_rollup.csv` export establish a baseline.
+- At 02:03 `reading_room` opens a session from `10.44.9.17`, outside the archive
+  network. It reads `export_02.tmp`, queues an unapproved export, and leaves.
+- A failed log rotation loses 02:12–02:31. The header says so, and the log resumes
+  with an integrity check that reports `export_02.tmp` missing.
+- A write-buffer fragment is appended at the end, out of order. It contains the
+  only audit line written as Base64 instead of plain text.
 
 **Solve path**
 
-1. Sort events by timestamp; notice the missing minutes and a login from an unusual
-   address.
-2. One audit line is Base64 rather than plaintext; decode it.
-3. The decoded line reads `UPLOAD target=/exports/q3_student_records.csv status=complete`.
-4. Submit `PU{q3_student_records}`.
+1. Sort by time and follow `export_02.tmp`: read → queued without approval →
+   staged → missing → deleted.
+2. The appended buffer holds the upload record:
+   ```
+   payload=VVBMT0FEIHRhcmdldD0vZXhwb3J0cy9xM19zdHVkZW50X3JlY29yZHMuY3N2IHN0YXR1cz1jb21wbGV0ZQ==
+   ```
+3. Decode it (Base64, as in mission 5):
+   `UPLOAD target=/exports/q3_student_records.csv status=complete`
+4. Drop `/exports/` and `.csv`; submit `q3_student_records`.
 
-**Hints**
+The real filename appears nowhere else in the log. The staging name (`export_02`)
+is a deliberate near-miss and is rejected.
+
+**Hints** (seeded, free, unlocked in order)
 
 1. `Sort by time first. The gap is the story.`
-2. `One audit line is Base64, not plaintext.`
-3. `The upload target names the file. Drop the path and the extension.`
+2. `One audit line carries a payload= value instead of readable fields. It is Base64, and an account opens the session from outside the archive network.`
+3. `The decoded upload names its target. Drop the directory and the extension: that name is the flag.`
 
-**Assets to produce**
+**Assets**
 
-- `incident.log`, roughly 150–300 fictional lines, no real names, emails, IPs or
-  identifiers from campus systems.
+| File | Lines | Purpose |
+|---|---|---|
+| `challenges/assets/challenge-6/incident.log` | 95 | Partial log with the encoded upload record. |
 
-**Infrastructure**: none. File download only.
+**Infrastructure**: none. The log is served by the same unlock-gated asset route
+as mission 5.
 
-**Flag**: `PU{...}` derived from the log. Env: `FLAG_CHALLENGE_6`.
+**Flag**: `q3_student_records`, supplied through `FLAG_CHALLENGE_6`. Only its HMAC
+is stored; the plaintext is not in this repository or the database.
 
----
+**Unlock behaviour**: non-optional and `sortOrder: 6`, so it stays **locked**
+until missions 1–5 are solved on the participant's own registration or team.
 
 ## 8. Mission 7 — Final Transmission
 
@@ -523,8 +553,8 @@ Recommendation: stay with the SHA-256 fingerprint.
 | Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
 | `transmission_05.txt` | text, 1 line | built | `challenges/assets/challenge-5/`. |
 | `reference_05.txt` | text, 101 lines | built | Base64/ASCII/rotation worksheet. |
-| `incident.log` | text | content | Mission 6; fictional only. |
-| 3 hints × 7 missions | text | content | Missions 1–5 seeded; 6–7 drafted above. |
+| `incident.log` | text, 95 lines | built | `challenges/assets/challenge-6/`; fictional only. |
+| 3 hints × 7 missions | text | content | Missions 1–6 seeded; mission 7 drafted above. |
 
 **Scope wording:** every mission that involves a host must name it explicitly and
 state that nothing else is in scope. No mission may reference campus IP ranges,
@@ -567,13 +597,13 @@ Before any mission can be published:
 ## 12. Decisions still open
 
 1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
-2. **Mission 6 content** — who writes `incident.log`, and which log entries point
-   at the deleted records.
-3. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
+   Flag 7 is derived from flags 1–6 at seed time; only its HMAC is stored.
+2. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
    Re-seed with real URLs during the deployment pass (`docs/DEPLOYMENT.md`).
 
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
-ladder (100/150/200/250/300/350/400 = 1750); missions 2–5 are built and published;
+ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;
 mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
-mission 5 is BEGINNER at 300 with three free hints and a printable worksheet; and
-every main-chain mission is `BOTH` and non-optional.
+mission 5 is BEGINNER at 300 with three free hints and a printable worksheet;
+mission 6 is MEDIUM at 350 with a single recoverable log; and every main-chain
+mission is `BOTH` and non-optional.

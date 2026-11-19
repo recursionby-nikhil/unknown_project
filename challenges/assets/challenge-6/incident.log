@@ -1,0 +1,95 @@
+NORTHSTAR RECORDS — ARCHIVE NODE
+INCIDENT LOG / PARTIAL RECOVERY
+==================================================================
+Host      : northstar-archive-01
+Log file  : /var/log/archive/incident-20180417.log
+Timezone  : UTC
+Recovered : 17 April 2018, 01:41–03:12
+Missing   : 02:12–02:31 (failed rotation, segment not written)
+Note      : a write-buffer fragment was appended after recovery.
+            Its order is not guaranteed.
+==================================================================
+
+2018-04-17T01:41:07Z system   BOOT kernel=4.9.0-archive node=northstar-archive-01
+2018-04-17T01:41:09Z system   MOUNT /var/archive status=ok fs=ext4
+2018-04-17T01:41:12Z index    OPEN shard=q1_2018 docs=48122 status=ok
+2018-04-17T01:42:30Z maintenance TASK start job=nightly_verify source=10.44.2.10
+2018-04-17T01:44:02Z maintenance VERIFY shard=q1_2018 result=ok
+2018-04-17T01:47:19Z auth     SESSION OPEN user=archive_operator source=10.44.2.18 method=password
+2018-04-17T01:47:22Z http     GET /records/q1/2018/rollup status=200 bytes=18422
+2018-04-17T01:48:11Z archive  READ path=/var/archive/records/2018/q1/rollup.pdf status=ok
+2018-04-17T01:49:03Z index    QUERY term="enrolment" results=214 duration=38ms
+2018-04-17T01:50:40Z audit    EXPORT user=archive_operator target=/exports/monthly_rollup.csv status=queued
+2018-04-17T01:52:14Z audit    UPLOAD target=/exports/monthly_rollup.csv status=complete user=archive_operator
+2018-04-17T01:52:15Z archive  CHECKSUM path=/exports/monthly_rollup.csv algo=sha256 result=match
+2018-04-17T01:53:02Z auth     SESSION CLOSE user=archive_operator duration=345s
+2018-04-17T01:53:30Z maintenance TASK end job=nightly_verify result=ok
+2018-04-17T01:58:44Z system   HEARTBEAT node=northstar-archive-01 status=ok load=0.12
+2018-04-17T02:00:01Z system   CRON start job=log_rotate target=incident-20180417.log
+2018-04-17T02:00:02Z system   CRON log_rotate status=deferred reason=open_handle
+2018-04-17T02:03:19Z auth     SESSION OPEN user=reading_room source=10.44.9.17 method=token
+2018-04-17T02:03:20Z auth     NOTE source_outside_local_range=10.44.9.17 session=reading_room
+2018-04-17T02:03:52Z http     GET /records/q3/2018/ index status=200 bytes=9214
+2018-04-17T02:04:07Z index    QUERY term="enrolment" shard=q3_2018 results=1187 duration=41ms
+2018-04-17T02:04:09Z index    QUERY term="archive" shard=q3_2018 results=1187 duration=37ms
+2018-04-17T02:04:11Z index    QUERY term="manifest" shard=q3_2018 results=1187 duration=35ms
+2018-04-17T02:05:40Z http     GET /records/q3/2018/manifest status=200 bytes=2048
+2018-04-17T02:05:41Z archive  READ path=/var/archive/records/2018/q3/manifest.idx status=ok
+2018-04-17T02:06:02Z archive  OPEN path=/var/archive/staging/export_02.tmp mode=read
+2018-04-17T02:06:03Z archive  READ path=/var/archive/staging/export_02.tmp bytes=208844
+2018-04-17T02:06:04Z archive  CLOSE path=/var/archive/staging/export_02.tmp status=ok
+2018-04-17T02:06:12Z archive  OPEN path=/var/archive/staging/export_03.tmp mode=read
+2018-04-17T02:06:13Z archive  CLOSE path=/var/archive/staging/export_03.tmp status=ok
+2018-04-17T02:06:44Z index    QUERY term="export_02" shard=staging results=1 duration=12ms
+2018-04-17T02:07:15Z http     GET /records/q3/2018/staging/export_02.tmp status=403 reason=export_only
+2018-04-17T02:07:16Z http     GET /records/q3/2018/staging/export_03.tmp status=403 reason=export_only
+2018-04-17T02:08:02Z audit    EXPORT user=reading_room job=export-2 status=queued
+2018-04-17T02:08:03Z audit    NOTE export approval missing ticket=null operator=null
+2018-04-17T02:09:41Z http     POST /exports/submit parts=1 status=202 bytes=0
+2018-04-17T02:09:42Z system   QUEUE depth=1 worker=export-2 status=busy
+2018-04-17T02:10:18Z archive  STAGE path=/var/archive/staging/export_02.tmp state=locked
+2018-04-17T02:10:19Z archive  STAGE path=/var/archive/staging/export_03.tmp state=unchanged
+2018-04-17T02:11:02Z system   QUEUE worker=export-2 state=running
+2018-04-17T02:11:40Z system   QUEUE worker=export-2 state=draining
+2018-04-17T02:11:59Z http     POST /exports/submit status=200 note=buffer_flush_pending
+2018-04-17T02:12:03Z auth     SESSION CLOSE user=reading_room duration=524s
+2018-04-17T02:12:04Z system   FLUSH buffer=audit status=pending bytes=196
+2018-04-17T02:12:05Z system   LOG_SEGMENT end=02:12:05 reason=rotation_started
+2018-04-17T02:31:10Z system   LOG_SEGMENT start=02:31:10 status=recovered gap=02:12-02:31 incomplete
+2018-04-17T02:31:11Z system   NOTE missing segment not recoverable target=incident-20180417.log
+2018-04-17T02:31:42Z maintenance TASK start job=integrity_check source=10.44.2.10
+2018-04-17T02:31:44Z maintenance VERIFY path=/var/archive/staging/export_02.tmp result=MISSING
+2018-04-17T02:31:45Z maintenance VERIFY path=/var/archive/staging/export_03.tmp result=ok
+2018-04-17T02:31:46Z maintenance VERIFY path=/var/archive/records/2018/q3/manifest.idx result=ok
+2018-04-17T02:31:47Z maintenance TASK end job=integrity_check result=anomaly count=1
+2018-04-17T02:32:02Z audit    DELETE target=/var/archive/staging/export_02.tmp status=complete user=system
+2018-04-17T02:32:03Z audit    NOTE delete_reason=cleanup_after_export ticket=null
+2018-04-17T02:32:40Z archive  CHECKSUM path=/var/archive/staging/export_03.tmp algo=sha256 result=match
+2018-04-17T02:33:11Z index    REBUILD shard=staging result=ok docs=2
+2018-04-17T02:34:02Z maintenance TASK start job=log_index source=10.44.2.10
+2018-04-17T02:34:31Z maintenance TASK end job=log_index result=ok
+2018-04-17T02:47:18Z system   HEARTBEAT node=northstar-archive-01 status=ok load=0.21
+2018-04-17T02:58:03Z backup   SNAPSHOT start target=/var/archive status=running
+2018-04-17T02:59:44Z backup   SNAPSHOT end target=/var/archive status=ok bytes=19488122
+2018-04-17T03:00:00Z system   CRON start job=log_rotate target=incident-20180417.log
+2018-04-17T03:00:02Z system   CRON log_rotate status=ok archived=0 incomplete=1
+2018-04-17T03:01:15Z auth     SESSION OPEN user=archive_operator source=10.44.2.18 method=password
+2018-04-17T03:01:19Z http     GET /records/q3/2018/ index status=200 bytes=9088
+2018-04-17T03:01:40Z index    QUERY term="export_02" shard=staging results=0 duration=9ms
+2018-04-17T03:02:02Z http     GET /records/q3/2018/staging/export_02.tmp status=404
+2018-04-17T03:02:30Z audit    NOTE record_missing reported_by=archive_operator ticket=null
+2018-04-17T03:03:12Z auth     SESSION CLOSE user=archive_operator duration=117s
+2018-04-17T03:12:44Z system   HEARTBEAT node=northstar-archive-01 status=ok load=0.09
+
+------------------------------------------------------------------
+RECOVERED FROM WRITE BUFFER — ORDER NOT GUARANTEED
+------------------------------------------------------------------
+The following lines were flushed after the rotation failed. They belong
+to the missing segment and could not be given their original position.
+
+2018-04-17T02:10:58Z audit    QUEUE job=export-2 state=ready
+2018-04-17T02:11:44Z audit    UPLOAD payload=VVBMT0FEIHRhcmdldD0vZXhwb3J0cy9xM19zdHVkZW50X3JlY29yZHMuY3N2IHN0YXR1cz1jb21wbGV0ZQ==
+2018-04-17T02:11:45Z audit    QUEUE job=export-2 state=complete
+
+------------------------------------------------------------------
+END OF RECOVERED LOG

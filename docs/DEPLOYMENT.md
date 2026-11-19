@@ -4,7 +4,7 @@
 > None of it blocks development, and none of it changes challenge logic — only
 > where the services live and what URL the briefings advertise.
 
-## 1. Per-challenge invariants (already true for 1–5)
+## 1. Per-challenge invariants (already true for 1–6)
 
 Every mission must satisfy these before it counts as built:
 
@@ -51,9 +51,12 @@ FLAG_CHALLENGE_4='...' \
 
 FLAG_CHALLENGE_5='...' \
   node scripts/upsert-challenge.mjs scripts/challenges/challenge-5.mjs --publish
+
+FLAG_CHALLENGE_6='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-6.mjs --publish
 ```
 
-Mission 5 has no host, so only its flag needs re-seeding. Challenge attachments
+Missions 5 and 6 have no host, so only their flags need re-seeding. Challenge attachments
 are committed under `challenges/assets/` and are read directly by the API, so no
 upload volume or copy step is required.
 
