@@ -225,7 +225,7 @@ sandbox container and used when seeding, or the challenge becomes unsolvable.
 **Unlock behaviour**: non-optional and `sortOrder: 3`, so it stays **locked**
 until missions 1 and 2 are solved on the participant's own registration or team.
 
-## 5. Mission 4 — The Administrator  *(implemented, DRAFT)*
+## 5. Mission 4 — The Administrator  *(implemented)*
 
 ```yaml
 slug: challenge-4
@@ -236,11 +236,8 @@ mode: BOTH
 points: 250
 sortOrder: 4
 isOptional: false
-status: DRAFT
+status: PUBLISHED
 ```
-
-Seeded as `DRAFT` on purpose: the flag below is provisional until the organizers
-confirm it. Publishing is a separate step.
 
 **Briefing** (seeded copy, `ADMIN_URL` interpolated at seed time)
 
@@ -314,10 +311,9 @@ confirm it. Publishing is a separate step.
   host would send the platform's `pu_session` cookie to the sandbox.
 - `SECURE_COOKIES=1` behind TLS.
 
-**Flag**: revealed on `/admin`, supplied through `FLAG_CHALLENGE_4`. The current
-value is provisional (`the_signature_was_never_checked`) and is not written in
-this repository. Confirm it before publishing; after any participant solves, the
-flag must not change.
+**Flag**: revealed on `/admin`, supplied through `FLAG_CHALLENGE_4`. The
+confirmed value is not written in this repository; only its HMAC is stored.
+After any participant solves, the flag must not change.
 
 **Unlock behaviour**: non-optional and `sortOrder: 4`, so it stays **locked**
 until missions 1–3 are solved on the participant's own registration or team.
@@ -537,14 +533,12 @@ Before any mission can be published:
 
 1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
 2. **Point values** — table in §2, total 1650.
-3. **Flag 4 value** — the sandbox and the seeded hash currently use the
-   provisional `the_signature_was_never_checked`. Confirm or replace before
-   publishing; after a solve the flag must not change.
-4. **Content ownership for missions 5–6** — who writes `transmission.txt` and
+3. **Content ownership for missions 5–6** — who writes `transmission.txt` and
    `incident.log`.
-5. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
+4. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
    Re-seed with real URLs during the deployment pass (`docs/DEPLOYMENT.md`).
 
-**Decided:** flag format is unwrapped (§12.2 above), missions 2–4 are built,
-mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required),
-and every main-chain mission is `BOTH` and non-optional.
+**Decided:** flag format is unwrapped (no `PU{}` wrapper), flags 2–4 are
+confirmed, missions 2–4 are built and published, mission 4 stays MEDIUM at 250
+with in-page token tooling (no devtools required), and every main-chain mission
+is `BOTH` and non-optional.
