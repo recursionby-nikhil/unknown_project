@@ -32,7 +32,7 @@ The flag is that file's name: drop the directory and the extension. A file at /e
 
 Recovered file: incident.log
 
-The reference sheet from transmission 05 still applies. No decoder is provided.`,
+No decoder is provided.`,
 
   hints: [
     'Sort by time first. The gap is the story.',

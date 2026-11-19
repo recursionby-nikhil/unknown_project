@@ -1,7 +1,7 @@
 // Mission 5 — The Encrypted Transmission
 //
 // A file-only puzzle: the player decodes Base64, then reverses a Caesar shift.
-// Two attachments are served from challenges/assets/challenge-5/.
+// The intercept is served from challenges/assets/challenge-5/.
 //
 // No sandbox and no URL interpolation are needed for this mission.
 
@@ -26,17 +26,17 @@ Someone tried to hide this message twice. The first layer disguises its represen
 
 The original operator left a note: "Reverse the process. Don't trust what you see at first."
 
-Recovered files: transmission_05.txt and reference_05.txt
+Recovered file: transmission_05.txt
 
 OPERATOR NOTE
 ROTATION ATTEMPTS: 03
 The original message used the opposite direction.
 
-No decoder is provided. Work through the transformations by hand using the reference sheet.`,
+No decoder is provided. Work through the transformations by hand.`,
 
   hints: [
     'The transmission has two transformations. Reverse them in the opposite order.',
-    'The first transformation is Base64. The reference sheet shows how groups of four characters become bytes; the result is still not the final message.',
+    'The first transformation is Base64: it encodes bytes as printable characters, and it is not encryption. The result is still not the final message.',
     'Every letter in the decoded text is shifted by the same amount. The metadata records the rotation, and the original used the opposite direction.'
   ]
 }

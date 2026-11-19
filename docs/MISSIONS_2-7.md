@@ -343,14 +343,13 @@ status: PUBLISHED
 > The original operator left a note: "Reverse the process. Don't trust what you see
 > at first."
 >
-> Recovered files: `transmission_05.txt` and `reference_05.txt`
+> Recovered file: `transmission_05.txt`
 >
 > OPERATOR NOTE
 > ROTATION ATTEMPTS: 03
 > The original message used the opposite direction.
 >
-> No decoder is provided. Work through the transformations by hand using the
-> reference sheet.
+> No decoder is provided. Work through the transformations by hand.
 
 **Puzzle**
 
@@ -365,14 +364,13 @@ Caesar, reverse the recorded rotation (back 3)
   CHECK THE LOG. FLAG 05: the_records_remember
 ```
 
-`reference_05.txt` is a printed worksheet, not a tool: Base64 alphabet with
-values, a `TWFu` → `Man` worked example, a printable ASCII table, the reversed
-rotation table, and notes. It deliberately contains no decoded output and no
-script.
+The briefing deliberately ships no decoding worksheet. Players must bring their
+own understanding of Base64 or look it up outside the platform; the mission gives
+the method (two layers, reversed) and the rotation metadata, not the tables.
 
 **Mechanic**
 
-- Two attachments, served by the generic asset route from
+- One attachment (`transmission_05.txt`), served by the generic asset route from
   `challenges/assets/challenge-5/`.
 - No sandbox, no host, no JavaScript. Players can use paper.
 - "CHECK THE LOG" hands the story to mission 6 (`incident.log`).
@@ -380,7 +378,7 @@ script.
 **Hints** (seeded, free, unlocked in order)
 
 1. `The transmission has two transformations. Reverse them in the opposite order.`
-2. `The first transformation is Base64. The reference sheet shows how groups of four characters become bytes; the result is still not the final message.`
+2. `The first transformation is Base64: it encodes bytes as printable characters, and it is not encryption. The result is still not the final message.`
 3. `Every letter in the decoded text is shifted by the same amount. The metadata records the rotation, and the original used the opposite direction.`
 
 **Assets**
@@ -388,7 +386,6 @@ script.
 | File | Lines | Purpose |
 |---|---|---|
 | `challenges/assets/challenge-5/transmission_05.txt` | 1 | The encoded message. |
-| `challenges/assets/challenge-5/reference_05.txt` | 101 | Base64 alphabet, byte worksheet, ASCII and rotation tables. |
 
 **Infrastructure**: none. Files are downloaded through
 `GET /:slug/challenges/:challengeSlug/files/:filename`, which requires the
@@ -433,7 +430,7 @@ status: PUBLISHED
 >
 > Recovered file: `incident.log`
 >
-> The reference sheet from transmission 05 still applies. No decoder is provided.
+> No decoder is provided.
 
 **The log** (`challenges/assets/challenge-6/incident.log`, 95 lines)
 
@@ -552,7 +549,6 @@ Recommendation: stay with the SHA-256 fingerprint.
 | `ADMIN_URL` | host or IP in sandbox | organizers | `challenges/admin`; default `http://localhost:4001`. |
 | Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
 | `transmission_05.txt` | text, 1 line | built | `challenges/assets/challenge-5/`. |
-| `reference_05.txt` | text, 101 lines | built | Base64/ASCII/rotation worksheet. |
 | `incident.log` | text, 95 lines | built | `challenges/assets/challenge-6/`; fictional only. |
 | 3 hints × 7 missions | text | content | Missions 1–6 seeded; mission 7 drafted above. |
 
@@ -585,8 +581,8 @@ Before any mission can be published:
 2. **Repeatable seeder — done.** `server/scripts/upsert-challenge.mjs` creates or
    updates a challenge and its hints from a definition module, reads flags from env
    and supports `--publish` / `--draft`.
-3. **Asset generation — done.** The mission 5 worksheet is generated from a small
-   script; `transmission_05.txt` is a single fixed line.
+3. **Asset generation — done.** Mission 5 is a single fixed intercept line;
+   mission 6's log was produced once with a local script and committed as text.
 4. **Sandbox compose file — done** for missions 2–4, separate from the platform,
    with no shared network and no database access.
 5. **Instructional copy check — pending deployment.** Briefings must be published
@@ -604,6 +600,6 @@ Before any mission can be published:
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
 ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;
 mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
-mission 5 is BEGINNER at 300 with three free hints and a printable worksheet;
+mission 5 is BEGINNER at 300 with three free hints and no decoding worksheet;
 mission 6 is MEDIUM at 350 with a single recoverable log; and every main-chain
 mission is `BOTH` and non-optional.
