@@ -1,10 +1,10 @@
 # Missions 2–7 — Design Proposal
 
-> Status: **proposal for approval.** No challenge rows are created and no code is
-> changed until this is signed off.
+> Status: **living document.** Missions 2–5 are implemented, seeded and published;
+> missions 6–7 are still drafts. Deployment work is tracked separately in
+> `docs/DEPLOYMENT.md`.
 >
-> Companion to mission 1 (*The Forgotten Document*, `challenge-1`, 100 pts),
-> which already exists in the database as `DRAFT`.
+> Companion to mission 1 (*The Forgotten Document*, `challenge-1`, 100 pts).
 
 ---
 
@@ -22,9 +22,8 @@ These come from the schema and services, not from taste:
 | Flags stored only as HMAC-SHA256; plaintext never persisted | `flag.util.js` | Organizers must keep the plaintext list safe; `FLAG_HMAC_SECRET` must not rotate. |
 | No real campus or third-party infrastructure | `AGENTS.md` | Missions 2–4 need project-owned sandbox services with explicit scope statements in the briefing. |
 
-**Current inconsistency to decide:** mission 1's flag is `i_use_arch_btw_2026` with no
-wrapper. Proposal: missions 2–7 use `PU{...}`; mission 1 is left untouched because
-its hash is already stored and its content is already promoted in the story.
+**Flag format (decided):** every flag is unwrapped, matching mission 1
+(`i_use_arch_btw_2026`). A `PU{...}` wrapper was rejected as inconsistent.
 
 ---
 
@@ -36,11 +35,11 @@ its hash is already stored and its content is already promoted in the story.
 | 2 | `challenge-2` | The Hidden Gateway | Network Recon | BEGINNER | BOTH | 150 | no |
 | 3 | `challenge-3` | The Forgotten Directory | Web Recon | EASY | BOTH | 200 | no |
 | 4 | `challenge-4` | The Administrator | Authentication | MEDIUM | BOTH | 250 | no |
-| 5 | `challenge-5` | The Encrypted Transmission | Cryptography | EASY | BOTH | 200 | no |
-| 6 | `challenge-6` | The Missing Records | Forensics | MEDIUM | BOTH | 250 | no |
-| 7 | `challenge-7` | Final Transmission | Investigation | HARD | BOTH | 500 | no |
+| 5 | `challenge-5` | The Encrypted Transmission | Cryptography | BEGINNER | BOTH | 300 | no |
+| 6 | `challenge-6` | The Missing Records | Forensics | MEDIUM | BOTH | 350 | no |
+| 7 | `challenge-7` | Final Transmission | Investigation | HARD | BOTH | 400 | no |
 
-Total main chain: **1650 points**.
+Total main chain: **1750 points**, a strict +50 ladder from mission 1.
 
 Two optional side missions are proposed in §10. They are not part of the chain and
 can be added later without affecting anything above.
@@ -318,53 +317,89 @@ After any participant solves, the flag must not change.
 **Unlock behaviour**: non-optional and `sortOrder: 4`, so it stays **locked**
 until missions 1–3 are solved on the participant's own registration or team.
 
-## 6. Mission 5 — The Encrypted Transmission
+## 6. Mission 5 — The Encrypted Transmission  *(implemented)*
 
 ```yaml
 slug: challenge-5
 title: The Encrypted Transmission
 category: Cryptography
-difficulty: EASY
+difficulty: BEGINNER
 mode: BOTH
-points: 200
+points: 300
 sortOrder: 5
 isOptional: false
+status: PUBLISHED
 ```
 
-**Briefing**
+**Briefing** (seeded copy)
 
-> The intercept is short, and layered the way an amateur hides something: encoded,
-> then shifted, then mixed with a key it also carries.
+> NORTHSTAR RECORDS
+> INTERCEPTED — TRANSMISSION 05
+> 17 APRIL 2018 · INTERNAL COMMUNICATION
 >
-> The first layer is not encryption at all. The last one is barely.
+> Someone tried to hide this message twice. The first layer disguises its
+> representation. The second conceals its actual contents.
 >
-> Your task: peel the transmission and read the message. The flag is inside it.
+> The original operator left a note: "Reverse the process. Don't trust what you see
+> at first."
 >
-> Recovered file: `transmission.txt`
+> Recovered files: `transmission_05.txt` and `reference_05.txt`
+>
+> OPERATOR NOTE
+> ROTATION ATTEMPTS: 03
+> The original message used the opposite direction.
+>
+> No decoder is provided. Work through the transformations by hand using the
+> reference sheet.
 
-**Solve path**
+**Puzzle**
 
-1. `transmission.txt` is Base64 → decode.
-2. The result is Caesar-shifted; brute force all 25 shifts.
-3. The plaintext carries a four-character XOR key in a header comment.
-4. XOR the remaining line with that key to reveal the flag.
+```
+transmission_05.txt
+  RktIRk4gV0tIIE9SSi4gSU9ESiAwNTogd2toX3VoZnJ1Z3ZfdWhwaHBlaHU=
 
-**Hints**
+Base64 decode
+  FKHFN WKH ORJ. IODJ 05: wkh_uhfrugv_uhphpehu
 
-1. `The file's first layer is encoding, not secrecy.`
-2. `Caesar was here. There are only twenty-five shifts to try.`
-3. `The XOR key is four characters long and is written in the file's header comment.`
+Caesar, reverse the recorded rotation (back 3)
+  CHECK THE LOG. FLAG 05: the_records_remember
+```
 
-**Assets to produce**
+`reference_05.txt` is a printed worksheet, not a tool: Base64 alphabet with
+values, a `TWFu` → `Man` worked example, a printable ASCII table, the reversed
+rotation table, and notes. It deliberately contains no decoded output and no
+script.
 
-- `transmission.txt` (about 40 lines, generated by the authoring script from the
-  plaintext so the pipeline can hash consistently).
+**Mechanic**
 
-**Infrastructure**: none. File download only.
+- Two attachments, served by the generic asset route from
+  `challenges/assets/challenge-5/`.
+- No sandbox, no host, no JavaScript. Players can use paper.
+- "CHECK THE LOG" hands the story to mission 6 (`incident.log`).
 
-**Flag**: `PU{...}` inside the decoded text. Env: `FLAG_CHALLENGE_5`.
+**Hints** (seeded, free, unlocked in order)
 
----
+1. `The transmission has two transformations. Reverse them in the opposite order.`
+2. `The first transformation is Base64. The reference sheet shows how groups of four characters become bytes; the result is still not the final message.`
+3. `Every letter in the decoded text is shifted by the same amount. The metadata records the rotation, and the original used the opposite direction.`
+
+**Assets**
+
+| File | Lines | Purpose |
+|---|---|---|
+| `challenges/assets/challenge-5/transmission_05.txt` | 1 | The encoded message. |
+| `challenges/assets/challenge-5/reference_05.txt` | 101 | Base64 alphabet, byte worksheet, ASCII and rotation tables. |
+
+**Infrastructure**: none. Files are downloaded through
+`GET /:slug/challenges/:challengeSlug/files/:filename`, which requires the
+challenge to be unlocked and only serves names present in the challenge's asset
+directory.
+
+**Flag**: `the_records_remember`, supplied through `FLAG_CHALLENGE_5`. Only its
+HMAC is stored; the plaintext is not in this repository or the database.
+
+**Unlock behaviour**: non-optional and `sortOrder: 5`, so it stays **locked**
+until missions 1–4 are solved on the participant's own registration or team.
 
 ## 7. Mission 6 — The Missing Records
 
@@ -486,9 +521,10 @@ Recommendation: stay with the SHA-256 fingerprint.
 | `NORTHSTAR_URL` | host or IP in sandbox | organizers | `challenges/northstar`; default `http://localhost:3000`. |
 | `ADMIN_URL` | host or IP in sandbox | organizers | `challenges/admin`; default `http://localhost:4001`. |
 | Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
-| `transmission.txt` | text | content + script | Script can generate. |
-| `incident.log` | text | content | Fictional only. |
-| 3 hints × 7 missions | text | content | Missions 1–3 seeded; 4–7 drafted above. |
+| `transmission_05.txt` | text, 1 line | built | `challenges/assets/challenge-5/`. |
+| `reference_05.txt` | text, 101 lines | built | Base64/ASCII/rotation worksheet. |
+| `incident.log` | text | content | Mission 6; fictional only. |
+| 3 hints × 7 missions | text | content | Missions 1–5 seeded; 6–7 drafted above. |
 
 **Scope wording:** every mission that involves a host must name it explicitly and
 state that nothing else is in scope. No mission may reference campus IP ranges,
@@ -512,33 +548,32 @@ participants if they are non-optional.
 
 Before any mission can be published:
 
-1. **Generic evidence assets.** Replace the hardcoded allowlist in
-   `challenge.routes.js` with `uploads/challenges/<challenge-slug>/<file>` resolved
-   through a slug allowlist and path validation, so a challenge can have zero,
-   one or several files without code edits.
-2. **Repeatable seeder.** One script driven by a mission definition file that can
-   create *or update* a challenge, its hints and its assets, read flags from env,
-   and compute the finale flag. Replaces the one-shot
-   `create-challenge-1.js` pattern.
-3. **Asset generation.** Small generator for `transmission.txt` so the cipher layers
-   are reproducible.
-4. **Sandbox compose file** for missions 2–4, separate from the platform, with no
-   shared network and no database access.
-5. **Instructional copy check.** Briefings must be published with the scope warning
-   intact; the platform should not auto-strip it.
+1. **Generic evidence assets — done.** Challenge files live in tracked
+   `challenges/assets/<slug>/`; the detail response lists them and
+   `GET .../files/:filename` serves only names present on disk. Mission 1's
+   `document.jpg` moved there from the old gitignored `server/uploads/`.
+2. **Repeatable seeder — done.** `server/scripts/upsert-challenge.mjs` creates or
+   updates a challenge and its hints from a definition module, reads flags from env
+   and supports `--publish` / `--draft`.
+3. **Asset generation — done.** The mission 5 worksheet is generated from a small
+   script; `transmission_05.txt` is a single fixed line.
+4. **Sandbox compose file — done** for missions 2–4, separate from the platform,
+   with no shared network and no database access.
+5. **Instructional copy check — pending deployment.** Briefings must be published
+   with the scope warning intact; the platform does not strip it.
 
 ---
 
 ## 12. Decisions still open
 
 1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
-2. **Point values** — table in §2, total 1650.
-3. **Content ownership for missions 5–6** — who writes `transmission.txt` and
-   `incident.log`.
-4. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
+2. **Mission 6 content** — who writes `incident.log`, and which log entries point
+   at the deleted records.
+3. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
    Re-seed with real URLs during the deployment pass (`docs/DEPLOYMENT.md`).
 
-**Decided:** flag format is unwrapped (no `PU{}` wrapper), flags 2–4 are
-confirmed, missions 2–4 are built and published, mission 4 stays MEDIUM at 250
-with in-page token tooling (no devtools required), and every main-chain mission
-is `BOTH` and non-optional.
+**Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
+ladder (100/150/200/250/300/350/400 = 1750); missions 2–5 are built and published;
+mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
+mission 5 is BEGINNER at 300 with three free hints and a printable worksheet; and
+every main-chain mission is `BOTH` and non-optional.

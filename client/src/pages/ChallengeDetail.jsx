@@ -145,13 +145,18 @@ export default function ChallengeDetail() {
                   <p key={index}>{line}</p>
                 ))}
 
-              {challenge.hasFile && (
-                <a
-                  className="secondary evidence-link"
-                  href={`/api${challengeApiPath}/file`}
-                >
-                  <Download size={14} /> RECOVERED FILE
-                </a>
+              {challenge.files?.length > 0 && (
+                <div className="evidence-list">
+                  {challenge.files.map(file => (
+                    <a
+                      key={file.name}
+                      className="secondary evidence-link"
+                      href={`/api${challengeApiPath}/files/${encodeURIComponent(file.name)}`}
+                    >
+                      <Download size={14} /> {file.name}
+                    </a>
+                  ))}
+                </div>
               )}
             </div>
 

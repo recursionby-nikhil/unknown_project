@@ -3,6 +3,8 @@ import { Router } from 'express'
 import { z } from 'zod'
 import rateLimit from 'express-rate-limit'
 import { fileURLToPath } from 'node:url'
+import { readdir, stat } from 'node:fs/promises'
+import path from 'node:path'
 
 import { prisma } from '../config/database.js'
 import { requireAuth } from '../middleware/auth.middleware.js'
@@ -31,12 +33,44 @@ const submitLimiter = rateLimit({
   }
 })
 
-const challengeFiles = {
-  'challenge-1': {
-    path: fileURLToPath(
-      new URL('../../uploads/challenges/document.jpg', import.meta.url)
-    ),
-    filename: 'document.jpg'
+// Challenge attachments live outside the server so they can be committed and
+// reviewed with the challenge content. Each challenge may expose any number of
+// files from `challenges/assets/<slug>/`. The directory listing is the allowlist:
+// a request can only name a file that is actually present, so path traversal is
+// impossible without a matching on-disk entry.
+const ASSETS_ROOT = fileURLToPath(
+  new URL('../../../challenges/assets', import.meta.url)
+)
+const SAFE_SLUG = /^[a-z0-9][a-z0-9-]*$/
+const SAFE_FILENAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/
+
+async function listChallengeFiles(slug) {
+  if (!SAFE_SLUG.test(slug)) {
+    return []
+  }
+
+  const directory = path.join(ASSETS_ROOT, slug)
+
+  try {
+    const entries = await readdir(directory, { withFileTypes: true })
+    const files = []
+
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isFile() || !SAFE_FILENAME.test(entry.name)) {
+        continue
+      }
+
+      const info = await stat(path.join(directory, entry.name))
+      files.push({ name: entry.name, size: info.size })
+    }
+
+    return files
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      return []
+    }
+
+    throw error
   }
 }
 
@@ -161,10 +195,13 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
       })
     }
 
+    const files = await listChallengeFiles(challenge.slug)
+
     return res.json({
       challenge: {
         ...challenge,
-        hasFile: Boolean(challengeFiles[challenge.slug]),
+        files,
+        hasFile: files.length > 0,
         isSolved: challengeProgress.isSolved
       }
     })
@@ -250,7 +287,7 @@ router.post(
 )
 
 router.get(
-  '/:slug/challenges/:challengeSlug/file',
+  '/:slug/challenges/:challengeSlug/files/:filename',
   requireAuth,
   async (req, res, next) => {
     try {
@@ -281,7 +318,10 @@ router.get(
         })
       }
 
-      const file = challengeFiles[req.params.challengeSlug]
+      // The filename must match an entry in the challenge's own asset
+      // directory. Anything else, including traversal attempts, is a 404.
+      const files = await listChallengeFiles(req.params.challengeSlug)
+      const file = files.find(item => item.name === req.params.filename)
 
       if (!file) {
         return res.status(404).json({
@@ -291,17 +331,21 @@ router.get(
 
       res.setHeader('Cache-Control', 'private, no-store')
 
-      return res.download(file.path, file.filename, (error) => {
-        if (error) {
-          if (res.headersSent) {
-            return next(error)
-          }
+      return res.download(
+        path.join(ASSETS_ROOT, req.params.challengeSlug, file.name),
+        file.name,
+        (error) => {
+          if (error) {
+            if (res.headersSent) {
+              return next(error)
+            }
 
-          return res.status(404).json({
-            error: 'Challenge file could not be found'
-          })
+            return res.status(404).json({
+              error: 'Challenge file could not be found'
+            })
+          }
         }
-      })
+      )
     } catch (error) {
       return handleServiceError(error, res, next)
     }

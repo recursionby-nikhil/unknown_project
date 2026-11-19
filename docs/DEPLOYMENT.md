@@ -4,7 +4,7 @@
 > None of it blocks development, and none of it changes challenge logic — only
 > where the services live and what URL the briefings advertise.
 
-## 1. Per-challenge invariants (already true for 1–3)
+## 1. Per-challenge invariants (already true for 1–5)
 
 Every mission must satisfy these before it counts as built:
 
@@ -44,10 +44,22 @@ FLAG_CHALLENGE_2='...' \
 NORTHSTAR_URL='https://northstar.example.edu' \
 FLAG_CHALLENGE_3='...' \
   node scripts/upsert-challenge.mjs scripts/challenges/challenge-3.mjs --publish
+
+ADMIN_URL='https://admin.example.edu' \
+FLAG_CHALLENGE_4='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-4.mjs --publish
+
+FLAG_CHALLENGE_5='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-5.mjs --publish
 ```
+
+Mission 5 has no host, so only its flag needs re-seeding. Challenge attachments
+are committed under `challenges/assets/` and are read directly by the API, so no
+upload volume or copy step is required.
 
 - [ ] Mission 2 briefing links to the decoy port, not the archive port.
 - [ ] Mission 3 briefing links to the site root.
+- [ ] Mission 4 briefing links to the portal and still carries the guest password.
 - [ ] Every hint that names a URL matches the deployed host.
 
 ## 4. Verification on the real hosts

@@ -555,6 +555,13 @@ a.mission-card.mission-solved:hover {
 
 .back-link:hover { color: #e0bd78; }
 
+.evidence-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .evidence-link {
   display: inline-flex;
   align-items: center;
@@ -564,6 +571,10 @@ a.mission-card.mission-solved:hover {
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   letter-spacing: 1px;
+}
+
+.evidence-list .evidence-link {
+  margin-top: 0;
 }
 
 .hint-list {
