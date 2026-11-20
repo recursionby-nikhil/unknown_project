@@ -412,70 +412,84 @@ isOptional: false
 status: PUBLISHED
 ```
 
-**Briefing** (seeded copy)
+**Briefing** (seeded copy, `FORENSICS_URL` interpolated at seed time)
 
-> NORTHSTAR RECORDS — RECOVERED INCIDENT LOG
-> 17 APRIL 2018
+> NORTHSTAR RECORDS — INVESTIGATION OPEN
+> Incident report #2018-04
+> 17 April 2018 · Internal Security Division
 >
-> One incident log survived the cleanup. It is incomplete, but it is honest.
+> Anomalous activity was detected in the archive:
+> - multiple records were modified
+> - administrator privileges were used unexpectedly
+> - one archive record is missing
+> - a partial backup snapshot survived
 >
-> Between 02:00 and 03:00 something moved that should not have moved, and one
-> audit line was never written in plain text.
+> The decrypted transmission said to check the log. The log led here.
 >
-> Your task: reconstruct the timeline, find the export that did not belong, and
-> identify the file that left the system.
+> Your assignment: reconstruct the incident and recover the missing record. The
+> portal holds the evidence files, the archive snapshot, a worksheet and the
+> backup repository.
 >
-> The flag is that file's name: drop the directory and the extension. A file at
-> `/exports/example.csv` would be `example`.
+> Start here: `http://localhost:4002`
 >
-> Recovered file: `incident.log`
->
-> No decoder is provided.
+> The recovered record contains the flag. No terminal, no scanning and no
+> external forensic tools are required. Scope: this portal only.
 
-**The log** (`challenges/assets/challenge-6/incident.log`, 95 lines)
+**Portal** (`challenges/forensics`, port `4002`)
 
-- Archive node `northstar-archive-01`, 17 April 2018, 01:41–03:12 UTC — the same
-  night as transmission 05.
-- Routine maintenance and a normal `monthly_rollup.csv` export establish a baseline.
-- At 02:03 `reading_room` opens a session from `10.44.9.17`, outside the archive
-  network. It reads `export_02.tmp`, queues an unapproved export, and leaves.
-- A failed log rotation loses 02:12–02:31. The header says so, and the log resumes
-  with an integrity check that reports `export_02.tmp` missing.
-- A write-buffer fragment is appended at the end, out of order. It contains the
-  only audit line written as Base64 instead of plain text.
+| Page | Content |
+|---|---|
+| `/` | Incident report and summary |
+| `/evidence` | Evidence A access logs, B modification history, C archive snapshot |
+| `/snapshot` | Status table: 022/023 modified, 025 missing, backup pending |
+| `/backup` | Backup list, maintenance note, recovery console |
+| `/report` | Worksheet with the three investigation questions |
+| `POST /recover` | Recovery console; success renders RECORD_025 |
+
+- Evidence is fixed in-memory text. No filesystem reads, no uploads, no scripts.
+- The worksheet inputs stay in the browser and are never submitted.
+- `025` is the only accepted reference. `record_025.bak`, `RECORD_025` and
+  identifiers from the other records are rejected.
+- The flag is rendered only in the successful `POST /recover` response.
+  `GET /recovered` is a `404`, and no static page, backup listing or filename
+  contains the flag.
+- Failed references are capped at 10 per address per 10 minutes as a minimal
+  anti-guessing safeguard; general throttling belongs at the edge.
 
 **Solve path**
 
-1. Sort by time and follow `export_02.tmp`: read → queued without approval →
-   staged → missing → deleted.
-2. The appended buffer holds the upload record:
-   ```
-   payload=VVBMT0FEIHRhcmdldD0vZXhwb3J0cy9xM19zdHVkZW50X3JlY29yZHMuY3N2IHN0YXR1cz1jb21wbGV0ZQ==
-   ```
-3. Decode it (Base64, as in mission 5):
-   `UPLOAD target=/exports/q3_student_records.csv status=complete`
-4. Drop `/exports/` and `.csv`; submit `q3_student_records`.
+1. Read the incident report.
+2. Correlate Evidence A and B: `system_admin` logs in at 09:26:42, modifies
+   `RECORD_022` and `RECORD_023`, then deletes `RECORD_025` at 09:33:22.
+3. Evidence C and the snapshot page show `RECORD_025` MISSING with
+   `BACKUP_PENDING`.
+4. Open the backup repository and read the maintenance note: backups keep the
+   original identifiers, and deleted records are not removed.
+5. Enter `025` in the recovery console.
+6. The recovered record renders FLAG 06 and names the erased original operator.
 
-The real filename appears nowhere else in the log. The staging name (`export_02`)
-is a deliberate near-miss and is rejected.
+**Hints** (seeded, free, unlocked in order; merged from the five-step draft to
+fit the platform's three-hint limit)
 
-**Hints** (seeded, free, unlocked in order)
+1. `Don't investigate each file independently. Compare timestamps and actions.`
+2. `One account performs every modification and the deletion. The snapshot names the record it removed.`
+3. `A deleted record is not removed from the backup repository. The console wants its original numeric identifier, not the backup filename.`
 
-1. `Sort by time first. The gap is the story.`
-2. `One audit line carries a payload= value instead of readable fields. It is Base64, and an account opens the session from outside the archive network.`
-3. `The decoded upload names its target. Drop the directory and the extension: that name is the flag.`
+**Assets**: none on the platform. The evidence lives inside the portal.
 
-**Assets**
+**Infrastructure** (`challenges/docker-compose.yml`, service `forensics`)
 
-| File | Lines | Purpose |
-|---|---|---|
-| `challenges/assets/challenge-6/incident.log` | 95 | Partial log with the encoded upload record. |
+- Zero-dependency Node service, port `4002`, all state in memory.
+- Read-only container, all capabilities dropped, non-root, internal network, no
+  database, no platform cookie or secret.
+- No authentication, no cookies and no user table. The flag comes from
+  `FLAG_CHALLENGE_6`.
+- In production the portal should have its own hostname, like the other
+  sandboxes.
 
-**Infrastructure**: none. The log is served by the same unlock-gated asset route
-as mission 5.
-
-**Flag**: `q3_student_records`, supplied through `FLAG_CHALLENGE_6`. Only its HMAC
-is stored; the plaintext is not in this repository or the database.
+**Flag**: `the_original_operator_was_erased`, supplied through
+`FLAG_CHALLENGE_6`. Only its HMAC is stored. The earlier draft flag
+(`q3_student_records`) is rejected.
 
 **Unlock behaviour**: non-optional and `sortOrder: 6`, so it stays **locked**
 until missions 1–5 are solved on the participant's own registration or team.
@@ -547,9 +561,10 @@ Recommendation: stay with the SHA-256 fingerprint.
 | `GATEWAY_URL` | host or IP in sandbox | organizers | `challenges/gateway`; default `http://localhost:8080`. |
 | `NORTHSTAR_URL` | host or IP in sandbox | organizers | `challenges/northstar`; default `http://localhost:3000`. |
 | `ADMIN_URL` | host or IP in sandbox | organizers | `challenges/admin`; default `http://localhost:4001`. |
+| `FORENSICS_URL` | host or IP in sandbox | organizers | `challenges/forensics`; default `http://localhost:4002`. |
 | Mission 3 site copy | built | content | `challenges/northstar/content.js`. |
 | `transmission_05.txt` | text, 1 line | built | `challenges/assets/challenge-5/`. |
-| `incident.log` | text, 95 lines | built | `challenges/assets/challenge-6/`; fictional only. |
+| Mission 6 portal copy | built | content | `challenges/forensics/content.js`. |
 | 3 hints × 7 missions | text | content | Missions 1–6 seeded; mission 7 drafted above. |
 
 **Scope wording:** every mission that involves a host must name it explicitly and
@@ -581,10 +596,10 @@ Before any mission can be published:
 2. **Repeatable seeder — done.** `server/scripts/upsert-challenge.mjs` creates or
    updates a challenge and its hints from a definition module, reads flags from env
    and supports `--publish` / `--draft`.
-3. **Asset generation — done.** Mission 5 is a single fixed intercept line;
-   mission 6's log was produced once with a local script and committed as text.
-4. **Sandbox compose file — done** for missions 2–4, separate from the platform,
-   with no shared network and no database access.
+3. **Asset generation — done.** Mission 5 is a single fixed intercept line; no
+   runtime generation is required.
+4. **Sandbox compose file — done** for missions 2–4 and 6, separate from the
+   platform, with no shared network and no database access.
 5. **Instructional copy check — pending deployment.** Briefings must be published
    with the scope warning intact; the platform does not strip it.
 
@@ -594,12 +609,12 @@ Before any mission can be published:
 
 1. **Finale rule** — SHA-256 fingerprint (§8) or concatenation alternative.
    Flag 7 is derived from flags 1–6 at seed time; only its HMAC is stored.
-2. **Sandbox hosts** — missions 2–4 currently ship `localhost` placeholders.
+2. **Sandbox hosts** — missions 2–4 and 6 currently ship `localhost` placeholders.
    Re-seed with real URLs during the deployment pass (`docs/DEPLOYMENT.md`).
 
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
 ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;
 mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
 mission 5 is BEGINNER at 300 with three free hints and no decoding worksheet;
-mission 6 is MEDIUM at 350 with a single recoverable log; and every main-chain
-mission is `BOTH` and non-optional.
+mission 6 is MEDIUM at 350 with a browser-only forensic portal and recovery
+console; and every main-chain mission is `BOTH` and non-optional.

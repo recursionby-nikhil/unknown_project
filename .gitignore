@@ -3,6 +3,5 @@ node_modules/
 dist/
 coverage/
 *.log
-!challenges/assets/**/*.log
 .DS_Store
 server/uploads/

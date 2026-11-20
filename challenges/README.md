@@ -8,6 +8,7 @@ from the platform: no PostgreSQL, no platform credentials, no shared network.
 | `gateway` | Mission 2 — The Hidden Gateway | `8080` (decoy), `2026` (archive) |
 | `northstar` | Mission 3 — The Forgotten Directory | `3000` |
 | `admin` | Mission 4 — The Administrator | `4001` |
+| `forensics` | Mission 6 — The Missing Records | `4002` |
 
 ## Run locally
 
@@ -62,12 +63,32 @@ This service is **deliberately vulnerable**:
 Both are the planted bug for the challenge. Do not fix them, and never reuse this
 code, its cookie name or its session logic anywhere outside this sandbox.
 
+### Mission 6 — forensics portal
+
+```bash
+cd challenges/forensics
+FLAG_CHALLENGE_6='your_flag_here' node server.js
+```
+
+The portal is on <http://localhost:4002>. It presents an incident report, the
+three evidence files, an archive snapshot, a worksheet and a backup repository.
+
+The intended path is: correlate the access log and modification history to find
+`system_admin`, see that `RECORD_025` is missing in the snapshot, then enter its
+numeric identifier (`025`) in the recovery console. Only a successful POST to
+`/recover` renders the recovered record containing the flag. `GET /recovered`
+returns `404`, and no other page, backup listing or static asset contains it.
+
+The console accepts the numeric identifier only; the backup filename
+(`record_025.bak`) is not a recovery reference. Failed attempts are capped per
+address as a minimal anti-guessing safeguard.
+
 ## Run isolated in Docker
 
 ```bash
 cd challenges
 FLAG_CHALLENGE_2='...' FLAG_CHALLENGE_3='...' FLAG_CHALLENGE_4='...' \
-  docker compose up --build
+FLAG_CHALLENGE_6='...' docker compose up --build
 ```
 
 Each container is read-only, drops all capabilities, runs as non-root and sits on
@@ -84,6 +105,8 @@ an internal network. Only the published ports are reachable.
   requested path.
 - `admin` is intentionally vulnerable by design (see its section). It still must
   never touch the platform database, platform cookies or platform secrets.
+- `forensics` has no authentication and no cookies. The flag appears only in the
+  response to a successful recovery reference.
 - Content is fictional. Never reference real campus systems, staff or students.
 
 ## Production notes
@@ -97,6 +120,8 @@ an internal network. Only the published ports are reachable.
 - Set each `FLAG_CHALLENGE_*` to the same value used when seeding the platform
   challenge (`server/scripts/challenges/challenge-*.mjs`).
 - When the sites get real hostnames, seed the mission descriptions with
-  `GATEWAY_URL` / `NORTHSTAR_URL` / `ADMIN_URL` so the briefing links match.
+  `GATEWAY_URL` / `NORTHSTAR_URL` / `ADMIN_URL` / `FORENSICS_URL` so the briefing
+  links match.
 - Put a TLS-terminating proxy in front if participants need `https://`.
-- Rate limit at the edge; the services do no request throttling themselves.
+- Rate limit at the edge. The services do no general request throttling; the
+  forensics portal only caps failed recovery references.

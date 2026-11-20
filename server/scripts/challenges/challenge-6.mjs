@@ -1,10 +1,14 @@
 // Mission 6 — The Missing Records
 //
-// A single recovered log. The player reconstructs the timeline, finds an
-// unauthorised export, and decodes the one audit line that was written as
-// Base64 instead of plain text. The decoded target names the flag.
+// Browser-only forensic investigation. The sandbox present in
+// `challenges/forensics` serves an incident report, three evidence files, an
+// archive snapshot, a worksheet and a backup recovery console. The flag is
+// rendered only when the console accepts the original record identifier.
 //
-// File-only: the log is served from challenges/assets/challenge-6/.
+// FORENSICS_URL is baked into the briefing at seed time so the link can change
+// when the sandbox is hosted, without editing this file.
+
+const FORENSICS_URL = process.env.FORENSICS_URL || 'http://localhost:4002'
 
 export default {
   slug: 'challenge-6',
@@ -19,24 +23,27 @@ export default {
   // Plaintext flag is supplied at seed time; only its HMAC is stored.
   flagEnv: 'FLAG_CHALLENGE_6',
 
-  description: `NORTHSTAR RECORDS — RECOVERED INCIDENT LOG
-17 APRIL 2018
+  description: `NORTHSTAR RECORDS — INVESTIGATION OPEN
+Incident report #2018-04
+17 April 2018 · Internal Security Division
 
-One incident log survived the cleanup. It is incomplete, but it is honest.
+Anomalous activity was detected in the archive:
+- multiple records were modified
+- administrator privileges were used unexpectedly
+- one archive record is missing
+- a partial backup snapshot survived
 
-Between 02:00 and 03:00 something moved that should not have moved, and one audit line was never written in plain text.
+The decrypted transmission said to check the log. The log led here.
 
-Your task: reconstruct the timeline, find the export that did not belong, and identify the file that left the system.
+Your assignment: reconstruct the incident and recover the missing record. The portal holds the evidence files, the archive snapshot, a worksheet and the backup repository.
 
-The flag is that file's name: drop the directory and the extension. A file at /exports/example.csv would be example.
+Start here: ${FORENSICS_URL}
 
-Recovered file: incident.log
-
-No decoder is provided.`,
+The recovered record contains the flag. No terminal, no scanning and no external forensic tools are required. Scope: this portal only.`,
 
   hints: [
-    'Sort by time first. The gap is the story.',
-    'One audit line carries a payload= value instead of readable fields. It is Base64, and an account opens the session from outside the archive network.',
-    'The decoded upload names its target. Drop the directory and the extension: that name is the flag.'
+    "Don't investigate each file independently. Compare timestamps and actions.",
+    'One account performs every modification and the deletion. The snapshot names the record it removed.',
+    'A deleted record is not removed from the backup repository. The console wants its original numeric identifier, not the backup filename.'
   ]
 }
