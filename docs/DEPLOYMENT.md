@@ -24,12 +24,13 @@ Every mission must satisfy these before it counts as built:
   - northstar: `:3000` (or `443` behind a proxy)
   - admin (mission 4): own container, never on the platform host
   - forensics (mission 6): own container, port `4002`, browser-only
+  - final (mission 7): own container, port `4003`, browser-only finale
 - [ ] Build and start everything: `cd challenges && docker compose up --build`.
   - [ ] Confirm read-only, `cap_drop: ALL`, non-root, internal network.
   - [ ] Confirm only the published ports are reachable.
 - [ ] Put a TLS-terminating proxy in front if participants need `https://`.
-- [ ] Rate limit at the edge. The only in-service cap is the mission 6 recovery
-      console's failed-reference limit.
+- [ ] Rate limit at the edge. The only in-service caps are the mission 6 recovery
+      console and the mission 7 archive; both limit failed attempts per address.
 - [ ] Keep sandboxes off the platform database host and off the platform network.
 
 ## 3. Re-seed with real URLs
@@ -57,10 +58,16 @@ FLAG_CHALLENGE_5='...' \
 FORENSICS_URL='https://forensics.example.edu' \
 FLAG_CHALLENGE_6='...' \
   node scripts/upsert-challenge.mjs scripts/challenges/challenge-6.mjs --publish
+
+FINAL_URL='https://final.example.edu' \
+FLAG_CHALLENGE_7='...' \
+  node scripts/upsert-challenge.mjs scripts/challenges/challenge-7.mjs --publish
 ```
 
-Mission 5 has no host, so only its flag needs re-seeding. Mission 6 needs both
-its flag and the portal URL. Challenge attachments
+Mission 5 has no host, so only its flag needs re-seeding. Missions 6 and 7 need
+both their flag and their portal URL. If any of flags 1–6 change, re-derive the
+mission 7 access key (`FINAL_ACCESS_KEY`, default `DKDtUnsO`) before restarting
+the `final` container. Challenge attachments
 are committed under `challenges/assets/` and are read directly by the API, so no
 upload volume or copy step is required.
 
@@ -68,6 +75,8 @@ upload volume or copy step is required.
 - [ ] Mission 3 briefing links to the site root.
 - [ ] Mission 4 briefing links to the portal and still carries the guest password.
 - [ ] Mission 6 briefing links to the forensic portal, and `GET /recovered` on it
+      still returns `404`.
+- [ ] Mission 7 briefing links to the final archive, and `GET /document` on it
       still returns `404`.
 - [ ] Every hint that names a URL matches the deployed host.
 

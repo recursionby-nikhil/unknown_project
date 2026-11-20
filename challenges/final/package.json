@@ -1,0 +1,13 @@
+{
+  "name": "final-archive",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mission 7 sandbox for PROJECT UNKNOWN. Zero dependencies.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

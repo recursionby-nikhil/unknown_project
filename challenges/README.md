@@ -9,6 +9,7 @@ from the platform: no PostgreSQL, no platform credentials, no shared network.
 | `northstar` | Mission 3 — The Forgotten Directory | `3000` |
 | `admin` | Mission 4 — The Administrator | `4001` |
 | `forensics` | Mission 6 — The Missing Records | `4002` |
+| `final` | Mission 7 — The Final Archive | `4003` |
 
 ## Run locally
 
@@ -85,12 +86,31 @@ The console accepts the accession (`017` or `A-2018-017`). The archive record
 number (`025`) and the backup filename (`record_025.bak`) are rejected. Failed
 attempts are capped per address as a minimal anti-guessing safeguard.
 
+### Mission 7 — final archive
+
+```bash
+cd challenges/final
+FLAG_CHALLENGE_7='your_flag_here' node server.js
+```
+
+The archive is on <http://localhost:4003>. The notice page links to `/archive`,
+which is sealed behind the access key derived from the six flags: take the last
+word of each flag in mission order, join with underscores, SHA-256 the string,
+Base62-encode the **hex digest text** (`0-9A-Za-z`), and keep the first eight
+characters. The result is `DKDtUnsO`; override it with `FINAL_ACCESS_KEY` if the
+flags change.
+
+Only a successful POST to `/archive` renders the recovered document containing
+the flag. `GET /document`, `/recovered` and every other direct path return
+`404`. The key is case-sensitive and must be the full eight characters. Failed
+keys are capped per address.
+
 ## Run isolated in Docker
 
 ```bash
 cd challenges
 FLAG_CHALLENGE_2='...' FLAG_CHALLENGE_3='...' FLAG_CHALLENGE_4='...' \
-FLAG_CHALLENGE_6='...' docker compose up --build
+FLAG_CHALLENGE_6='...' FLAG_CHALLENGE_7='...' docker compose up --build
 ```
 
 Each container is read-only, drops all capabilities, runs as non-root and sits on
@@ -109,6 +129,9 @@ an internal network. Only the published ports are reachable.
   never touch the platform database, platform cookies or platform secrets.
 - `forensics` has no authentication and no cookies. The flag appears only in the
   response to a successful recovery reference.
+- `final` has no authentication and no cookies. The flag appears only in the
+  response to the correct access key, and the key itself is not a secret stored
+  in a page.
 - Content is fictional. Never reference real campus systems, staff or students.
 
 ## Production notes
@@ -122,8 +145,8 @@ an internal network. Only the published ports are reachable.
 - Set each `FLAG_CHALLENGE_*` to the same value used when seeding the platform
   challenge (`server/scripts/challenges/challenge-*.mjs`).
 - When the sites get real hostnames, seed the mission descriptions with
-  `GATEWAY_URL` / `NORTHSTAR_URL` / `ADMIN_URL` / `FORENSICS_URL` so the briefing
-  links match.
+  `GATEWAY_URL` / `NORTHSTAR_URL` / `ADMIN_URL` / `FORENSICS_URL` / `FINAL_URL` so
+  the briefing links match.
 - Put a TLS-terminating proxy in front if participants need `https://`.
 - Rate limit at the edge. The services do no general request throttling; the
-  forensics portal only caps failed recovery references.
+  forensics and final portals only cap failed attempts.

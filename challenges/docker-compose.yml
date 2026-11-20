@@ -5,7 +5,7 @@
 # is the flag, supplied through the environment.
 #
 #   FLAG_CHALLENGE_2='...' FLAG_CHALLENGE_3='...' FLAG_CHALLENGE_4='...' \
-#   FLAG_CHALLENGE_6='...' docker compose up --build
+#   FLAG_CHALLENGE_6='...' FLAG_CHALLENGE_7='...' docker compose up --build
 #
 services:
   gateway:
@@ -73,6 +73,25 @@ services:
     environment:
       FORENSICS_PORT: "4002"
       FLAG_CHALLENGE_6: ${FLAG_CHALLENGE_6:?set FLAG_CHALLENGE_6 before starting}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - sandbox
+
+  final:
+    build: ./final
+    restart: unless-stopped
+    ports:
+      - "4003:4003"   # final archive
+    environment:
+      FINAL_PORT: "4003"
+      FLAG_CHALLENGE_7: ${FLAG_CHALLENGE_7:?set FLAG_CHALLENGE_7 before starting}
+      FINAL_ACCESS_KEY: ${FINAL_ACCESS_KEY:-DKDtUnsO}
     read_only: true
     tmpfs:
       - /tmp
