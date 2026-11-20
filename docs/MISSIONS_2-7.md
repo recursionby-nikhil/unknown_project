@@ -610,6 +610,15 @@ fit the platform's three-hint limit)
 2. `Preserve the original mission order. Join the extracted pieces using underscores.`
 3. `The key went through three transformations: SHA-256, Base62 with the alphabet 0-9A-Za-z, then the first eight characters.`
 
+**Hint gating — deliberate.** The finale is intentionally unsolvable without
+hints. The portal gives the premise only: six investigations, six fragments, one
+key. It never states the extraction, the ordering or the transformations.
+Hint 1 carries the extraction, hint 2 the ordering and hint 3 the recipe; hint 3
+is load-bearing and cannot be inferred from the game. Do **not** add a key
+standard, fragment lengths, a worked example or a prefilled CyberChef recipe to
+the portal — that would turn this into a different mission. The intended
+contract is "read the hints, then execute", not "derive the recipe cold".
+
 **Assets**: none on the platform. The document lives inside the portal.
 
 **Infrastructure** (`challenges/docker-compose.yml`, service `final`)
@@ -694,11 +703,15 @@ Before any mission can be published:
 2. **Sandbox hosts** — missions 2–4, 6 and 7 currently ship `localhost`
    placeholders. Re-seed with real URLs during the deployment pass
    (`docs/DEPLOYMENT.md`).
+3. **Finale hint gating — decided.** Mission 7 is intentionally unsolvable
+   without hints; hints 1–3 are the solve path and hint 3 is mandatory. The
+   portal must not gain a key standard or a fragment-length display.
 
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
 ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;
 mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
 mission 5 is BEGINNER at 300 with three free hints and no decoding worksheet;
 mission 6 is MEDIUM at 350 with a browser-only forensic portal and recovery
-console; mission 7 is HARD at 400 with a sealed final archive; and every
-main-chain mission is `BOTH` and non-optional.
+console; mission 7 is HARD at 400 with a sealed final archive and an
+intentionally hint-gated derivation; and every main-chain mission is `BOTH` and
+non-optional.
