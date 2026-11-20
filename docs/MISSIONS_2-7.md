@@ -440,16 +440,19 @@ status: PUBLISHED
 | Page | Content |
 |---|---|
 | `/` | Incident report and summary |
-| `/evidence` | Evidence A access logs, B modification history, C archive snapshot |
-| `/snapshot` | Status table: 022/023 modified, 025 missing, backup pending |
-| `/backup` | Backup list, maintenance note, recovery console |
+| `/evidence` | Evidence A access logs, B modification history, C archive snapshot, D accession manifest |
+| `/snapshot` | Backup-controller snapshot: 024 intact, 025 missing |
+| `/backup` | Accession-indexed backup list, maintenance note, recovery console |
 | `/report` | Worksheet with the three investigation questions |
 | `POST /recover` | Recovery console; success renders RECORD_025 |
 
 - Evidence is fixed in-memory text. No filesystem reads, no uploads, no scripts.
 - The worksheet inputs stay in the browser and are never submitted.
-- `025` is the only accepted reference. `record_025.bak`, `RECORD_025` and
-  identifiers from the other records are rejected.
+- The recovery reference is the record's **original accession**, not its archive
+  number. `017` and `A-2018-017` are accepted; `025`, `RECORD_025`,
+  `record_025.bak` and other accessions are rejected.
+- The access log is written on the compromised archive host. The snapshot comes
+  from the independent backup controller, which is why the two disagree.
 - The flag is rendered only in the successful `POST /recover` response.
   `GET /recovered` is a `404`, and no static page, backup listing or filename
   contains the flag.
@@ -459,21 +462,26 @@ status: PUBLISHED
 **Solve path**
 
 1. Read the incident report.
-2. Correlate Evidence A and B: `system_admin` logs in at 09:26:42, modifies
-   `RECORD_022` and `RECORD_023`, then deletes `RECORD_025` at 09:33:22.
-3. Evidence C and the snapshot page show `RECORD_025` MISSING with
-   `BACKUP_PENDING`.
-4. Open the backup repository and read the maintenance note: backups keep the
-   original identifiers, and deleted records are not removed.
-5. Enter `025` in the recovery console.
-6. The recovered record renders FLAG 06 and names the erased original operator.
+2. Evidence A shows `system_admin` deleting `RECORD_024` at 09:33:22. That is the
+   obvious lead, and it is wrong.
+3. Evidence C and the snapshot page show `RECORD_024` INTACT and `RECORD_025`
+   MISSING. The snapshot was captured by the backup controller, outside the
+   compromised archive host, so it is the trustworthy source.
+4. Evidence B's last line hides its record field as Base64:
+   `UkVDT1JEXzAyNQ==` decodes to `RECORD_025` — the deletion the access log
+   omitted.
+5. Evidence D maps `RECORD_025` to accession `A-2018-017`. Accessions are not
+   sequential, so the archive number cannot be guessed.
+6. The backup note says backups use the original accession. Enter `017` or
+   `A-2018-017` in the console.
+7. The recovered record renders FLAG 06 and names the erased original operator.
 
 **Hints** (seeded, free, unlocked in order; merged from the five-step draft to
 fit the platform's three-hint limit)
 
-1. `Don't investigate each file independently. Compare timestamps and actions.`
-2. `One account performs every modification and the deletion. The snapshot names the record it removed.`
-3. `A deleted record is not removed from the backup repository. The console wants its original numeric identifier, not the backup filename.`
+1. `The access log and the archive snapshot disagree about which record was deleted. Work out which source the archive itself wrote.`
+2. `One modification line hides its record number as Base64. Decode it to confirm the record the access log tried to erase.`
+3. `Backups use the original accession identifier, not the archive number. Match the missing record in the manifest and enter its accession.`
 
 **Assets**: none on the platform. The evidence lives inside the portal.
 

@@ -1,7 +1,7 @@
 // Mission 6 sandbox — the Northstar forensic investigation portal.
 //
 // Browser-only challenge: evidence pages, a snapshot, a worksheet and a backup
-// recovery console. The console accepts the original record identifier and
+// recovery console. The console accepts the original accession identifier and
 // returns the recovered record, which contains the flag.
 //
 // The flag is read from the environment and is never embedded in a static page,
@@ -34,10 +34,10 @@ function parsePort(value, fallback, name) {
 const PORT = parsePort(process.env.FORENSICS_PORT, 4002, 'FORENSICS_PORT')
 const HOST = process.env.HOST || '0.0.0.0'
 const FLAG = process.env.FLAG_CHALLENGE_6
-const RECOVERY_CODE = process.env.RECOVERY_CODE || '025'
+const RECOVERY_CODE = process.env.RECOVERY_CODE || '017'
 const MAX_BODY_BYTES = 2048
 
-// A three-digit recovery reference is guessable by a script, so cap failed
+// The accession suffix is short enough to guess by script, so cap failed
 // attempts per address. This is a small safeguard, not a replacement for edge
 // rate limiting.
 const ATTEMPT_WINDOW_MS = 10 * 60 * 1000
@@ -109,6 +109,14 @@ function normalizePath(pathname) {
   }
 
   return pathname
+}
+
+function normalizeReference(value) {
+  return value
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '')
+    .replace(/^A-2018-/, '')
 }
 
 function attemptKey(req) {
@@ -222,18 +230,18 @@ async function handle(req, res) {
     return sendHtml(
       res,
       400,
-      renderBackup({ error: 'A recovery reference is required.' })
+      renderBackup({ error: 'An accession reference is required.' })
     )
   }
 
-  if (reference !== RECOVERY_CODE) {
+  if (normalizeReference(reference) !== RECOVERY_CODE) {
     recordFailure(req)
 
     return sendHtml(
       res,
       403,
       renderBackup({
-        error: 'That reference does not match any archived record.'
+        error: 'That accession does not match any archived record.'
       })
     )
   }

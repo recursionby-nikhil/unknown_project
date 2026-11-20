@@ -42,8 +42,8 @@ Start here: ${FORENSICS_URL}
 The recovered record contains the flag. No terminal, no scanning and no external forensic tools are required. Scope: this portal only.`,
 
   hints: [
-    "Don't investigate each file independently. Compare timestamps and actions.",
-    'One account performs every modification and the deletion. The snapshot names the record it removed.',
-    'A deleted record is not removed from the backup repository. The console wants its original numeric identifier, not the backup filename.'
+    'The access log and the archive snapshot disagree about which record was deleted. Work out which source the archive itself wrote.',
+    'One modification line hides its record number as Base64. Decode it to confirm the record the access log tried to erase.',
+    'Backups use the original accession identifier, not the archive number. Match the missing record in the manifest and enter its accession.'
   ]
 }

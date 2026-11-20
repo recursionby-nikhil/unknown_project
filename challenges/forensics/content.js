@@ -2,7 +2,7 @@
 //
 // The flag is never included in these templates. It is passed to
 // `renderRecovered` only after the recovery console accepts the original
-// record identifier, so it cannot leak through a view-source or a static page.
+// accession identifier, so it cannot leak through a view-source or a static page.
 
 function escapeHtml(value) {
   return String(value)
@@ -22,7 +22,7 @@ DATE: 17-04-2018
 09:28:03 | system_admin     | MODIFY | RECORD_022
 09:29:46 | system_admin     | MODIFY | RECORD_023
 09:31:08 | system_admin     | VIEW   | RECORD_024
-09:33:22 | system_admin     | DELETE | RECORD_025
+09:33:22 | system_admin     | DELETE | RECORD_024
 09:35:51 | system_admin     | LOGOUT | SUCCESS`
 
 const MODIFICATION_HISTORY = `NORTHSTAR MODIFICATION HISTORY
@@ -32,7 +32,7 @@ RECORD_021 | 09:23:17 | archive_operator | VIEW
 RECORD_022 | 09:28:03 | system_admin     | MODIFY
 RECORD_023 | 09:29:46 | system_admin     | MODIFY
 RECORD_024 | 09:31:08 | system_admin     | VIEW
-RECORD_025 | 09:33:22 | system_admin     | DELETE
+UkVDT1JEXzAyNQ== | 09:34:10 | ???????? | DELETE
 
 TOTAL MODIFICATIONS: 2
 TOTAL DELETIONS: 1`
@@ -53,6 +53,24 @@ RECORD_022 -> AVAILABLE
 RECORD_023 -> AVAILABLE
 RECORD_024 -> AVAILABLE
 RECORD_025 -> BACKUP_PENDING`
+
+const ARCHIVE_MANIFEST = `NORTHSTAR ARCHIVE MANIFEST
+SNAPSHOT 17-04-2018
+ORIGINAL ACCESSION IDENTIFIERS
+
+RECORD_021 | A-2018-007
+RECORD_022 | A-2018-008
+RECORD_023 | A-2018-009
+RECORD_024 | A-2018-010
+RECORD_025 | A-2018-017
+RECORD_026 | A-2018-011
+RECORD_027 | A-2018-012
+RECORD_028 | A-2018-013
+RECORD_029 | A-2018-014
+RECORD_030 | A-2018-015
+
+Accession numbers are not sequential. They were assigned
+before the archive records were renumbered.`
 
 const NAV = [
   ['/', 'Incident'],
@@ -237,7 +255,7 @@ export function renderReport() {
 
   <section class="card">
     <h2>How to work</h2>
-    <p>Compare the three evidence files. Establish what happened, which record left the archive, and what the backup system needs before it will release a copy. Record your findings on the worksheet before using the recovery console.</p>
+    <p>Compare the four evidence files. Establish what happened, which record left the archive, and what the backup system needs before it will release a copy. Not every file was written by the same system, and not every line can be read at face value. Record your findings on the worksheet before using the recovery console.</p>
   </section>
 </main>`
   })
@@ -250,7 +268,7 @@ export function renderEvidence() {
     body: `<main>
   <p class="eyebrow">EVIDENCE FILES</p>
   <h1>Recovered evidence</h1>
-  <p class="lede">Three files survived the cleanup. Read them together.</p>
+  <p class="lede">Four files survived the cleanup. Read them together.</p>
 
   <section class="card">
     <p class="file">EVIDENCE A · access_logs.txt</p>
@@ -265,6 +283,11 @@ export function renderEvidence() {
   <section class="card">
     <p class="file">EVIDENCE C · archive_snapshot.txt</p>
     <pre>${escapeHtml(ARCHIVE_SNAPSHOT)}</pre>
+  </section>
+
+  <section class="card">
+    <p class="file">EVIDENCE D · archive_manifest.idx</p>
+    <pre>${escapeHtml(ARCHIVE_MANIFEST)}</pre>
   </section>
 
   <div class="actions"><a href="/snapshot">View the snapshot summary →</a></div>
@@ -303,7 +326,7 @@ export function renderSnapshot() {
       ${tableRows}
       </tbody>
     </table>
-    <p class="muted" style="margin-top:16px">Archive status: PARTIAL. One record is absent from the live archive.</p>
+    <p class="muted" style="margin-top:16px">Source: backup controller snapshot, captured outside the archive host. Archive status: PARTIAL.</p>
   </section>
 
   <div class="actions"><a href="/backup">Open the backup repository →</a></div>
@@ -324,33 +347,41 @@ export function renderBackup({ error } = {}) {
     <table>
       <thead><tr><th>Backup file</th><th>State</th></tr></thead>
       <tbody>
-        <tr><td>record_021.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
-        <tr><td>record_022.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
-        <tr><td>record_023.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
-        <tr><td>record_024.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
-        <tr><td>record_025.bak</td><td><span class="status warn">RECOVERY REFERENCE REQUIRED</span></td></tr>
+        <tr><td>A-2018-007.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-008.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-009.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-010.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-011.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-012.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-013.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-014.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-015.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
+        <tr><td>A-2018-017.bak</td><td><span class="status ok">AVAILABLE</span></td></tr>
       </tbody>
     </table>
+    <p class="muted" style="margin-top:16px">Backups are listed by original accession identifier.</p>
   </section>
 
   <section class="card">
     <h3>Backup maintenance note</h3>
     <blockquote>BACKUP MAINTENANCE NOTE
 
-Backup files retain their original record identifiers.
+Backup files are indexed by the record's original accession
+identifier, not by its current archive number.
+
 Deleted archive records are not automatically removed
 from the backup repository.
 
-Use the original identifier to request recovery.</blockquote>
+Use the original accession identifier to request recovery.</blockquote>
   </section>
 
   <section class="card">
     <h2>Recovery console</h2>
-    <p>Enter the original record identifier to retrieve its backup.</p>
+    <p>Enter the original accession identifier to retrieve its backup.</p>
     <form method="post" action="/recover">
-      <label for="reference">Recovery reference</label>
-      <input id="reference" name="reference" type="text" inputmode="numeric" maxlength="12" autocomplete="off" required placeholder="e.g. 000">
-      <p class="muted" style="margin-top:6px">Numeric identifier only. The backup filename is not a recovery reference.</p>
+      <label for="reference">Recovery reference (accession)</label>
+      <input id="reference" name="reference" type="text" maxlength="16" autocomplete="off" required placeholder="A-2018-000">
+      <p class="muted" style="margin-top:6px">The archive record number is not a recovery reference.</p>
       <button type="submit">Request recovery</button>
     </form>
     ${error ? `<p class="notice error">${escapeHtml(error)}</p>` : ''}
@@ -411,15 +442,15 @@ export function renderReportWorksheet() {
         <input type="text" aria-label="Answer 1" autocomplete="off">
       </div>
       <div class="question">
-        <p>2. Which record was deleted?</p>
+        <p>2. Which record is actually missing from the archive?</p>
         <input type="text" aria-label="Answer 2" autocomplete="off">
       </div>
       <div class="question">
-        <p>3. What is the original recovery identifier?</p>
+        <p>3. What is its original accession identifier?</p>
         <input type="text" aria-label="Answer 3" autocomplete="off">
       </div>
     </div>
-    <p class="muted" style="margin-top:18px">This worksheet stays in your browser. It is not submitted; the recovery console is the system that checks your answer.</p>
+    <p class="muted" style="margin-top:18px">This worksheet stays in your browser. It is not submitted; the recovery console is the system that checks your answer. The manifest holds the accession map.</p>
   </section>
 
   <section class="card">

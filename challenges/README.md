@@ -73,15 +73,17 @@ FLAG_CHALLENGE_6='your_flag_here' node server.js
 The portal is on <http://localhost:4002>. It presents an incident report, the
 three evidence files, an archive snapshot, a worksheet and a backup repository.
 
-The intended path is: correlate the access log and modification history to find
-`system_admin`, see that `RECORD_025` is missing in the snapshot, then enter its
-numeric identifier (`025`) in the recovery console. Only a successful POST to
-`/recover` renders the recovered record containing the flag. `GET /recovered`
-returns `404`, and no other page, backup listing or static asset contains it.
+The intended path is: notice that the access log blames `RECORD_024`, but the
+backup-controller snapshot shows 024 intact and `RECORD_025` missing; decode the
+Base64 record field in the modification history to confirm 025; look up its
+original accession (`A-2018-017`) in the manifest; then enter that accession in
+the recovery console. Only a successful POST to `/recover` renders the recovered
+record containing the flag. `GET /recovered` returns `404`, and no other page,
+backup listing or static asset contains it.
 
-The console accepts the numeric identifier only; the backup filename
-(`record_025.bak`) is not a recovery reference. Failed attempts are capped per
-address as a minimal anti-guessing safeguard.
+The console accepts the accession (`017` or `A-2018-017`). The archive record
+number (`025`) and the backup filename (`record_025.bak`) are rejected. Failed
+attempts are capped per address as a minimal anti-guessing safeguard.
 
 ## Run isolated in Docker
 
