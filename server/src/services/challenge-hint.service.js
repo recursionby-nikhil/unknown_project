@@ -1,5 +1,6 @@
 import { prisma } from '../config/database.js'
 import { getParticipantChallenges } from './challenge.service.js'
+import { hintPenalty } from '../utils/scoring.util.js'
 
 // Reuse the progression service so hint access obeys the same rules as
 // challenge access: LIVE event, active registration, mode availability
@@ -32,7 +33,8 @@ async function getChallengeForParticipant(slug, challengeSlug, userId) {
     },
     select: {
       id: true,
-      status: true
+      status: true,
+      points: true
     }
   })
 
@@ -123,8 +125,17 @@ export async function getChallengeHints(slug, challengeSlug, userId) {
   // not unlocked yet.
   const nextHint = hints.find(hint => !unlockedIds.has(hint.id)) ?? null
 
+  // Surface the penalty before the unlock button, so the cost is never a
+  // surprise. Team unlocks are shared, and each member sees the same state.
+  const penalty = hintPenalty(challenge.points, unlockedIds.size)
+
   return {
     challengeId: challenge.id,
+    basePoints: challenge.points,
+    hintsUnlocked: unlockedIds.size,
+    pointsPerHint: penalty.pointsPerHint,
+    pointsDeducted: penalty.pointsDeducted,
+    pointsIfSolved: penalty.awardedPoints,
     hints: hints.map(hint => {
       const isUnlocked = unlockedIds.has(hint.id)
 

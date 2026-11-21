@@ -11,6 +11,7 @@ export default function ChallengeDetail() {
 
   const [challenge, setChallenge] = useState(null)
   const [hints, setHints] = useState([])
+  const [hintMeta, setHintMeta] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -37,6 +38,7 @@ export default function ChallengeDetail() {
 
       setChallenge(challengeResponse.data.challenge)
       setHints(hintResponse.data.hints)
+      setHintMeta(hintResponse.data)
     } catch (err) {
       setError(
         err.response?.data?.error ||
@@ -51,6 +53,7 @@ export default function ChallengeDetail() {
     setLoading(true)
     setChallenge(null)
     setHints([])
+    setHintMeta(null)
     setResult(null)
     setFlag('')
     loadChallenge()
@@ -92,6 +95,7 @@ export default function ChallengeDetail() {
 
       const hintResponse = await api.get(`${challengeApiPath}/hints`)
       setHints(hintResponse.data.hints)
+      setHintMeta(hintResponse.data)
     } catch (err) {
       setHintError(
         err.response?.data?.error || 'Unable to unlock this hint.'
@@ -214,7 +218,16 @@ export default function ChallengeDetail() {
               <p className="eyebrow">PROGRESSIVE HINTS</p>
 
               <p className="description">
-                Hints carry no score penalty. Unlock them one at a time.
+                {hintMeta && hintMeta.pointsPerHint > 0 ? (
+                  <>
+                    Each hint costs {hintMeta.pointsPerHint} points (10% of this
+                    mission). Unlock them one at a time.
+                    {hintMeta.hintsUnlocked > 0 &&
+                      ` Solving now awards ${hintMeta.pointsIfSolved} of ${hintMeta.basePoints}.`}
+                  </>
+                ) : (
+                  'Hints carry no score penalty. Unlock them one at a time.'
+                )}
               </p>
 
               {hintError && <p className="form-error">{hintError}</p>}
@@ -257,7 +270,9 @@ export default function ChallengeDetail() {
                       >
                         {unlockingHintId === hint.id
                           ? 'UNLOCKING...'
-                          : `UNLOCK HINT ${hint.orderNumber}`}
+                          : hintMeta && hintMeta.pointsPerHint > 0
+                            ? `UNLOCK HINT ${hint.orderNumber} (−${hintMeta.pointsPerHint} PTS)`
+                            : `UNLOCK HINT ${hint.orderNumber}`}
                       </button>
                     )}
 

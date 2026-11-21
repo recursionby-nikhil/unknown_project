@@ -2,6 +2,7 @@
 import { prisma } from '../config/database.js'
 import { getParticipantChallenges } from './challenge.service.js'
 import { hashFlag, verifyFlag } from '../utils/flag.util.js'
+import { hintPenalty } from '../utils/scoring.util.js'
 
 function throwError(code) {
   throw new Error(code)
@@ -233,7 +234,30 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         }
       }
 
-      // 7. Create the solve record.
+      // 7. Apply the hint penalty. Team hints are shared with every member,
+      // so count distinct hints across the squad rather than one per row.
+      const hintRegistrationIds = squad
+        ? squad.members.map(member => member.registrationId)
+        : [registration.id]
+
+      const unlockedHints = await tx.hintUnlock.findMany({
+        where: {
+          eventId: progress.eventId,
+          registrationId: { in: hintRegistrationIds },
+          hint: { challengeId: currentChallenge.id }
+        },
+        select: { hintId: true },
+        distinct: ['hintId']
+      })
+
+      const hintsUsed = unlockedHints.length
+      const {
+        pointsPerHint,
+        pointsDeducted,
+        awardedPoints
+      } = hintPenalty(currentChallenge.points, hintsUsed)
+
+      // 8. Create the solve record.
       const solve = await tx.challengeSolve.create({
         data: {
           eventId: progress.eventId,
@@ -241,18 +265,18 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
           soloRegistrationId: squad ? null : registration.id,
           squadId: squad?.id ?? null,
           submittedByRegistrationId: registration.id,
-          pointsAwarded: currentChallenge.points
+          pointsAwarded: awardedPoints
         }
       })
 
-      // 8. Award individual points for solo participation.
+      // 9. Award individual points for solo participation.
       if (!squad) {
         await tx.individualReward.create({
           data: {
             eventId: progress.eventId,
             solveId: solve.id,
             registrationId: registration.id,
-            points: currentChallenge.points
+            points: awardedPoints
           }
         })
 
@@ -260,12 +284,17 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
           correct: true,
           solved: true,
           alreadySolved: false,
-          pointsAwarded: currentChallenge.points,
+          pointsAwarded: awardedPoints,
+          hintPenalty: {
+            hintsUsed,
+            pointsPerHint,
+            pointsDeducted
+          },
           message: 'Correct flag! Challenge solved.'
         }
       }
 
-      // 9. Award full points to the team.
+      // 10. Award the reduced total to the team.
       const memberRegistrationIds = squad.members.map(
         member => member.registrationId
       )
@@ -278,14 +307,14 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
       }
 
       const individualPoints = Math.floor(
-        currentChallenge.points / memberRegistrationIds.length
+        awardedPoints / memberRegistrationIds.length
       )
 
       await tx.teamReward.create({
         data: {
           eventId: progress.eventId,
           solveId: solve.id,
-          points: currentChallenge.points
+          points: awardedPoints
         }
       })
 
@@ -303,9 +332,14 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         correct: true,
         solved: true,
         alreadySolved: false,
-        pointsAwarded: currentChallenge.points,
+        pointsAwarded: awardedPoints,
         individualPointsAwarded: individualPoints,
-        teamPointsAwarded: currentChallenge.points,
+        teamPointsAwarded: awardedPoints,
+        hintPenalty: {
+          hintsUsed,
+          pointsPerHint,
+          pointsDeducted
+        },
         message: 'Correct flag! Your team solved the challenge.'
       }
     })

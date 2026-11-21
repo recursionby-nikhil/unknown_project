@@ -18,7 +18,7 @@ These come from the schema and services, not from taste:
 | Main missions unlock **strictly sequentially** in `sortOrder` | `challenge.service.js` | Mission 2 is locked until mission 1 is solved, 3 until 2, etc. |
 | Optional challenges never block and are always visible | `challenge.service.js` | Side missions can be picked up at any time. |
 | A non-optional challenge that is `SOLO`-only blocks every team, and vice versa | same | **All main-chain missions must be `mode: BOTH`.** Mode-specific challenges may only be optional. |
-| Points must be positive; solves and rewards are immutable | DB checks, `challenge-submission.service.js` | No negative or penalty scoring; hints are free. |
+| Points must be positive; solves and rewards are immutable | DB checks, `challenge-submission.service.js` | Each hint costs 10% of the challenge award; the deduction is snapshotted at solve time. |
 | Flags stored only as HMAC-SHA256; plaintext never persisted | `flag.util.js` | Organizers must keep the plaintext list safe; `FLAG_HMAC_SECRET` must not rotate. |
 | No real campus or third-party infrastructure | `AGENTS.md` | Missions 2–4 need project-owned sandbox services with explicit scope statements in the briefing. |
 
@@ -107,7 +107,7 @@ status: PUBLISHED
 4. Open a listed record to learn the id format.
 5. Request `...challenge-2?archive=record004` and read the final transmission.
 
-**Hints** (seeded, no score penalty)
+**Hints** (seeded; each costs 10% of this challenge's base points)
 
 1. `The front door is a decoy, and it tells you so. Read what it says very literally.`
 2. `Ports are numbers. The clue points at a year, and this operation has one.`
@@ -196,7 +196,7 @@ status: PUBLISHED
 
 Browser only: no scanning, no devtools, no source inspection, no terminal.
 
-**Hints** (seeded, no score penalty)
+**Hints** (seeded; each costs 10% of this challenge's base points)
 
 1. `Websites publish a small file that tells search-engine crawlers what they may read. It also lists the directories they should leave alone.`
 2. `Look for robots.txt at the root of the site: http://localhost:3000/robots.txt`
@@ -290,7 +290,7 @@ status: PUBLISHED
 4. Edit the payload to `"role": "admin"` and rebuild the token.
 5. Restore the rebuilt token, then open `/admin`.
 
-**Hints** (seeded, no score penalty)
+**Hints** (seeded; each costs 10% of this challenge's base points)
 
 1. `Your dashboard shows how your session is represented. Read the token it displays.`
 2. `The middle section of a token is readable JSON. Look for the field that describes what your account is allowed to do.`
@@ -375,7 +375,7 @@ the method (two layers, reversed) and the rotation metadata, not the tables.
 - No sandbox, no host, no JavaScript. Players can use paper.
 - "CHECK THE LOG" hands the story to mission 6 (`incident.log`).
 
-**Hints** (seeded, free, unlocked in order)
+**Hints** (seeded, unlocked in order; each costs 10% of this challenge's base points)
 
 1. `The transmission has two transformations. Reverse them in the opposite order.`
 2. `The first transformation is Base64: it encodes bytes as printable characters, and it is not encryption. The result is still not the final message.`
@@ -476,7 +476,7 @@ status: PUBLISHED
    `A-2018-017` in the console.
 7. The recovered record renders FLAG 06 and names the erased original operator.
 
-**Hints** (seeded, free, unlocked in order; merged from the five-step draft to
+**Hints** (seeded, unlocked in order; each costs 10% of this challenge's base points; merged from the five-step draft to
 fit the platform's three-hint limit)
 
 1. `The access log and the archive snapshot disagree about which record was deleted. Work out which source the archive itself wrote.`
@@ -603,7 +603,7 @@ The full Base62 value is
 - Closing line: *PROJECT UNKNOWN was not erased because it failed. It was erased
   because it worked.*
 
-**Hints** (seeded, free, unlocked in order; the draft's four hints were merged to
+**Hints** (seeded, unlocked in order; each costs 10% of this challenge's base points; the draft's four hints were merged to
 fit the platform's three-hint limit)
 
 1. `The six flags contain more than six answers. Look at how each one ends.`
@@ -706,6 +706,12 @@ Before any mission can be published:
 3. **Finale hint gating — decided.** Mission 7 is intentionally unsolvable
    without hints; hints 1–3 are the solve path and hint 3 is mandatory. The
    portal must not gain a key standard or a fragment-length display.
+4. **Hint penalty — decided.** Each unlocked hint costs 10% of the challenge's
+   base points, rounded down (maximum three hints, so a solve keeps at least
+   70%). The deduction is applied when the solve is created and snapshotted into
+   `ChallengeSolve.pointsAwarded`, `IndividualReward.points` and
+   `TeamReward.points`. For teams, distinct hints are counted once across the
+   squad. Existing solves are not recalculated.
 
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
 ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;

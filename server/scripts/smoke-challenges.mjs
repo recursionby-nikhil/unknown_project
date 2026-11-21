@@ -132,13 +132,22 @@ async function main() {
   const h0b = await call('GET', `/events/${eventSlug}/challenges/smoke-solo/hints`, { cookie: solo.cookie })
   check('only unlocked content shown', h0b.data.hints[0].content === 'Hint 1 for smoke-solo' && h0b.data.hints[1].content === undefined)
   check('next hint advances', h0b.data.hints[1].isNext === true)
+  check('hint cost is exposed', h0b.data.pointsPerHint === 10 && h0b.data.hintsUnlocked === 1, JSON.stringify(h0b.data))
+  check('projected award after one hint', h0b.data.pointsIfSolved === 90 && h0b.data.basePoints === 100)
+
+  await call('POST', `/events/${eventSlug}/challenges/smoke-solo/hints/${hints['smoke-solo'][1].id}/unlock`, { cookie: solo.cookie })
+  await call('POST', `/events/${eventSlug}/challenges/smoke-solo/hints/${hints['smoke-solo'][2].id}/unlock`, { cookie: solo.cookie })
+  const h0c = await call('GET', `/events/${eventSlug}/challenges/smoke-solo/hints`, { cookie: solo.cookie })
+  check('three hints cost 30%', h0c.data.hintsUnlocked === 3 && h0c.data.pointsDeducted === 30 && h0c.data.pointsIfSolved === 70)
 
   const wrong = await call('POST', `/events/${eventSlug}/challenges/smoke-solo/submit`, { cookie: solo.cookie, body: { flag: 'nope' } })
   check('wrong flag', wrong.status === 200 && wrong.data.correct === false && wrong.data.solved === false)
 
   const right = await call('POST', `/events/${eventSlug}/challenges/smoke-solo/submit`, { cookie: solo.cookie, body: { flag: '  solo_flag_1  ' } })
-  check('solo solve', right.status === 200 && right.data.correct === true && right.data.pointsAwarded === 100,
+  check('solo solve applies the hint penalty', right.status === 200 && right.data.correct === true && right.data.pointsAwarded === 70,
     JSON.stringify(right.data))
+  check('hint penalty is reported', right.data.hintPenalty?.hintsUsed === 3 && right.data.hintPenalty?.pointsDeducted === 30,
+    JSON.stringify(right.data.hintPenalty))
 
   const again = await call('POST', `/events/${eventSlug}/challenges/smoke-solo/submit`, { cookie: solo.cookie, body: { flag: 'solo_flag_1' } })
   check('duplicate solve not re-awarded', again.data.alreadySolved === true)
@@ -167,10 +176,10 @@ async function main() {
   const soloSubs = submissions.filter(s => s.registrationId === (solves.find(sv => sv.soloRegistrationId)?.soloRegistrationId))
 
   check('two solves', solves.length === 2, String(solves.length))
-  check('one team reward of 100', teamRewards.length === 1 && teamRewards[0].points === 100)
+  check('one team reward of 90', teamRewards.length === 1 && teamRewards[0].points === 90, JSON.stringify(teamRewards))
   check('three individual rewards', individualRewards.length === 3, String(individualRewards.length))
-  check('solo reward 100', individualRewards.some(r => r.points === 100))
-  check('team split 50/50', individualRewards.filter(r => r.points === 50).length === 2)
+  check('solo reward 70 after three hints', individualRewards.some(r => r.points === 70), JSON.stringify(individualRewards))
+  check('team split 45/45 after one hint', individualRewards.filter(r => r.points === 45).length === 2)
   check('submissions recorded', submissions.length >= 4, String(submissions.length))
   check('no plaintext flag stored', soloSubs.every(s => /^[a-f0-9]{64}$/.test(s.submittedFlagHash)))
   check('submission attribution', submissions.every(s => s.registrationId && s.eventId === event.id))
