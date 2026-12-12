@@ -6,7 +6,6 @@ import cookieParser from 'cookie-parser'
 
 import healthRoutes from './routes/health.routes.js'
 import authRoutes from './routes/auth.routes.js'
-import teamRoutes from './routes/teams.routes.js'
 import challengeRoutes from './routes/challenge.routes.js'
 
 const app = express()
@@ -18,7 +17,6 @@ app.use(cookieParser())
 app.use('/api/health', healthRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/events', eventRoutes)
-app.use('/api/events', teamRoutes)
 app.use('/api/events', challengeRoutes)
 
 app.use((err, req, res, next) => {

@@ -231,8 +231,6 @@ export type EventWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   registrations?: Prisma.EventRegistrationListRelationFilter
-  squads?: Prisma.SquadListRelationFilter
-  teamChanges?: Prisma.TeamChangeListRelationFilter
   challenges?: Prisma.ChallengeListRelationFilter
 }
 
@@ -249,8 +247,6 @@ export type EventOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   registrations?: Prisma.EventRegistrationOrderByRelationAggregateInput
-  squads?: Prisma.SquadOrderByRelationAggregateInput
-  teamChanges?: Prisma.TeamChangeOrderByRelationAggregateInput
   challenges?: Prisma.ChallengeOrderByRelationAggregateInput
 }
 
@@ -270,8 +266,6 @@ export type EventWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Event"> | Date | string
   registrations?: Prisma.EventRegistrationListRelationFilter
-  squads?: Prisma.SquadListRelationFilter
-  teamChanges?: Prisma.TeamChangeListRelationFilter
   challenges?: Prisma.ChallengeListRelationFilter
 }, "id" | "slug">
 
@@ -322,8 +316,6 @@ export type EventCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeCreateNestedManyWithoutEventInput
   challenges?: Prisma.ChallengeCreateNestedManyWithoutEventInput
 }
 
@@ -340,8 +332,6 @@ export type EventUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadUncheckedCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutEventInput
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutEventInput
 }
 
@@ -358,8 +348,6 @@ export type EventUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUpdateManyWithoutEventNestedInput
   challenges?: Prisma.ChallengeUpdateManyWithoutEventNestedInput
 }
 
@@ -376,8 +364,6 @@ export type EventUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUncheckedUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUncheckedUpdateManyWithoutEventNestedInput
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutEventNestedInput
 }
 
@@ -492,34 +478,6 @@ export type EventUpdateOneRequiredWithoutRegistrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.EventUpdateWithoutRegistrationsInput>, Prisma.EventUncheckedUpdateWithoutRegistrationsInput>
 }
 
-export type EventCreateNestedOneWithoutSquadsInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutSquadsInput, Prisma.EventUncheckedCreateWithoutSquadsInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSquadsInput
-  connect?: Prisma.EventWhereUniqueInput
-}
-
-export type EventUpdateOneRequiredWithoutSquadsNestedInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutSquadsInput, Prisma.EventUncheckedCreateWithoutSquadsInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutSquadsInput
-  upsert?: Prisma.EventUpsertWithoutSquadsInput
-  connect?: Prisma.EventWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutSquadsInput, Prisma.EventUpdateWithoutSquadsInput>, Prisma.EventUncheckedUpdateWithoutSquadsInput>
-}
-
-export type EventCreateNestedOneWithoutTeamChangesInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutTeamChangesInput, Prisma.EventUncheckedCreateWithoutTeamChangesInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutTeamChangesInput
-  connect?: Prisma.EventWhereUniqueInput
-}
-
-export type EventUpdateOneRequiredWithoutTeamChangesNestedInput = {
-  create?: Prisma.XOR<Prisma.EventCreateWithoutTeamChangesInput, Prisma.EventUncheckedCreateWithoutTeamChangesInput>
-  connectOrCreate?: Prisma.EventCreateOrConnectWithoutTeamChangesInput
-  upsert?: Prisma.EventUpsertWithoutTeamChangesInput
-  connect?: Prisma.EventWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EventUpdateToOneWithWhereWithoutTeamChangesInput, Prisma.EventUpdateWithoutTeamChangesInput>, Prisma.EventUncheckedUpdateWithoutTeamChangesInput>
-}
-
 export type EventCreateNestedOneWithoutChallengesInput = {
   create?: Prisma.XOR<Prisma.EventCreateWithoutChallengesInput, Prisma.EventUncheckedCreateWithoutChallengesInput>
   connectOrCreate?: Prisma.EventCreateOrConnectWithoutChallengesInput
@@ -546,8 +504,6 @@ export type EventCreateWithoutRegistrationsInput = {
   endsAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  squads?: Prisma.SquadCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeCreateNestedManyWithoutEventInput
   challenges?: Prisma.ChallengeCreateNestedManyWithoutEventInput
 }
 
@@ -563,8 +519,6 @@ export type EventUncheckedCreateWithoutRegistrationsInput = {
   endsAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  squads?: Prisma.SquadUncheckedCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutEventInput
   challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutEventInput
 }
 
@@ -596,8 +550,6 @@ export type EventUpdateWithoutRegistrationsInput = {
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  squads?: Prisma.SquadUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUpdateManyWithoutEventNestedInput
   challenges?: Prisma.ChallengeUpdateManyWithoutEventNestedInput
 }
 
@@ -613,176 +565,6 @@ export type EventUncheckedUpdateWithoutRegistrationsInput = {
   endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  squads?: Prisma.SquadUncheckedUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUncheckedUpdateManyWithoutEventNestedInput
-  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutEventNestedInput
-}
-
-export type EventCreateWithoutSquadsInput = {
-  id?: string
-  name: string
-  slug: string
-  description?: string | null
-  status?: $Enums.EventStatus
-  registrationOpensAt?: Date | string | null
-  registrationClosesAt?: Date | string | null
-  startsAt?: Date | string | null
-  endsAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeCreateNestedManyWithoutEventInput
-  challenges?: Prisma.ChallengeCreateNestedManyWithoutEventInput
-}
-
-export type EventUncheckedCreateWithoutSquadsInput = {
-  id?: string
-  name: string
-  slug: string
-  description?: string | null
-  status?: $Enums.EventStatus
-  registrationOpensAt?: Date | string | null
-  registrationClosesAt?: Date | string | null
-  startsAt?: Date | string | null
-  endsAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutEventInput
-  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutEventInput
-}
-
-export type EventCreateOrConnectWithoutSquadsInput = {
-  where: Prisma.EventWhereUniqueInput
-  create: Prisma.XOR<Prisma.EventCreateWithoutSquadsInput, Prisma.EventUncheckedCreateWithoutSquadsInput>
-}
-
-export type EventUpsertWithoutSquadsInput = {
-  update: Prisma.XOR<Prisma.EventUpdateWithoutSquadsInput, Prisma.EventUncheckedUpdateWithoutSquadsInput>
-  create: Prisma.XOR<Prisma.EventCreateWithoutSquadsInput, Prisma.EventUncheckedCreateWithoutSquadsInput>
-  where?: Prisma.EventWhereInput
-}
-
-export type EventUpdateToOneWithWhereWithoutSquadsInput = {
-  where?: Prisma.EventWhereInput
-  data: Prisma.XOR<Prisma.EventUpdateWithoutSquadsInput, Prisma.EventUncheckedUpdateWithoutSquadsInput>
-}
-
-export type EventUpdateWithoutSquadsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-  registrationOpensAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  registrationClosesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUpdateManyWithoutEventNestedInput
-  challenges?: Prisma.ChallengeUpdateManyWithoutEventNestedInput
-}
-
-export type EventUncheckedUpdateWithoutSquadsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-  registrationOpensAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  registrationClosesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUncheckedUpdateManyWithoutEventNestedInput
-  challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutEventNestedInput
-}
-
-export type EventCreateWithoutTeamChangesInput = {
-  id?: string
-  name: string
-  slug: string
-  description?: string | null
-  status?: $Enums.EventStatus
-  registrationOpensAt?: Date | string | null
-  registrationClosesAt?: Date | string | null
-  startsAt?: Date | string | null
-  endsAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadCreateNestedManyWithoutEventInput
-  challenges?: Prisma.ChallengeCreateNestedManyWithoutEventInput
-}
-
-export type EventUncheckedCreateWithoutTeamChangesInput = {
-  id?: string
-  name: string
-  slug: string
-  description?: string | null
-  status?: $Enums.EventStatus
-  registrationOpensAt?: Date | string | null
-  registrationClosesAt?: Date | string | null
-  startsAt?: Date | string | null
-  endsAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadUncheckedCreateNestedManyWithoutEventInput
-  challenges?: Prisma.ChallengeUncheckedCreateNestedManyWithoutEventInput
-}
-
-export type EventCreateOrConnectWithoutTeamChangesInput = {
-  where: Prisma.EventWhereUniqueInput
-  create: Prisma.XOR<Prisma.EventCreateWithoutTeamChangesInput, Prisma.EventUncheckedCreateWithoutTeamChangesInput>
-}
-
-export type EventUpsertWithoutTeamChangesInput = {
-  update: Prisma.XOR<Prisma.EventUpdateWithoutTeamChangesInput, Prisma.EventUncheckedUpdateWithoutTeamChangesInput>
-  create: Prisma.XOR<Prisma.EventCreateWithoutTeamChangesInput, Prisma.EventUncheckedCreateWithoutTeamChangesInput>
-  where?: Prisma.EventWhereInput
-}
-
-export type EventUpdateToOneWithWhereWithoutTeamChangesInput = {
-  where?: Prisma.EventWhereInput
-  data: Prisma.XOR<Prisma.EventUpdateWithoutTeamChangesInput, Prisma.EventUncheckedUpdateWithoutTeamChangesInput>
-}
-
-export type EventUpdateWithoutTeamChangesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-  registrationOpensAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  registrationClosesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUpdateManyWithoutEventNestedInput
-  challenges?: Prisma.ChallengeUpdateManyWithoutEventNestedInput
-}
-
-export type EventUncheckedUpdateWithoutTeamChangesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
-  registrationOpensAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  registrationClosesAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUncheckedUpdateManyWithoutEventNestedInput
   challenges?: Prisma.ChallengeUncheckedUpdateManyWithoutEventNestedInput
 }
 
@@ -799,8 +581,6 @@ export type EventCreateWithoutChallengesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeCreateNestedManyWithoutEventInput
 }
 
 export type EventUncheckedCreateWithoutChallengesInput = {
@@ -816,8 +596,6 @@ export type EventUncheckedCreateWithoutChallengesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutEventInput
-  squads?: Prisma.SquadUncheckedCreateNestedManyWithoutEventInput
-  teamChanges?: Prisma.TeamChangeUncheckedCreateNestedManyWithoutEventInput
 }
 
 export type EventCreateOrConnectWithoutChallengesInput = {
@@ -849,8 +627,6 @@ export type EventUpdateWithoutChallengesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUpdateManyWithoutEventNestedInput
 }
 
 export type EventUncheckedUpdateWithoutChallengesInput = {
@@ -866,8 +642,6 @@ export type EventUncheckedUpdateWithoutChallengesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutEventNestedInput
-  squads?: Prisma.SquadUncheckedUpdateManyWithoutEventNestedInput
-  teamChanges?: Prisma.TeamChangeUncheckedUpdateManyWithoutEventNestedInput
 }
 
 
@@ -877,15 +651,11 @@ export type EventUncheckedUpdateWithoutChallengesInput = {
 
 export type EventCountOutputType = {
   registrations: number
-  squads: number
-  teamChanges: number
   challenges: number
 }
 
 export type EventCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registrations?: boolean | EventCountOutputTypeCountRegistrationsArgs
-  squads?: boolean | EventCountOutputTypeCountSquadsArgs
-  teamChanges?: boolean | EventCountOutputTypeCountTeamChangesArgs
   challenges?: boolean | EventCountOutputTypeCountChallengesArgs
 }
 
@@ -909,20 +679,6 @@ export type EventCountOutputTypeCountRegistrationsArgs<ExtArgs extends runtime.T
 /**
  * EventCountOutputType without action
  */
-export type EventCountOutputTypeCountSquadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SquadWhereInput
-}
-
-/**
- * EventCountOutputType without action
- */
-export type EventCountOutputTypeCountTeamChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TeamChangeWhereInput
-}
-
-/**
- * EventCountOutputType without action
- */
 export type EventCountOutputTypeCountChallengesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChallengeWhereInput
 }
@@ -941,8 +697,6 @@ export type EventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   registrations?: boolean | Prisma.Event$registrationsArgs<ExtArgs>
-  squads?: boolean | Prisma.Event$squadsArgs<ExtArgs>
-  teamChanges?: boolean | Prisma.Event$teamChangesArgs<ExtArgs>
   challenges?: boolean | Prisma.Event$challengesArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["event"]>
@@ -992,8 +746,6 @@ export type EventSelectScalar = {
 export type EventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "status" | "registrationOpensAt" | "registrationClosesAt" | "startsAt" | "endsAt" | "createdAt" | "updatedAt", ExtArgs["result"]["event"]>
 export type EventInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registrations?: boolean | Prisma.Event$registrationsArgs<ExtArgs>
-  squads?: boolean | Prisma.Event$squadsArgs<ExtArgs>
-  teamChanges?: boolean | Prisma.Event$teamChangesArgs<ExtArgs>
   challenges?: boolean | Prisma.Event$challengesArgs<ExtArgs>
   _count?: boolean | Prisma.EventCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1004,8 +756,6 @@ export type $EventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Event"
   objects: {
     registrations: Prisma.$EventRegistrationPayload<ExtArgs>[]
-    squads: Prisma.$SquadPayload<ExtArgs>[]
-    teamChanges: Prisma.$TeamChangePayload<ExtArgs>[]
     challenges: Prisma.$ChallengePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1415,8 +1165,6 @@ readonly fields: EventFieldRefs;
 export interface Prisma__EventClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   registrations<T extends Prisma.Event$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  squads<T extends Prisma.Event$squadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$squadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SquadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  teamChanges<T extends Prisma.Event$teamChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$teamChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   challenges<T extends Prisma.Event$challengesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Event$challengesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChallengePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1872,54 +1620,6 @@ export type Event$registrationsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.EventRegistrationScalarFieldEnum | Prisma.EventRegistrationScalarFieldEnum[]
-}
-
-/**
- * Event.squads
- */
-export type Event$squadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Squad
-   */
-  select?: Prisma.SquadSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Squad
-   */
-  omit?: Prisma.SquadOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SquadInclude<ExtArgs> | null
-  where?: Prisma.SquadWhereInput
-  orderBy?: Prisma.SquadOrderByWithRelationInput | Prisma.SquadOrderByWithRelationInput[]
-  cursor?: Prisma.SquadWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SquadScalarFieldEnum | Prisma.SquadScalarFieldEnum[]
-}
-
-/**
- * Event.teamChanges
- */
-export type Event$teamChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeamChange
-   */
-  select?: Prisma.TeamChangeSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeamChange
-   */
-  omit?: Prisma.TeamChangeOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeamChangeInclude<ExtArgs> | null
-  where?: Prisma.TeamChangeWhereInput
-  orderBy?: Prisma.TeamChangeOrderByWithRelationInput | Prisma.TeamChangeOrderByWithRelationInput[]
-  cursor?: Prisma.TeamChangeWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TeamChangeScalarFieldEnum | Prisma.TeamChangeScalarFieldEnum[]
 }
 
 /**

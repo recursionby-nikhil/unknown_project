@@ -201,7 +201,6 @@ export type UserWhereInput = {
   registrations?: Prisma.EventRegistrationListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   tokens?: Prisma.VerificationTokenListRelationFilter
-  createdSquads?: Prisma.SquadListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -215,7 +214,6 @@ export type UserOrderByWithRelationInput = {
   registrations?: Prisma.EventRegistrationOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   tokens?: Prisma.VerificationTokenOrderByRelationAggregateInput
-  createdSquads?: Prisma.SquadOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -232,7 +230,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   registrations?: Prisma.EventRegistrationListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
   tokens?: Prisma.VerificationTokenListRelationFilter
-  createdSquads?: Prisma.SquadListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -272,7 +269,6 @@ export type UserCreateInput = {
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -286,7 +282,6 @@ export type UserUncheckedCreateInput = {
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -300,7 +295,6 @@ export type UserUpdateInput = {
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -314,7 +308,6 @@ export type UserUncheckedUpdateInput = {
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -408,20 +401,6 @@ export type UserUpdateOneRequiredWithoutRegistrationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRegistrationsInput, Prisma.UserUpdateWithoutRegistrationsInput>, Prisma.UserUncheckedUpdateWithoutRegistrationsInput>
 }
 
-export type UserCreateNestedOneWithoutCreatedSquadsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSquadsInput, Prisma.UserUncheckedCreateWithoutCreatedSquadsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSquadsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutCreatedSquadsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSquadsInput, Prisma.UserUncheckedCreateWithoutCreatedSquadsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSquadsInput
-  upsert?: Prisma.UserUpsertWithoutCreatedSquadsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedSquadsInput, Prisma.UserUpdateWithoutCreatedSquadsInput>, Prisma.UserUncheckedUpdateWithoutCreatedSquadsInput>
-}
-
 export type UserCreateNestedOneWithoutSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
@@ -460,7 +439,6 @@ export type UserCreateWithoutRegistrationsInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRegistrationsInput = {
@@ -473,7 +451,6 @@ export type UserUncheckedCreateWithoutRegistrationsInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRegistrationsInput = {
@@ -502,7 +479,6 @@ export type UserUpdateWithoutRegistrationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRegistrationsInput = {
@@ -513,75 +489,6 @@ export type UserUncheckedUpdateWithoutRegistrationsInput = {
   emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  tokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUncheckedUpdateManyWithoutCreatedByNestedInput
-}
-
-export type UserCreateWithoutCreatedSquadsInput = {
-  id?: string
-  email: string
-  passwordHash: string
-  fullName: string
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  tokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutCreatedSquadsInput = {
-  id?: string
-  email: string
-  passwordHash: string
-  fullName: string
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  tokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutCreatedSquadsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSquadsInput, Prisma.UserUncheckedCreateWithoutCreatedSquadsInput>
-}
-
-export type UserUpsertWithoutCreatedSquadsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSquadsInput, Prisma.UserUncheckedUpdateWithoutCreatedSquadsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSquadsInput, Prisma.UserUncheckedCreateWithoutCreatedSquadsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutCreatedSquadsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSquadsInput, Prisma.UserUncheckedUpdateWithoutCreatedSquadsInput>
-}
-
-export type UserUpdateWithoutCreatedSquadsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  tokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutCreatedSquadsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -596,7 +503,6 @@ export type UserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -609,7 +515,6 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   tokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -638,7 +543,6 @@ export type UserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -651,7 +555,6 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   tokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutTokensInput = {
@@ -664,7 +567,6 @@ export type UserCreateWithoutTokensInput = {
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutTokensInput = {
@@ -677,7 +579,6 @@ export type UserUncheckedCreateWithoutTokensInput = {
   updatedAt?: Date | string
   registrations?: Prisma.EventRegistrationUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  createdSquads?: Prisma.SquadUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutTokensInput = {
@@ -706,7 +607,6 @@ export type UserUpdateWithoutTokensInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTokensInput = {
@@ -719,7 +619,6 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.EventRegistrationUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  createdSquads?: Prisma.SquadUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -731,14 +630,12 @@ export type UserCountOutputType = {
   registrations: number
   sessions: number
   tokens: number
-  createdSquads: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   registrations?: boolean | UserCountOutputTypeCountRegistrationsArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   tokens?: boolean | UserCountOutputTypeCountTokensArgs
-  createdSquads?: boolean | UserCountOutputTypeCountCreatedSquadsArgs
 }
 
 /**
@@ -772,13 +669,6 @@ export type UserCountOutputTypeCountTokensArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.VerificationTokenWhereInput
 }
 
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountCreatedSquadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.SquadWhereInput
-}
-
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -791,7 +681,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   tokens?: boolean | Prisma.User$tokensArgs<ExtArgs>
-  createdSquads?: boolean | Prisma.User$createdSquadsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -830,7 +719,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   registrations?: boolean | Prisma.User$registrationsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   tokens?: boolean | Prisma.User$tokensArgs<ExtArgs>
-  createdSquads?: boolean | Prisma.User$createdSquadsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -842,7 +730,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     registrations: Prisma.$EventRegistrationPayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     tokens: Prisma.$VerificationTokenPayload<ExtArgs>[]
-    createdSquads: Prisma.$SquadPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1249,7 +1136,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   registrations<T extends Prisma.User$registrationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tokens<T extends Prisma.User$tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  createdSquads<T extends Prisma.User$createdSquadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdSquadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SquadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1748,30 +1634,6 @@ export type User$tokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.VerificationTokenScalarFieldEnum | Prisma.VerificationTokenScalarFieldEnum[]
-}
-
-/**
- * User.createdSquads
- */
-export type User$createdSquadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Squad
-   */
-  select?: Prisma.SquadSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Squad
-   */
-  omit?: Prisma.SquadOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SquadInclude<ExtArgs> | null
-  where?: Prisma.SquadWhereInput
-  orderBy?: Prisma.SquadOrderByWithRelationInput | Prisma.SquadOrderByWithRelationInput[]
-  cursor?: Prisma.SquadWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.SquadScalarFieldEnum | Prisma.SquadScalarFieldEnum[]
 }
 
 /**

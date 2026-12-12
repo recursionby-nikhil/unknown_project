@@ -31,14 +31,6 @@ export const EventStatus = {
 export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
 
 
-export const ParticipationMode = {
-  SOLO: 'SOLO',
-  TEAM: 'TEAM'
-} as const
-
-export type ParticipationMode = (typeof ParticipationMode)[keyof typeof ParticipationMode]
-
-
 export const RegistrationStatus = {
   ACTIVE: 'ACTIVE',
   WITHDRAWN: 'WITHDRAWN',
@@ -48,39 +40,12 @@ export const RegistrationStatus = {
 export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof RegistrationStatus]
 
 
-export const SquadStatus = {
-  FORMING: 'FORMING',
-  LOCKED: 'LOCKED',
-  DISBANDED: 'DISBANDED'
-} as const
-
-export type SquadStatus = (typeof SquadStatus)[keyof typeof SquadStatus]
-
-
 export const TokenPurpose = {
   EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
   PASSWORD_RESET: 'PASSWORD_RESET'
 } as const
 
 export type TokenPurpose = (typeof TokenPurpose)[keyof typeof TokenPurpose]
-
-
-export const TeamChangeType = {
-  JOINED: 'JOINED',
-  LEFT: 'LEFT',
-  SWITCHED: 'SWITCHED'
-} as const
-
-export type TeamChangeType = (typeof TeamChangeType)[keyof typeof TeamChangeType]
-
-
-export const ChallengeMode = {
-  SOLO: 'SOLO',
-  TEAM: 'TEAM',
-  BOTH: 'BOTH'
-} as const
-
-export type ChallengeMode = (typeof ChallengeMode)[keyof typeof ChallengeMode]
 
 
 export const ChallengeStatus = {

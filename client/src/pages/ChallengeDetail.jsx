@@ -135,7 +135,7 @@ export default function ChallengeDetail() {
             <h2>{challenge.title}</h2>
 
             <p className="event-status">
-              MODE: {challenge.mode} //{' '}
+              PARTICIPATION: INDIVIDUAL //{' '}
               {challenge.isSolved ? 'STATUS: SOLVED' : 'STATUS: ACTIVE'}
             </p>
 
@@ -202,13 +202,7 @@ export default function ChallengeDetail() {
                   {result.message}
                   {result.correct &&
                     !result.alreadySolved &&
-                    typeof result.individualPointsAwarded === 'number' &&
-                    ` +${result.individualPointsAwarded} individual points, +${result.teamPointsAwarded} team points.`}
-
-                  {result.correct &&
-                    !result.alreadySolved &&
                     typeof result.pointsAwarded === 'number' &&
-                    typeof result.individualPointsAwarded !== 'number' &&
                     ` +${result.pointsAwarded} points.`}
                 </p>
               )}

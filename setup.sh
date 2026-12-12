@@ -414,14 +414,14 @@ cat > AGENTS.md <<'EOF'
 - Use Prisma for database access and migrations.
 - Keep the backend a modular monolith.
 - Validate all API input on the server.
-- Never trust client-supplied scores, roles, team IDs or unlock state.
+- Never trust client-supplied scores, roles, participant IDs or unlock state.
 - Hash passwords using Argon2id or bcrypt.
 - Use secure HTTP-only cookies for authentication.
 - Keep flags hashed with a server-only HMAC secret.
 - Isolate intentionally vulnerable challenge services from the main platform.
 - Never scan or target real campus infrastructure.
 - Attribute every submission and hint request to an individual user.
-- Keep solo and team leaderboards separate.
+- Rank participants individually using immutable individual reward records.
 - Prefer simple, testable code over unnecessary abstractions.
 EOF
 
@@ -434,11 +434,11 @@ description: Engineering guide for building the PROJECT UNKNOWN campus mystery a
 # PROJECT UNKNOWN Builder Skill
 
 ## Product rules
-- Support solo participants and teams of 2–4.
+- The event is individual-only. Do not add teams, squads or shared progress.
 - Every participant registers individually with name, email, roll number and study year.
-- A participant may belong to only one active squad per event.
-- Solo and team leaderboards remain separate.
-- Team solves award team points; individual actions must be attributed.
+- One participant has one active registration per event.
+- Rank participants on a single individual leaderboard.
+- Every solve, submission, hint unlock and reward belongs to one participant.
 
 ## Architecture
 - React + Vite frontend.
@@ -463,7 +463,7 @@ description: Engineering guide for building the PROJECT UNKNOWN campus mystery a
 - Validate input with schemas.
 - Keep controllers thin and business logic in services.
 - Use Prisma migrations.
-- Add tests for scoring, team rules, challenge dependencies and authorization.
+- Add tests for scoring, individual attribution, challenge dependencies and authorization.
 - Update docs/BUILD_PLAN.md as milestones are completed.
 EOF
 
@@ -477,7 +477,7 @@ cat > docs/BUILD_PLAN.md <<'EOF'
 - [ ] Prisma schema and initial migration
 - [ ] Student registration and email verification
 - [ ] Authentication and sessions
-- [ ] Solo and team participation
+- [ ] Individual participation
 - [ ] Challenge and flag engine
 - [ ] Hints, scoring and unlocks
 - [ ] Player dashboard

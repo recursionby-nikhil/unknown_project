@@ -13,7 +13,6 @@ import { EVENT_SLUG, challengePath } from '../lib/event'
 
 function stateOf(challenge) {
   if (challenge.isSolved) return { key: 'solved', label: 'SOLVED' }
-  if (!challenge.modeAvailable) return { key: 'locked', label: 'NOT YOUR MODE' }
   if (challenge.isUnlocked) return { key: 'available', label: 'AVAILABLE' }
   return { key: 'locked', label: 'LOCKED' }
 }
@@ -76,7 +75,7 @@ export default function Challenges() {
           <>
             <div className="mission-summary">
               <span>
-                MODE <strong>{data.participationMode}</strong>
+                PARTICIPATION <strong>INDIVIDUAL</strong>
               </span>
               <span>
                 SOLVED{' '}
@@ -98,8 +97,7 @@ export default function Challenges() {
             <div className="mission-list">
               {challenges.map((challenge, index) => {
                 const state = stateOf(challenge)
-                const clickable =
-                  challenge.isUnlocked && challenge.modeAvailable
+                const clickable = challenge.isUnlocked
 
                 const body = (
                   <>
@@ -114,7 +112,6 @@ export default function Challenges() {
                         <span>{challenge.category.toUpperCase()}</span>
                         <span>{challenge.difficulty}</span>
                         <span>{challenge.points} PTS</span>
-                        <span>{challenge.mode}</span>
                         {challenge.isOptional && <span>OPTIONAL</span>}
                       </div>
                     </div>
@@ -156,7 +153,7 @@ export default function Challenges() {
 
             <p className="description challenge-note">
               <FileText size={13} /> Mission files are only released once a
-              mission is unlocked for your participation mode.
+              mission is unlocked for your individual participant record.
             </p>
           </>
         )}

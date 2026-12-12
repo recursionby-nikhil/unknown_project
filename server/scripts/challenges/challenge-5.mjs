@@ -10,7 +10,6 @@ export default {
   title: 'The Encrypted Transmission',
   category: 'Cryptography',
   difficulty: 'BEGINNER',
-  mode: 'BOTH',
   points: 300,
   sortOrder: 5,
   isOptional: false,

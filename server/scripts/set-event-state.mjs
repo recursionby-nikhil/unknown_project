@@ -7,9 +7,9 @@
 //
 // `open` is the pre-event state: registration works, challenges are hidden.
 // `live` is for rehearsals and the real run: challenges become playable.
-// Neither command deletes accounts, registrations, teams or solves, so you
-// can flip back and forth freely. Use reset-progress to clear dry-run
-// attempts before opening to real players.
+// Neither command deletes accounts, registrations or solves, so you can flip
+// back and forth freely. Use reset-progress to clear dry-run attempts before
+// opening to real players.
 
 import 'dotenv/config'
 import { prisma } from '../src/config/database.js'
@@ -27,7 +27,6 @@ async function getEvent() {
       _count: {
         select: {
           registrations: true,
-          squads: true,
           challenges: true
         }
       }
@@ -59,7 +58,6 @@ async function printStatus() {
   console.log(`\n${event.name} (${event.slug})`)
   console.log(`  event status : ${event.status}`)
   console.log(`  registrations: ${event._count.registrations}`)
-  console.log(`  teams        : ${event._count.squads}`)
   console.log(`  solves       : ${solves}`)
   console.log(`  submissions  : ${submissions}`)
   console.log(`  hint unlocks : ${hintUnlocks}`)
@@ -137,9 +135,6 @@ async function main() {
       const individualRewards = await tx.individualReward.deleteMany({
         where: { eventId: event.id }
       })
-      const teamRewards = await tx.teamReward.deleteMany({
-        where: { eventId: event.id }
-      })
       const solves = await tx.challengeSolve.deleteMany({
         where: { eventId: event.id }
       })
@@ -152,7 +147,6 @@ async function main() {
 
       return {
         individualRewards: individualRewards.count,
-        teamRewards: teamRewards.count,
         solves: solves.count,
         submissions: submissions.count,
         hintUnlocks: unlocks.count

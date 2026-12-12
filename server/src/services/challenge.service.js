@@ -1,4 +1,3 @@
-
 import { prisma } from '../config/database.js'
 
 export async function getParticipantChallenges(slug, userId) {
@@ -27,42 +26,13 @@ export async function getParticipantChallenges(slug, userId) {
     },
     select: {
       id: true,
-      status: true,
-      participationMode: true,
-      squadMembership: {
-        select: {
-          squad: {
-            select: {
-              id: true,
-              status: true
-            }
-          }
-        }
-      }
+      status: true
     }
   })
 
   if (!registration || registration.status !== 'ACTIVE') {
     throw new Error('REGISTRATION_REQUIRED')
   }
-
-  const squad = registration.squadMembership?.squad ?? null
-
-  // Verify registration and membership consistency.
-  if (
-    (registration.participationMode === 'TEAM' && !squad) ||
-    (registration.participationMode === 'SOLO' && squad)
-  ) {
-    throw new Error('PARTICIPATION_STATE_INVALID')
-  }
-
-  // Disbanded squads cannot participate.
-  if (squad && !['FORMING', 'LOCKED'].includes(squad.status)) {
-    throw new Error('PARTICIPATION_STATE_INVALID')
-  }
-
-  const isTeam = Boolean(squad)
-  const currentMode = isTeam ? 'TEAM' : 'SOLO'
 
   const challenges = await prisma.challenge.findMany({
     where: {
@@ -80,7 +50,6 @@ export async function getParticipantChallenges(slug, userId) {
       description: true,
       category: true,
       difficulty: true,
-      mode: true,
       points: true,
       sortOrder: true,
       isOptional: true
@@ -90,9 +59,7 @@ export async function getParticipantChallenges(slug, userId) {
   const solves = await prisma.challengeSolve.findMany({
     where: {
       eventId: event.id,
-      ...(isTeam
-        ? { squadId: squad.id }
-        : { soloRegistrationId: registration.id })
+      registrationId: registration.id
     },
     select: {
       challengeId: true
@@ -104,9 +71,7 @@ export async function getParticipantChallenges(slug, userId) {
   )
 
   const relevantMainChallenges = challenges.filter(
-    challenge =>
-      !challenge.isOptional &&
-      (challenge.mode === 'BOTH' || challenge.mode === currentMode)
+    challenge => !challenge.isOptional
   )
 
   const mainProgress = new Map()
@@ -124,42 +89,32 @@ export async function getParticipantChallenges(slug, userId) {
   return {
     eventId: event.id,
     registrationId: registration.id,
-    participationMode: currentMode,
-    squadId: squad?.id ?? null,
 
-    
-challenges: challenges.map(challenge => {
-    const modeAvailable =
-      challenge.mode === 'BOTH' || challenge.mode === currentMode
+    challenges: challenges.map(challenge => {
+      const solved = solvedIds.has(challenge.id)
 
-    const solved = solvedIds.has(challenge.id)
+      const unlocked = challenge.isOptional
+        ? true
+        : mainProgress.get(challenge.id) ?? false
 
-    const unlocked = challenge.isOptional
-      ? true
-      : mainProgress.get(challenge.id) ?? false
+      return {
+        id: challenge.id,
+        title: challenge.title,
+        slug: challenge.slug,
+        category: challenge.category,
+        difficulty: challenge.difficulty,
+        points: challenge.points,
+        sortOrder: challenge.sortOrder,
+        isOptional: challenge.isOptional,
 
-    return {
-      id: challenge.id,
-      title: challenge.title,
-      slug: challenge.slug,
-      category: challenge.category,
-      difficulty: challenge.difficulty,
-      mode: challenge.mode,
-      points: challenge.points,
-      sortOrder: challenge.sortOrder,
-      isOptional: challenge.isOptional,
+        ...(unlocked
+          ? { description: challenge.description }
+          : {}),
 
-      ...(unlocked && modeAvailable
-        ? { description: challenge.description }
-        : {}),
-
-      isSolved: solved,
-      isUnlocked: unlocked,
-      modeAvailable,
-      canAttempt: modeAvailable && unlocked && !solved
-    }
-  })
-
-
+        isSolved: solved,
+        isUnlocked: unlocked,
+        canAttempt: unlocked && !solved
+      }
+    })
   }
 }

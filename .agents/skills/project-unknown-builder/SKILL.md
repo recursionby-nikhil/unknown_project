@@ -6,11 +6,11 @@ description: Engineering guide for building the PROJECT UNKNOWN campus mystery a
 # PROJECT UNKNOWN Builder Skill
 
 ## Product rules
-- Support solo participants and teams of 2–4.
+- The event is individual-only. Do not add teams, squads or shared progress.
 - Every participant registers individually with name, email, roll number and study year.
-- A participant may belong to only one active squad per event.
-- Solo and team leaderboards remain separate.
-- Team solves award team points; individual actions must be attributed.
+- One participant has one active registration per event.
+- Rank participants on a single individual leaderboard.
+- Every solve, submission, hint unlock and reward belongs to one participant.
 
 ## Architecture
 - React + Vite frontend.
@@ -35,5 +35,5 @@ description: Engineering guide for building the PROJECT UNKNOWN campus mystery a
 - Validate input with schemas.
 - Keep controllers thin and business logic in services.
 - Use Prisma migrations.
-- Add tests for scoring, team rules, challenge dependencies and authorization.
+- Add tests for scoring, individual attribution, challenge dependencies and authorization.
 - Update docs/BUILD_PLAN.md as milestones are completed.

@@ -159,13 +159,6 @@ export type EnumStudyYearFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumStudyYearFilter<$PrismaModel> | $Enums.StudyYear
 }
 
-export type EnumParticipationModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ParticipationMode | Prisma.EnumParticipationModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel> | $Enums.ParticipationMode
-}
-
 export type EnumRegistrationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationStatus | Prisma.EnumRegistrationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationStatus[] | Prisma.ListEnumRegistrationStatusFieldRefInput<$PrismaModel>
@@ -183,16 +176,6 @@ export type EnumStudyYearWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStudyYearFilter<$PrismaModel>
 }
 
-export type EnumParticipationModeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ParticipationMode | Prisma.EnumParticipationModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumParticipationModeWithAggregatesFilter<$PrismaModel> | $Enums.ParticipationMode
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel>
-}
-
 export type EnumRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationStatus | Prisma.EnumRegistrationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationStatus[] | Prisma.ListEnumRegistrationStatusFieldRefInput<$PrismaModel>
@@ -201,23 +184,6 @@ export type EnumRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRegistrationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRegistrationStatusFilter<$PrismaModel>
-}
-
-export type EnumSquadStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.SquadStatus | Prisma.EnumSquadStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel> | $Enums.SquadStatus
-}
-
-export type EnumSquadStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.SquadStatus | Prisma.EnumSquadStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSquadStatusWithAggregatesFilter<$PrismaModel> | $Enums.SquadStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel>
 }
 
 export type EnumTokenPurposeFilter<$PrismaModel = never> = {
@@ -237,35 +203,11 @@ export type EnumTokenPurposeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumTokenPurposeFilter<$PrismaModel>
 }
 
-export type EnumTeamChangeTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeamChangeType | Prisma.EnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel> | $Enums.TeamChangeType
-}
-
-export type EnumTeamChangeTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeamChangeType | Prisma.EnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeamChangeTypeWithAggregatesFilter<$PrismaModel> | $Enums.TeamChangeType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel>
-}
-
 export type EnumChallengeDifficultyFilter<$PrismaModel = never> = {
   equals?: $Enums.ChallengeDifficulty | Prisma.EnumChallengeDifficultyFieldRefInput<$PrismaModel>
   in?: $Enums.ChallengeDifficulty[] | Prisma.ListEnumChallengeDifficultyFieldRefInput<$PrismaModel>
   notIn?: $Enums.ChallengeDifficulty[] | Prisma.ListEnumChallengeDifficultyFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel> | $Enums.ChallengeDifficulty
-}
-
-export type EnumChallengeModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ChallengeMode | Prisma.EnumChallengeModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel> | $Enums.ChallengeMode
 }
 
 export type EnumChallengeStatusFilter<$PrismaModel = never> = {
@@ -299,16 +241,6 @@ export type EnumChallengeDifficultyWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel>
   _max?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel>
-}
-
-export type EnumChallengeModeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ChallengeMode | Prisma.EnumChallengeModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumChallengeModeWithAggregatesFilter<$PrismaModel> | $Enums.ChallengeMode
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel>
 }
 
 export type EnumChallengeStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -503,13 +435,6 @@ export type NestedEnumStudyYearFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumStudyYearFilter<$PrismaModel> | $Enums.StudyYear
 }
 
-export type NestedEnumParticipationModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ParticipationMode | Prisma.EnumParticipationModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel> | $Enums.ParticipationMode
-}
-
 export type NestedEnumRegistrationStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationStatus | Prisma.EnumRegistrationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationStatus[] | Prisma.ListEnumRegistrationStatusFieldRefInput<$PrismaModel>
@@ -527,16 +452,6 @@ export type NestedEnumStudyYearWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStudyYearFilter<$PrismaModel>
 }
 
-export type NestedEnumParticipationModeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ParticipationMode | Prisma.EnumParticipationModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ParticipationMode[] | Prisma.ListEnumParticipationModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumParticipationModeWithAggregatesFilter<$PrismaModel> | $Enums.ParticipationMode
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumParticipationModeFilter<$PrismaModel>
-}
-
 export type NestedEnumRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.RegistrationStatus | Prisma.EnumRegistrationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.RegistrationStatus[] | Prisma.ListEnumRegistrationStatusFieldRefInput<$PrismaModel>
@@ -545,23 +460,6 @@ export type NestedEnumRegistrationStatusWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRegistrationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRegistrationStatusFilter<$PrismaModel>
-}
-
-export type NestedEnumSquadStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.SquadStatus | Prisma.EnumSquadStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel> | $Enums.SquadStatus
-}
-
-export type NestedEnumSquadStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.SquadStatus | Prisma.EnumSquadStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.SquadStatus[] | Prisma.ListEnumSquadStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumSquadStatusWithAggregatesFilter<$PrismaModel> | $Enums.SquadStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumSquadStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumTokenPurposeFilter<$PrismaModel = never> = {
@@ -581,35 +479,11 @@ export type NestedEnumTokenPurposeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumTokenPurposeFilter<$PrismaModel>
 }
 
-export type NestedEnumTeamChangeTypeFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeamChangeType | Prisma.EnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel> | $Enums.TeamChangeType
-}
-
-export type NestedEnumTeamChangeTypeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeamChangeType | Prisma.EnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  in?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TeamChangeType[] | Prisma.ListEnumTeamChangeTypeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTeamChangeTypeWithAggregatesFilter<$PrismaModel> | $Enums.TeamChangeType
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTeamChangeTypeFilter<$PrismaModel>
-}
-
 export type NestedEnumChallengeDifficultyFilter<$PrismaModel = never> = {
   equals?: $Enums.ChallengeDifficulty | Prisma.EnumChallengeDifficultyFieldRefInput<$PrismaModel>
   in?: $Enums.ChallengeDifficulty[] | Prisma.ListEnumChallengeDifficultyFieldRefInput<$PrismaModel>
   notIn?: $Enums.ChallengeDifficulty[] | Prisma.ListEnumChallengeDifficultyFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel> | $Enums.ChallengeDifficulty
-}
-
-export type NestedEnumChallengeModeFilter<$PrismaModel = never> = {
-  equals?: $Enums.ChallengeMode | Prisma.EnumChallengeModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel> | $Enums.ChallengeMode
 }
 
 export type NestedEnumChallengeStatusFilter<$PrismaModel = never> = {
@@ -632,16 +506,6 @@ export type NestedEnumChallengeDifficultyWithAggregatesFilter<$PrismaModel = nev
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel>
   _max?: Prisma.NestedEnumChallengeDifficultyFilter<$PrismaModel>
-}
-
-export type NestedEnumChallengeModeWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.ChallengeMode | Prisma.EnumChallengeModeFieldRefInput<$PrismaModel>
-  in?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  notIn?: $Enums.ChallengeMode[] | Prisma.ListEnumChallengeModeFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumChallengeModeWithAggregatesFilter<$PrismaModel> | $Enums.ChallengeMode
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumChallengeModeFilter<$PrismaModel>
 }
 
 export type NestedEnumChallengeStatusWithAggregatesFilter<$PrismaModel = never> = {

@@ -13,7 +13,6 @@ export default {
   title: 'The Forgotten Directory',
   category: 'Web Recon',
   difficulty: 'EASY',
-  mode: 'BOTH',
   points: 200,
   sortOrder: 3,
   isOptional: false,

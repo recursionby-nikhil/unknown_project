@@ -38,9 +38,7 @@ export type ChallengeSolveMinAggregateOutputType = {
   id: string | null
   eventId: string | null
   challengeId: string | null
-  soloRegistrationId: string | null
-  squadId: string | null
-  submittedByRegistrationId: string | null
+  registrationId: string | null
   pointsAwarded: number | null
   solvedAt: Date | null
 }
@@ -49,9 +47,7 @@ export type ChallengeSolveMaxAggregateOutputType = {
   id: string | null
   eventId: string | null
   challengeId: string | null
-  soloRegistrationId: string | null
-  squadId: string | null
-  submittedByRegistrationId: string | null
+  registrationId: string | null
   pointsAwarded: number | null
   solvedAt: Date | null
 }
@@ -60,9 +56,7 @@ export type ChallengeSolveCountAggregateOutputType = {
   id: number
   eventId: number
   challengeId: number
-  soloRegistrationId: number
-  squadId: number
-  submittedByRegistrationId: number
+  registrationId: number
   pointsAwarded: number
   solvedAt: number
   _all: number
@@ -81,9 +75,7 @@ export type ChallengeSolveMinAggregateInputType = {
   id?: true
   eventId?: true
   challengeId?: true
-  soloRegistrationId?: true
-  squadId?: true
-  submittedByRegistrationId?: true
+  registrationId?: true
   pointsAwarded?: true
   solvedAt?: true
 }
@@ -92,9 +84,7 @@ export type ChallengeSolveMaxAggregateInputType = {
   id?: true
   eventId?: true
   challengeId?: true
-  soloRegistrationId?: true
-  squadId?: true
-  submittedByRegistrationId?: true
+  registrationId?: true
   pointsAwarded?: true
   solvedAt?: true
 }
@@ -103,9 +93,7 @@ export type ChallengeSolveCountAggregateInputType = {
   id?: true
   eventId?: true
   challengeId?: true
-  soloRegistrationId?: true
-  squadId?: true
-  submittedByRegistrationId?: true
+  registrationId?: true
   pointsAwarded?: true
   solvedAt?: true
   _all?: true
@@ -201,9 +189,7 @@ export type ChallengeSolveGroupByOutputType = {
   id: string
   eventId: string
   challengeId: string
-  soloRegistrationId: string | null
-  squadId: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt: Date
   _count: ChallengeSolveCountAggregateOutputType | null
@@ -235,16 +221,11 @@ export type ChallengeSolveWhereInput = {
   id?: Prisma.StringFilter<"ChallengeSolve"> | string
   eventId?: Prisma.StringFilter<"ChallengeSolve"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSolve"> | string
-  soloRegistrationId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  squadId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  submittedByRegistrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
+  registrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
   pointsAwarded?: Prisma.IntFilter<"ChallengeSolve"> | number
   solvedAt?: Prisma.DateTimeFilter<"ChallengeSolve"> | Date | string
   challenge?: Prisma.XOR<Prisma.ChallengeScalarRelationFilter, Prisma.ChallengeWhereInput>
-  soloRegistration?: Prisma.XOR<Prisma.EventRegistrationNullableScalarRelationFilter, Prisma.EventRegistrationWhereInput> | null
-  squad?: Prisma.XOR<Prisma.SquadNullableScalarRelationFilter, Prisma.SquadWhereInput> | null
-  submittedByRegistration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
-  teamReward?: Prisma.XOR<Prisma.TeamRewardNullableScalarRelationFilter, Prisma.TeamRewardWhereInput> | null
+  registration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
   individualRewards?: Prisma.IndividualRewardListRelationFilter
 }
 
@@ -252,49 +233,36 @@ export type ChallengeSolveOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
-  soloRegistrationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  squadId?: Prisma.SortOrderInput | Prisma.SortOrder
-  submittedByRegistrationId?: Prisma.SortOrder
+  registrationId?: Prisma.SortOrder
   pointsAwarded?: Prisma.SortOrder
   solvedAt?: Prisma.SortOrder
   challenge?: Prisma.ChallengeOrderByWithRelationInput
-  soloRegistration?: Prisma.EventRegistrationOrderByWithRelationInput
-  squad?: Prisma.SquadOrderByWithRelationInput
-  submittedByRegistration?: Prisma.EventRegistrationOrderByWithRelationInput
-  teamReward?: Prisma.TeamRewardOrderByWithRelationInput
+  registration?: Prisma.EventRegistrationOrderByWithRelationInput
   individualRewards?: Prisma.IndividualRewardOrderByRelationAggregateInput
 }
 
 export type ChallengeSolveWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  challengeId_soloRegistrationId?: Prisma.ChallengeSolveChallengeIdSoloRegistrationIdCompoundUniqueInput
-  challengeId_squadId?: Prisma.ChallengeSolveChallengeIdSquadIdCompoundUniqueInput
+  challengeId_registrationId?: Prisma.ChallengeSolveChallengeIdRegistrationIdCompoundUniqueInput
   id_eventId?: Prisma.ChallengeSolveIdEventIdCompoundUniqueInput
   AND?: Prisma.ChallengeSolveWhereInput | Prisma.ChallengeSolveWhereInput[]
   OR?: Prisma.ChallengeSolveWhereInput[]
   NOT?: Prisma.ChallengeSolveWhereInput | Prisma.ChallengeSolveWhereInput[]
   eventId?: Prisma.StringFilter<"ChallengeSolve"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSolve"> | string
-  soloRegistrationId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  squadId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  submittedByRegistrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
+  registrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
   pointsAwarded?: Prisma.IntFilter<"ChallengeSolve"> | number
   solvedAt?: Prisma.DateTimeFilter<"ChallengeSolve"> | Date | string
   challenge?: Prisma.XOR<Prisma.ChallengeScalarRelationFilter, Prisma.ChallengeWhereInput>
-  soloRegistration?: Prisma.XOR<Prisma.EventRegistrationNullableScalarRelationFilter, Prisma.EventRegistrationWhereInput> | null
-  squad?: Prisma.XOR<Prisma.SquadNullableScalarRelationFilter, Prisma.SquadWhereInput> | null
-  submittedByRegistration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
-  teamReward?: Prisma.XOR<Prisma.TeamRewardNullableScalarRelationFilter, Prisma.TeamRewardWhereInput> | null
+  registration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
   individualRewards?: Prisma.IndividualRewardListRelationFilter
-}, "id" | "challengeId_soloRegistrationId" | "challengeId_squadId" | "id_eventId">
+}, "id" | "challengeId_registrationId" | "id_eventId">
 
 export type ChallengeSolveOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
-  soloRegistrationId?: Prisma.SortOrderInput | Prisma.SortOrder
-  squadId?: Prisma.SortOrderInput | Prisma.SortOrder
-  submittedByRegistrationId?: Prisma.SortOrder
+  registrationId?: Prisma.SortOrder
   pointsAwarded?: Prisma.SortOrder
   solvedAt?: Prisma.SortOrder
   _count?: Prisma.ChallengeSolveCountOrderByAggregateInput
@@ -311,9 +279,7 @@ export type ChallengeSolveScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ChallengeSolve"> | string
   eventId?: Prisma.StringWithAggregatesFilter<"ChallengeSolve"> | string
   challengeId?: Prisma.StringWithAggregatesFilter<"ChallengeSolve"> | string
-  soloRegistrationId?: Prisma.StringNullableWithAggregatesFilter<"ChallengeSolve"> | string | null
-  squadId?: Prisma.StringNullableWithAggregatesFilter<"ChallengeSolve"> | string | null
-  submittedByRegistrationId?: Prisma.StringWithAggregatesFilter<"ChallengeSolve"> | string
+  registrationId?: Prisma.StringWithAggregatesFilter<"ChallengeSolve"> | string
   pointsAwarded?: Prisma.IntWithAggregatesFilter<"ChallengeSolve"> | number
   solvedAt?: Prisma.DateTimeWithAggregatesFilter<"ChallengeSolve"> | Date | string
 }
@@ -323,10 +289,7 @@ export type ChallengeSolveCreateInput = {
   pointsAwarded: number
   solvedAt?: Date | string
   challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
+  registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesInput
   individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
 }
 
@@ -334,12 +297,9 @@ export type ChallengeSolveUncheckedCreateInput = {
   id?: string
   eventId: string
   challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
   individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
 }
 
@@ -348,10 +308,7 @@ export type ChallengeSolveUpdateInput = {
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
+  registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesNestedInput
   individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
 }
 
@@ -359,12 +316,9 @@ export type ChallengeSolveUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
   individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
 }
 
@@ -372,9 +326,7 @@ export type ChallengeSolveCreateManyInput = {
   id?: string
   eventId: string
   challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
 }
@@ -389,9 +341,7 @@ export type ChallengeSolveUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -406,14 +356,9 @@ export type ChallengeSolveOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type ChallengeSolveChallengeIdSoloRegistrationIdCompoundUniqueInput = {
+export type ChallengeSolveChallengeIdRegistrationIdCompoundUniqueInput = {
   challengeId: string
-  soloRegistrationId: string
-}
-
-export type ChallengeSolveChallengeIdSquadIdCompoundUniqueInput = {
-  challengeId: string
-  squadId: string
+  registrationId: string
 }
 
 export type ChallengeSolveIdEventIdCompoundUniqueInput = {
@@ -425,9 +370,7 @@ export type ChallengeSolveCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
-  soloRegistrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
-  submittedByRegistrationId?: Prisma.SortOrder
+  registrationId?: Prisma.SortOrder
   pointsAwarded?: Prisma.SortOrder
   solvedAt?: Prisma.SortOrder
 }
@@ -440,9 +383,7 @@ export type ChallengeSolveMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
-  soloRegistrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
-  submittedByRegistrationId?: Prisma.SortOrder
+  registrationId?: Prisma.SortOrder
   pointsAwarded?: Prisma.SortOrder
   solvedAt?: Prisma.SortOrder
 }
@@ -451,9 +392,7 @@ export type ChallengeSolveMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
-  soloRegistrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
-  submittedByRegistrationId?: Prisma.SortOrder
+  registrationId?: Prisma.SortOrder
   pointsAwarded?: Prisma.SortOrder
   solvedAt?: Prisma.SortOrder
 }
@@ -467,129 +406,45 @@ export type ChallengeSolveScalarRelationFilter = {
   isNot?: Prisma.ChallengeSolveWhereInput
 }
 
-export type ChallengeSolveCreateNestedManyWithoutSoloRegistrationInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySoloRegistrationInputEnvelope
+export type ChallengeSolveCreateNestedManyWithoutRegistrationInput = {
+  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput> | Prisma.ChallengeSolveCreateWithoutRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput[]
+  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput[]
+  createMany?: Prisma.ChallengeSolveCreateManyRegistrationInputEnvelope
   connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
 }
 
-export type ChallengeSolveCreateNestedManyWithoutSubmittedByRegistrationInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySubmittedByRegistrationInputEnvelope
+export type ChallengeSolveUncheckedCreateNestedManyWithoutRegistrationInput = {
+  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput> | Prisma.ChallengeSolveCreateWithoutRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput[]
+  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput[]
+  createMany?: Prisma.ChallengeSolveCreateManyRegistrationInputEnvelope
   connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
 }
 
-export type ChallengeSolveUncheckedCreateNestedManyWithoutSoloRegistrationInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySoloRegistrationInputEnvelope
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-}
-
-export type ChallengeSolveUncheckedCreateNestedManyWithoutSubmittedByRegistrationInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySubmittedByRegistrationInputEnvelope
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-}
-
-export type ChallengeSolveUpdateManyWithoutSoloRegistrationNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSoloRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySoloRegistrationInputEnvelope
+export type ChallengeSolveUpdateManyWithoutRegistrationNestedInput = {
+  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput> | Prisma.ChallengeSolveCreateWithoutRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput[]
+  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput[]
+  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutRegistrationInput[]
+  createMany?: Prisma.ChallengeSolveCreateManyRegistrationInputEnvelope
   set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSoloRegistrationInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSoloRegistrationInput[]
+  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutRegistrationInput[]
+  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutRegistrationInput[]
   deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
 }
 
-export type ChallengeSolveUpdateManyWithoutSubmittedByRegistrationNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSubmittedByRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySubmittedByRegistrationInputEnvelope
+export type ChallengeSolveUncheckedUpdateManyWithoutRegistrationNestedInput = {
+  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput> | Prisma.ChallengeSolveCreateWithoutRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput[]
+  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutRegistrationInput[]
+  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutRegistrationInput[]
+  createMany?: Prisma.ChallengeSolveCreateManyRegistrationInputEnvelope
   set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
   connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSubmittedByRegistrationInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSubmittedByRegistrationInput[]
-  deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
-}
-
-export type ChallengeSolveUncheckedUpdateManyWithoutSoloRegistrationNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSoloRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySoloRegistrationInputEnvelope
-  set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSoloRegistrationInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSoloRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSoloRegistrationInput[]
-  deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
-}
-
-export type ChallengeSolveUncheckedUpdateManyWithoutSubmittedByRegistrationNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput> | Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSubmittedByRegistrationInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySubmittedByRegistrationInputEnvelope
-  set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSubmittedByRegistrationInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSubmittedByRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSubmittedByRegistrationInput[]
-  deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
-}
-
-export type ChallengeSolveCreateNestedManyWithoutSquadInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSolveCreateWithoutSquadInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput | Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySquadInputEnvelope
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-}
-
-export type ChallengeSolveUncheckedCreateNestedManyWithoutSquadInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSolveCreateWithoutSquadInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput | Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySquadInputEnvelope
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-}
-
-export type ChallengeSolveUpdateManyWithoutSquadNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSolveCreateWithoutSquadInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput | Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySquadInputEnvelope
-  set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSquadInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSquadInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSquadInput[]
-  deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
-}
-
-export type ChallengeSolveUncheckedUpdateManyWithoutSquadNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSolveCreateWithoutSquadInput[] | Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput | Prisma.ChallengeSolveCreateOrConnectWithoutSquadInput[]
-  upsert?: Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSolveUpsertWithWhereUniqueWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSolveCreateManySquadInputEnvelope
-  set?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  delete?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  connect?: Prisma.ChallengeSolveWhereUniqueInput | Prisma.ChallengeSolveWhereUniqueInput[]
-  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutSquadInput[]
-  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutSquadInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutSquadInput[]
+  update?: Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutRegistrationInput | Prisma.ChallengeSolveUpdateWithWhereUniqueWithoutRegistrationInput[]
+  updateMany?: Prisma.ChallengeSolveUpdateManyWithWhereWithoutRegistrationInput | Prisma.ChallengeSolveUpdateManyWithWhereWithoutRegistrationInput[]
   deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
 }
 
@@ -635,20 +490,6 @@ export type ChallengeSolveUncheckedUpdateManyWithoutChallengeNestedInput = {
   deleteMany?: Prisma.ChallengeSolveScalarWhereInput | Prisma.ChallengeSolveScalarWhereInput[]
 }
 
-export type ChallengeSolveCreateNestedOneWithoutTeamRewardInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedCreateWithoutTeamRewardInput>
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutTeamRewardInput
-  connect?: Prisma.ChallengeSolveWhereUniqueInput
-}
-
-export type ChallengeSolveUpdateOneRequiredWithoutTeamRewardNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedCreateWithoutTeamRewardInput>
-  connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutTeamRewardInput
-  upsert?: Prisma.ChallengeSolveUpsertWithoutTeamRewardInput
-  connect?: Prisma.ChallengeSolveWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ChallengeSolveUpdateToOneWithWhereWithoutTeamRewardInput, Prisma.ChallengeSolveUpdateWithoutTeamRewardInput>, Prisma.ChallengeSolveUncheckedUpdateWithoutTeamRewardInput>
-}
-
 export type ChallengeSolveCreateNestedOneWithoutIndividualRewardsInput = {
   create?: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutIndividualRewardsInput, Prisma.ChallengeSolveUncheckedCreateWithoutIndividualRewardsInput>
   connectOrCreate?: Prisma.ChallengeSolveCreateOrConnectWithoutIndividualRewardsInput
@@ -663,84 +504,46 @@ export type ChallengeSolveUpdateOneRequiredWithoutIndividualRewardsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChallengeSolveUpdateToOneWithWhereWithoutIndividualRewardsInput, Prisma.ChallengeSolveUpdateWithoutIndividualRewardsInput>, Prisma.ChallengeSolveUncheckedUpdateWithoutIndividualRewardsInput>
 }
 
-export type ChallengeSolveCreateWithoutSoloRegistrationInput = {
+export type ChallengeSolveCreateWithoutRegistrationInput = {
   id?: string
   pointsAwarded: number
   solvedAt?: Date | string
   challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
   individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
 }
 
-export type ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput = {
+export type ChallengeSolveUncheckedCreateWithoutRegistrationInput = {
   id?: string
   challengeId: string
-  squadId?: string | null
-  submittedByRegistrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
   individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
 }
 
-export type ChallengeSolveCreateOrConnectWithoutSoloRegistrationInput = {
+export type ChallengeSolveCreateOrConnectWithoutRegistrationInput = {
   where: Prisma.ChallengeSolveWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput>
+  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput>
 }
 
-export type ChallengeSolveCreateManySoloRegistrationInputEnvelope = {
-  data: Prisma.ChallengeSolveCreateManySoloRegistrationInput | Prisma.ChallengeSolveCreateManySoloRegistrationInput[]
+export type ChallengeSolveCreateManyRegistrationInputEnvelope = {
+  data: Prisma.ChallengeSolveCreateManyRegistrationInput | Prisma.ChallengeSolveCreateManyRegistrationInput[]
   skipDuplicates?: boolean
 }
 
-export type ChallengeSolveCreateWithoutSubmittedByRegistrationInput = {
-  id?: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-  challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
-  individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput = {
-  id?: string
-  challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  pointsAwarded: number
-  solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
-  individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveCreateOrConnectWithoutSubmittedByRegistrationInput = {
+export type ChallengeSolveUpsertWithWhereUniqueWithoutRegistrationInput = {
   where: Prisma.ChallengeSolveWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput>
+  update: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutRegistrationInput>
+  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutRegistrationInput>
 }
 
-export type ChallengeSolveCreateManySubmittedByRegistrationInputEnvelope = {
-  data: Prisma.ChallengeSolveCreateManySubmittedByRegistrationInput | Prisma.ChallengeSolveCreateManySubmittedByRegistrationInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChallengeSolveUpsertWithWhereUniqueWithoutSoloRegistrationInput = {
+export type ChallengeSolveUpdateWithWhereUniqueWithoutRegistrationInput = {
   where: Prisma.ChallengeSolveWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSoloRegistrationInput>
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSoloRegistrationInput>
+  data: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutRegistrationInput>
 }
 
-export type ChallengeSolveUpdateWithWhereUniqueWithoutSoloRegistrationInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSoloRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSoloRegistrationInput>
-}
-
-export type ChallengeSolveUpdateManyWithWhereWithoutSoloRegistrationInput = {
+export type ChallengeSolveUpdateManyWithWhereWithoutRegistrationInput = {
   where: Prisma.ChallengeSolveScalarWhereInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateManyMutationInput, Prisma.ChallengeSolveUncheckedUpdateManyWithoutSoloRegistrationInput>
+  data: Prisma.XOR<Prisma.ChallengeSolveUpdateManyMutationInput, Prisma.ChallengeSolveUncheckedUpdateManyWithoutRegistrationInput>
 }
 
 export type ChallengeSolveScalarWhereInput = {
@@ -750,96 +553,24 @@ export type ChallengeSolveScalarWhereInput = {
   id?: Prisma.StringFilter<"ChallengeSolve"> | string
   eventId?: Prisma.StringFilter<"ChallengeSolve"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSolve"> | string
-  soloRegistrationId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  squadId?: Prisma.StringNullableFilter<"ChallengeSolve"> | string | null
-  submittedByRegistrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
+  registrationId?: Prisma.StringFilter<"ChallengeSolve"> | string
   pointsAwarded?: Prisma.IntFilter<"ChallengeSolve"> | number
   solvedAt?: Prisma.DateTimeFilter<"ChallengeSolve"> | Date | string
-}
-
-export type ChallengeSolveUpsertWithWhereUniqueWithoutSubmittedByRegistrationInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSubmittedByRegistrationInput>
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedCreateWithoutSubmittedByRegistrationInput>
-}
-
-export type ChallengeSolveUpdateWithWhereUniqueWithoutSubmittedByRegistrationInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSubmittedByRegistrationInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSubmittedByRegistrationInput>
-}
-
-export type ChallengeSolveUpdateManyWithWhereWithoutSubmittedByRegistrationInput = {
-  where: Prisma.ChallengeSolveScalarWhereInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateManyMutationInput, Prisma.ChallengeSolveUncheckedUpdateManyWithoutSubmittedByRegistrationInput>
-}
-
-export type ChallengeSolveCreateWithoutSquadInput = {
-  id?: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-  challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
-  individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveUncheckedCreateWithoutSquadInput = {
-  id?: string
-  challengeId: string
-  soloRegistrationId?: string | null
-  submittedByRegistrationId: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
-  individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveCreateOrConnectWithoutSquadInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput>
-}
-
-export type ChallengeSolveCreateManySquadInputEnvelope = {
-  data: Prisma.ChallengeSolveCreateManySquadInput | Prisma.ChallengeSolveCreateManySquadInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChallengeSolveUpsertWithWhereUniqueWithoutSquadInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSquadInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSquadInput>
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutSquadInput, Prisma.ChallengeSolveUncheckedCreateWithoutSquadInput>
-}
-
-export type ChallengeSolveUpdateWithWhereUniqueWithoutSquadInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutSquadInput, Prisma.ChallengeSolveUncheckedUpdateWithoutSquadInput>
-}
-
-export type ChallengeSolveUpdateManyWithWhereWithoutSquadInput = {
-  where: Prisma.ChallengeSolveScalarWhereInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateManyMutationInput, Prisma.ChallengeSolveUncheckedUpdateManyWithoutSquadInput>
 }
 
 export type ChallengeSolveCreateWithoutChallengeInput = {
   id?: string
   pointsAwarded: number
   solvedAt?: Date | string
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
+  registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesInput
   individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
 }
 
 export type ChallengeSolveUncheckedCreateWithoutChallengeInput = {
   id?: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
   individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
 }
 
@@ -869,89 +600,21 @@ export type ChallengeSolveUpdateManyWithWhereWithoutChallengeInput = {
   data: Prisma.XOR<Prisma.ChallengeSolveUpdateManyMutationInput, Prisma.ChallengeSolveUncheckedUpdateManyWithoutChallengeInput>
 }
 
-export type ChallengeSolveCreateWithoutTeamRewardInput = {
-  id?: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-  challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  individualRewards?: Prisma.IndividualRewardCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveUncheckedCreateWithoutTeamRewardInput = {
-  id?: string
-  eventId: string
-  challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-  individualRewards?: Prisma.IndividualRewardUncheckedCreateNestedManyWithoutSolveInput
-}
-
-export type ChallengeSolveCreateOrConnectWithoutTeamRewardInput = {
-  where: Prisma.ChallengeSolveWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedCreateWithoutTeamRewardInput>
-}
-
-export type ChallengeSolveUpsertWithoutTeamRewardInput = {
-  update: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedUpdateWithoutTeamRewardInput>
-  create: Prisma.XOR<Prisma.ChallengeSolveCreateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedCreateWithoutTeamRewardInput>
-  where?: Prisma.ChallengeSolveWhereInput
-}
-
-export type ChallengeSolveUpdateToOneWithWhereWithoutTeamRewardInput = {
-  where?: Prisma.ChallengeSolveWhereInput
-  data: Prisma.XOR<Prisma.ChallengeSolveUpdateWithoutTeamRewardInput, Prisma.ChallengeSolveUncheckedUpdateWithoutTeamRewardInput>
-}
-
-export type ChallengeSolveUpdateWithoutTeamRewardInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
-}
-
-export type ChallengeSolveUncheckedUpdateWithoutTeamRewardInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  eventId?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
-}
-
 export type ChallengeSolveCreateWithoutIndividualRewardsInput = {
   id?: string
   pointsAwarded: number
   solvedAt?: Date | string
   challenge: Prisma.ChallengeCreateNestedOneWithoutSolvesInput
-  soloRegistration?: Prisma.EventRegistrationCreateNestedOneWithoutSoloChallengeSolvesInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSolvesInput
-  submittedByRegistration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesSubmittedInput
-  teamReward?: Prisma.TeamRewardCreateNestedOneWithoutSolveInput
+  registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSolvesInput
 }
 
 export type ChallengeSolveUncheckedCreateWithoutIndividualRewardsInput = {
   id?: string
   eventId: string
   challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
-  teamReward?: Prisma.TeamRewardUncheckedCreateNestedOneWithoutSolveInput
 }
 
 export type ChallengeSolveCreateOrConnectWithoutIndividualRewardsInput = {
@@ -975,149 +638,51 @@ export type ChallengeSolveUpdateWithoutIndividualRewardsInput = {
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
+  registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesNestedInput
 }
 
 export type ChallengeSolveUncheckedUpdateWithoutIndividualRewardsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
 }
 
-export type ChallengeSolveCreateManySoloRegistrationInput = {
+export type ChallengeSolveCreateManyRegistrationInput = {
   id?: string
   challengeId: string
-  squadId?: string | null
-  submittedByRegistrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
 }
 
-export type ChallengeSolveCreateManySubmittedByRegistrationInput = {
-  id?: string
-  challengeId: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  pointsAwarded: number
-  solvedAt?: Date | string
-}
-
-export type ChallengeSolveUpdateWithoutSoloRegistrationInput = {
+export type ChallengeSolveUpdateWithoutRegistrationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
   individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
 }
 
-export type ChallengeSolveUncheckedUpdateWithoutSoloRegistrationInput = {
+export type ChallengeSolveUncheckedUpdateWithoutRegistrationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
   individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
 }
 
-export type ChallengeSolveUncheckedUpdateManyWithoutSoloRegistrationInput = {
+export type ChallengeSolveUncheckedUpdateManyWithoutRegistrationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChallengeSolveUpdateWithoutSubmittedByRegistrationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
-  individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
-}
-
-export type ChallengeSolveUncheckedUpdateWithoutSubmittedByRegistrationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
-  individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
-}
-
-export type ChallengeSolveUncheckedUpdateManyWithoutSubmittedByRegistrationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChallengeSolveCreateManySquadInput = {
-  id?: string
-  challengeId: string
-  soloRegistrationId?: string | null
-  submittedByRegistrationId: string
-  pointsAwarded: number
-  solvedAt?: Date | string
-}
-
-export type ChallengeSolveUpdateWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSolvesNestedInput
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
-  individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
-}
-
-export type ChallengeSolveUncheckedUpdateWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
-  solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
-  individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
-}
-
-export type ChallengeSolveUncheckedUpdateManyWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ChallengeSolveCreateManyChallengeInput = {
   id?: string
-  soloRegistrationId?: string | null
-  squadId?: string | null
-  submittedByRegistrationId: string
+  registrationId: string
   pointsAwarded: number
   solvedAt?: Date | string
 }
@@ -1126,29 +691,21 @@ export type ChallengeSolveUpdateWithoutChallengeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  soloRegistration?: Prisma.EventRegistrationUpdateOneWithoutSoloChallengeSolvesNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSolvesNestedInput
-  submittedByRegistration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesSubmittedNestedInput
-  teamReward?: Prisma.TeamRewardUpdateOneWithoutSolveNestedInput
+  registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSolvesNestedInput
   individualRewards?: Prisma.IndividualRewardUpdateManyWithoutSolveNestedInput
 }
 
 export type ChallengeSolveUncheckedUpdateWithoutChallengeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamReward?: Prisma.TeamRewardUncheckedUpdateOneWithoutSolveNestedInput
   individualRewards?: Prisma.IndividualRewardUncheckedUpdateManyWithoutSolveNestedInput
 }
 
 export type ChallengeSolveUncheckedUpdateManyWithoutChallengeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  soloRegistrationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedByRegistrationId?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   pointsAwarded?: Prisma.IntFieldUpdateOperationsInput | number
   solvedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1188,16 +745,11 @@ export type ChallengeSolveSelect<ExtArgs extends runtime.Types.Extensions.Intern
   id?: boolean
   eventId?: boolean
   challengeId?: boolean
-  soloRegistrationId?: boolean
-  squadId?: boolean
-  submittedByRegistrationId?: boolean
+  registrationId?: boolean
   pointsAwarded?: boolean
   solvedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  teamReward?: boolean | Prisma.ChallengeSolve$teamRewardArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
   individualRewards?: boolean | Prisma.ChallengeSolve$individualRewardsArgs<ExtArgs>
   _count?: boolean | Prisma.ChallengeSolveCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSolve"]>
@@ -1206,83 +758,61 @@ export type ChallengeSolveSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   id?: boolean
   eventId?: boolean
   challengeId?: boolean
-  soloRegistrationId?: boolean
-  squadId?: boolean
-  submittedByRegistrationId?: boolean
+  registrationId?: boolean
   pointsAwarded?: boolean
   solvedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSolve"]>
 
 export type ChallengeSolveSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   eventId?: boolean
   challengeId?: boolean
-  soloRegistrationId?: boolean
-  squadId?: boolean
-  submittedByRegistrationId?: boolean
+  registrationId?: boolean
   pointsAwarded?: boolean
   solvedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSolve"]>
 
 export type ChallengeSolveSelectScalar = {
   id?: boolean
   eventId?: boolean
   challengeId?: boolean
-  soloRegistrationId?: boolean
-  squadId?: boolean
-  submittedByRegistrationId?: boolean
+  registrationId?: boolean
   pointsAwarded?: boolean
   solvedAt?: boolean
 }
 
-export type ChallengeSolveOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "challengeId" | "soloRegistrationId" | "squadId" | "submittedByRegistrationId" | "pointsAwarded" | "solvedAt", ExtArgs["result"]["challengeSolve"]>
+export type ChallengeSolveOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "challengeId" | "registrationId" | "pointsAwarded" | "solvedAt", ExtArgs["result"]["challengeSolve"]>
 export type ChallengeSolveInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  teamReward?: boolean | Prisma.ChallengeSolve$teamRewardArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
   individualRewards?: boolean | Prisma.ChallengeSolve$individualRewardsArgs<ExtArgs>
   _count?: boolean | Prisma.ChallengeSolveCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ChallengeSolveIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
 }
 export type ChallengeSolveIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
-  soloRegistration?: boolean | Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSolve$squadArgs<ExtArgs>
-  submittedByRegistration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
+  registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
 }
 
 export type $ChallengeSolvePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ChallengeSolve"
   objects: {
     challenge: Prisma.$ChallengePayload<ExtArgs>
-    soloRegistration: Prisma.$EventRegistrationPayload<ExtArgs> | null
-    squad: Prisma.$SquadPayload<ExtArgs> | null
-    submittedByRegistration: Prisma.$EventRegistrationPayload<ExtArgs>
-    teamReward: Prisma.$TeamRewardPayload<ExtArgs> | null
+    registration: Prisma.$EventRegistrationPayload<ExtArgs>
     individualRewards: Prisma.$IndividualRewardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     eventId: string
     challengeId: string
-    soloRegistrationId: string | null
-    squadId: string | null
-    submittedByRegistrationId: string
+    registrationId: string
     pointsAwarded: number
     solvedAt: Date
   }, ExtArgs["result"]["challengeSolve"]>
@@ -1680,10 +1210,7 @@ readonly fields: ChallengeSolveFieldRefs;
 export interface Prisma__ChallengeSolveClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   challenge<T extends Prisma.ChallengeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeDefaultArgs<ExtArgs>>): Prisma.Prisma__ChallengeClient<runtime.Types.Result.GetResult<Prisma.$ChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  soloRegistration<T extends Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeSolve$soloRegistrationArgs<ExtArgs>>): Prisma.Prisma__EventRegistrationClient<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  squad<T extends Prisma.ChallengeSolve$squadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeSolve$squadArgs<ExtArgs>>): Prisma.Prisma__SquadClient<runtime.Types.Result.GetResult<Prisma.$SquadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  submittedByRegistration<T extends Prisma.EventRegistrationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventRegistrationDefaultArgs<ExtArgs>>): Prisma.Prisma__EventRegistrationClient<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  teamReward<T extends Prisma.ChallengeSolve$teamRewardArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeSolve$teamRewardArgs<ExtArgs>>): Prisma.Prisma__TeamRewardClient<runtime.Types.Result.GetResult<Prisma.$TeamRewardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  registration<T extends Prisma.EventRegistrationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventRegistrationDefaultArgs<ExtArgs>>): Prisma.Prisma__EventRegistrationClient<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   individualRewards<T extends Prisma.ChallengeSolve$individualRewardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeSolve$individualRewardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IndividualRewardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1717,9 +1244,7 @@ export interface ChallengeSolveFieldRefs {
   readonly id: Prisma.FieldRef<"ChallengeSolve", 'String'>
   readonly eventId: Prisma.FieldRef<"ChallengeSolve", 'String'>
   readonly challengeId: Prisma.FieldRef<"ChallengeSolve", 'String'>
-  readonly soloRegistrationId: Prisma.FieldRef<"ChallengeSolve", 'String'>
-  readonly squadId: Prisma.FieldRef<"ChallengeSolve", 'String'>
-  readonly submittedByRegistrationId: Prisma.FieldRef<"ChallengeSolve", 'String'>
+  readonly registrationId: Prisma.FieldRef<"ChallengeSolve", 'String'>
   readonly pointsAwarded: Prisma.FieldRef<"ChallengeSolve", 'Int'>
   readonly solvedAt: Prisma.FieldRef<"ChallengeSolve", 'DateTime'>
 }
@@ -2120,63 +1645,6 @@ export type ChallengeSolveDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many ChallengeSolves to delete.
    */
   limit?: number
-}
-
-/**
- * ChallengeSolve.soloRegistration
- */
-export type ChallengeSolve$soloRegistrationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the EventRegistration
-   */
-  select?: Prisma.EventRegistrationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the EventRegistration
-   */
-  omit?: Prisma.EventRegistrationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.EventRegistrationInclude<ExtArgs> | null
-  where?: Prisma.EventRegistrationWhereInput
-}
-
-/**
- * ChallengeSolve.squad
- */
-export type ChallengeSolve$squadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Squad
-   */
-  select?: Prisma.SquadSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Squad
-   */
-  omit?: Prisma.SquadOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SquadInclude<ExtArgs> | null
-  where?: Prisma.SquadWhereInput
-}
-
-/**
- * ChallengeSolve.teamReward
- */
-export type ChallengeSolve$teamRewardArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeamReward
-   */
-  select?: Prisma.TeamRewardSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeamReward
-   */
-  omit?: Prisma.TeamRewardOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeamRewardInclude<ExtArgs> | null
-  where?: Prisma.TeamRewardWhereInput
 }
 
 /**

@@ -3,8 +3,8 @@ import { getParticipantChallenges } from './challenge.service.js'
 import { hintPenalty } from '../utils/scoring.util.js'
 
 // Reuse the progression service so hint access obeys the same rules as
-// challenge access: LIVE event, active registration, mode availability
-// and sequential unlock.
+// challenge access: LIVE event, active individual registration and
+// sequential unlock.
 async function getChallengeForParticipant(slug, challengeSlug, userId) {
   const progress = await getParticipantChallenges(slug, userId)
 
@@ -14,10 +14,6 @@ async function getChallengeForParticipant(slug, challengeSlug, userId) {
 
   if (!challengeProgress) {
     throw new Error('CHALLENGE_NOT_FOUND')
-  }
-
-  if (!challengeProgress.modeAvailable) {
-    throw new Error('CHALLENGE_MODE_UNAVAILABLE')
   }
 
   if (!challengeProgress.isUnlocked) {
@@ -43,51 +39,6 @@ async function getChallengeForParticipant(slug, challengeSlug, userId) {
   }
 
   return { progress, challenge }
-}
-
-async function loadTeamState(tx, eventId, userId) {
-  const registration = await tx.eventRegistration.findUnique({
-    where: {
-      eventId_userId: { eventId, userId }
-    },
-    select: {
-      id: true,
-      status: true,
-      participationMode: true,
-      squadMembership: {
-        select: {
-          squad: {
-            select: {
-              id: true,
-              status: true,
-              members: {
-                select: { registrationId: true }
-              }
-            }
-          }
-        }
-      }
-    }
-  })
-
-  if (!registration || registration.status !== 'ACTIVE') {
-    throw new Error('REGISTRATION_REQUIRED')
-  }
-
-  const squad = registration.squadMembership?.squad ?? null
-
-  if (
-    (registration.participationMode === 'TEAM' && !squad) ||
-    (registration.participationMode === 'SOLO' && squad)
-  ) {
-    throw new Error('PARTICIPATION_STATE_INVALID')
-  }
-
-  if (squad && !['FORMING', 'LOCKED'].includes(squad.status)) {
-    throw new Error('PARTICIPATION_STATE_INVALID')
-  }
-
-  return { registration, squad }
 }
 
 export async function getChallengeHints(slug, challengeSlug, userId) {
@@ -126,7 +77,7 @@ export async function getChallengeHints(slug, challengeSlug, userId) {
   const nextHint = hints.find(hint => !unlockedIds.has(hint.id)) ?? null
 
   // Surface the penalty before the unlock button, so the cost is never a
-  // surprise. Team unlocks are shared, and each member sees the same state.
+  // surprise. Unlocks belong to one individual registration.
   const penalty = hintPenalty(challenge.points, unlockedIds.size)
 
   return {
@@ -165,7 +116,7 @@ export async function unlockChallengeHint(
   )
 
   return prisma.$transaction(async tx => {
-    // Serialize with team membership changes and solve transactions.
+    // Serialize with solve transactions for this event.
     await tx.$queryRaw`
       SELECT "id"
       FROM "Event"
@@ -173,14 +124,22 @@ export async function unlockChallengeHint(
       FOR UPDATE
     `
 
-    const { registration, squad } = await loadTeamState(
-      tx,
-      progress.eventId,
-      userId
-    )
+    // Recheck the individual registration after acquiring the lock.
+    const registration = await tx.eventRegistration.findUnique({
+      where: {
+        eventId_userId: {
+          eventId: progress.eventId,
+          userId
+        }
+      },
+      select: {
+        id: true,
+        status: true
+      }
+    })
 
-    if ((squad?.id ?? null) !== progress.squadId) {
-      throw new Error('PARTICIPATION_STATE_CHANGED')
+    if (!registration || registration.status !== 'ACTIVE') {
+      throw new Error('REGISTRATION_REQUIRED')
     }
 
     const hint = await tx.challengeHint.findUnique({
@@ -225,18 +184,16 @@ export async function unlockChallengeHint(
       }
     }
 
-    // Solo: the participant only. Team: every current member, in the
-    // same transaction. skipDuplicates makes retries idempotent.
-    const targetRegistrationIds = squad
-      ? squad.members.map(member => member.registrationId)
-      : [registration.id]
-
+    // Each hint is unlocked for this participant only. skipDuplicates makes
+    // retries idempotent.
     await tx.hintUnlock.createMany({
-      data: targetRegistrationIds.map(registrationId => ({
-        eventId: progress.eventId,
-        hintId: hint.id,
-        registrationId
-      })),
+      data: [
+        {
+          eventId: progress.eventId,
+          hintId: hint.id,
+          registrationId: registration.id
+        }
+      ],
       skipDuplicates: true
     })
 
@@ -245,8 +202,7 @@ export async function unlockChallengeHint(
         id: hint.id,
         orderNumber: hint.orderNumber,
         content: hint.content
-      },
-      sharedWith: targetRegistrationIds.length
+      }
     }
   })
 }

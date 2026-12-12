@@ -57,16 +57,6 @@ export type Event = Prisma.EventModel
  */
 export type EventRegistration = Prisma.EventRegistrationModel
 /**
- * Model Squad
- * 
- */
-export type Squad = Prisma.SquadModel
-/**
- * Model SquadMember
- * 
- */
-export type SquadMember = Prisma.SquadMemberModel
-/**
  * Model Session
  * 
  */
@@ -76,11 +66,6 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type VerificationToken = Prisma.VerificationTokenModel
-/**
- * Model TeamChange
- * 
- */
-export type TeamChange = Prisma.TeamChangeModel
 /**
  * Model Challenge
  * 
@@ -106,11 +91,6 @@ export type ChallengeHint = Prisma.ChallengeHintModel
  * 
  */
 export type HintUnlock = Prisma.HintUnlockModel
-/**
- * Model TeamReward
- * 
- */
-export type TeamReward = Prisma.TeamRewardModel
 /**
  * Model IndividualReward
  * 

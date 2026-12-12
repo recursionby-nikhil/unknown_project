@@ -85,23 +85,8 @@ function handleServiceError(error, res, next) {
     case 'REGISTRATION_REQUIRED':
       return res.status(403).json({ error: 'You are not registered for this event' })
 
-    case 'PARTICIPATION_STATE_INVALID':
-      return res.status(409).json({
-    	error: 'Your participation status is inconsistent. Please contact the organizers.'
-      })
-
-    case 'PARTICIPATION_STATE_CHANGED':
-      return res.status(409).json({
-        error: 'Your team membership changed. Reload and try again.'
-      })
-
     case 'CHALLENGE_NOT_FOUND':
       return res.status(404).json({ error: 'Challenge not found' })
-
-    case 'CHALLENGE_MODE_UNAVAILABLE':
-      return res.status(403).json({
-        error: 'This challenge is not available in your participation mode'
-      })
 
     case 'CHALLENGE_LOCKED':
       return res.status(403).json({
@@ -156,12 +141,6 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
       })
     }
 
-    if (!challengeProgress.modeAvailable) {
-      return res.status(403).json({
-        error: 'This challenge is not available for your participation mode'
-      })
-    }
-
     if (!challengeProgress.isUnlocked) {
       return res.status(403).json({
         error: 'This challenge is locked'
@@ -182,7 +161,6 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
         description: true,
         category: true,
         difficulty: true,
-        mode: true,
         points: true,
         sortOrder: true,
         isOptional: true
@@ -260,7 +238,7 @@ router.get(
   }
 )
 
-// Unlock one hint, in order. Team unlocks are shared with current members.
+// Unlock one hint, in order, for the authenticated individual.
 router.post(
   '/:slug/challenges/:challengeSlug/hints/:hintId/unlock',
   requireAuth,
@@ -303,12 +281,6 @@ router.get(
       if (!challengeProgress) {
         return res.status(404).json({
           error: 'Challenge not found'
-        })
-      }
-
-      if (!challengeProgress.modeAvailable) {
-        return res.status(403).json({
-          error: 'This challenge is not available in your participation mode'
         })
       }
 

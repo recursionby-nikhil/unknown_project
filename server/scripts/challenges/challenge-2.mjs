@@ -13,7 +13,6 @@ export default {
   title: 'The Hidden Gateway',
   category: 'Web Recon',
   difficulty: 'BEGINNER',
-  mode: 'BOTH',
   points: 150,
   sortOrder: 2,
   isOptional: false,

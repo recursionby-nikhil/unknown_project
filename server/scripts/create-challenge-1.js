@@ -74,7 +74,6 @@ Your task: Investigate the recovered document and uncover the concealed informat
 Recovered file: document.jpg`,
         category: 'Investigation',
         difficulty: 'BEGINNER',
-        mode: 'BOTH',
         status: 'DRAFT',
         isOptional: false,
         points: 100,

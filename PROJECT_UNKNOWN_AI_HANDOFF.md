@@ -4,11 +4,11 @@
 > development without repeatedly rediscovering decisions, rebuilding
 > completed features, or asking the user to repeat known information.
 >
-> **Last updated:** 18 November 2026\
-> **Project status:** Core authentication, event registration, team
-> management, and the initial challenge data model are implemented.
-> Challenge submission, hint APIs, and the participant challenge UI
-> remain to be completed.
+> **Last updated:** 10 December 2026\
+> **Project status:** Core authentication, individual event registration,
+> challenge submission, progressive hints, scoring, and the participant
+> challenge UI are implemented. The event is individual-only; teams and
+> shared progress have been removed.
 
 ------------------------------------------------------------------------
 
@@ -140,8 +140,8 @@ repository when necessary.
 
 ### Participation
 
--   Both solo and team participation are supported.
--   Team size is 1--4, including one-member teams.
+-   Participation is strictly individual. There are no teams, squads,
+    invitations, shared progress or team scoring.
 -   Account registration and event registration are separate.
 -   Event registration collects:
     -   Full name (account profile)
@@ -149,42 +149,34 @@ repository when necessary.
     -   College roll/registration number
     -   Year of study (FIRST, SECOND, THIRD, FOURTH)
 -   Email and roll number must be unique within an event.
--   Email must be verified before event registration/team operations.
--   A participant can be solo or belong to one active team per event.
--   A participant may switch teams during the event. Team membership
-    changes are unlimited and must be logged.
--   Team members have equal status; there is no team leader privilege.
+-   Email must be verified before event registration.
+-   One participant has one active registration per event.
+-   Every challenge access, submission, hint unlock and reward belongs
+    to that individual registration.
 
-### Team scoring
+### Individual scoring
 
-For a team challenge worth `P` points with `N` members at solve time:
+For a challenge worth `P` points:
 
--   Team gets all `P` points.
--   Each member present at solve time receives `floor(P / N)` individual
-    points.
--   Any remainder is discarded.
--   Members who join later receive no retroactive credit.
--   A member who leaves keeps already-earned individual points.
--   The old team retains its team reward.
--   Joining another team does not transfer old team rewards.
--   Rewards should be immutable records, not just mutable score
-    counters.
--   Reward creation and membership snapshot must happen atomically.
+-   The solving participant receives the awarded points.
+-   Each unlocked hint reduces the award by 10% of the base points,
+    rounded down.
+-   Rewards are immutable records, not mutable score counters.
+-   Solve and reward creation must happen atomically.
+-   Duplicate solves must never award points twice.
 
 ### Challenge progression
 
--   Main missions unlock sequentially.
+-   Main missions unlock sequentially per participant.
 -   Optional challenges do not block the main sequence and are
     independently accessible.
--   Challenge mode can be `SOLO`, `TEAM`, or `BOTH`.
--   A participant must be eligible for the mode and have unlocked the
-    challenge before accessing details, files, hints, or submitting
-    flags.
--   Three progressive hints are planned.
--   Hints have no score penalty.
--   For team challenges, hints are shared with members present when
-    unlocked. Later joiners do not receive historical unlocks.
--   Any current team member may submit a flag.
+-   A participant must have unlocked the challenge before accessing
+    details, files, hints, or submitting flags.
+-   Three progressive hints are planned per mission.
+-   Hints belong to the individual who unlocked them and are never
+    shared.
+-   Only the registered participant may submit a flag for their own
+    progress.
 -   Duplicate solves must never award points twice.
 
 ### Challenge design principles
@@ -283,35 +275,25 @@ The event record exists in the local database:
 Do not change the event status just to test APIs. Use a separate
 development event or controlled test setup when live status is required.
 
-### Team management
+### Team management (removed)
 
-Relevant file: `server/src/routes/teams.routes.js`
+Team routes, team models and team UI have been removed. There is no
+`server/src/routes/teams.routes.js`, no squad membership, no invite code
+and no participation mode. Do not reintroduce team functionality.
 
-Implemented and manually tested:
+### Event registration
 
--   `POST /api/events/:slug/teams` --- create team
--   `POST /api/events/:slug/teams/join` --- join or switch team using
-    invite code
--   `POST /api/events/:slug/teams/leave` --- leave team
--   `GET /api/events/:slug/teams/me` --- get current team/participation
-    state
+Relevant file: `server/src/routes/events.routes.js`
 
-Implementation characteristics:
+Implemented:
 
--   Maximum four members.
--   Random invite codes.
--   Team mutation transactions lock the event row with
-    `SELECT ... FOR UPDATE`.
--   Team changes are logged.
--   Empty teams are disbanded.
--   Membership and `participationMode` are kept consistent.
--   Event must be UPCOMING or LIVE for team mutations.
--   Email verification and active registration are required.
+-   `GET /api/events/:slug`
+-   `POST /api/events/:slug/register` --- individual registration only
+-   `GET /api/events/:slug/registration`
 
-Tests already passed for create, join, leave, switching, capacity
-rejection, invalid invite code, disbanded teams, and team-change logs.
-
-**Do not rebuild team management. It is already implemented.**
+Registration requires a verified email and an open `UPCOMING` event. It
+stores roll number and study year on one individual registration per
+user and event.
 
 ### Challenge progression service
 
@@ -327,27 +309,19 @@ Current behavior:
 
 1.  Looks up event by slug.
 2.  Requires event status `LIVE`.
-3.  Requires active event registration.
-4.  Loads current squad membership.
-5.  Verifies `participationMode` and squad membership consistency.
-6.  Rejects disbanded squads.
-7.  Fetches published challenges sorted by `sortOrder`, then
+3.  Requires an active individual event registration.
+4.  Fetches published challenges sorted by `sortOrder`, then
     `createdAt`.
-8.  Fetches solves for the current solo registration or current squad.
-9.  Calculates sequential unlocking for applicable main challenges.
-10. Optional challenges are unlocked independently.
-11. Returns challenge progress with:
+5.  Fetches solves for that individual registration.
+6.  Calculates sequential unlocking for main challenges.
+7.  Optional challenges are unlocked independently.
+8.  Returns challenge progress with:
     -   `isSolved`
     -   `isUnlocked`
-    -   `modeAvailable`
     -   `canAttempt`
 
-**Security issue identified:** the current service originally selected
-and returned `description` for every published challenge, including
-locked challenges. A proposed patch was given to include descriptions
-only when the challenge is both unlocked and mode-available. The user
-has NOT confirmed applying that patch. Check the current file before
-assuming it is fixed. Apply the focused fix if it is still needed.
+Descriptions are returned only for challenges that are unlocked.
+There is no participation mode and no shared progress.
 
 ### Challenge routes
 
@@ -364,8 +338,8 @@ Implemented:
 All require authentication and call `getParticipantChallenges()` to
 enforce event/registration/progression eligibility.
 
-Challenge detail route only returns details for an unlocked,
-mode-available challenge. It never returns `flagHash`.
+Challenge detail route only returns details for an unlocked challenge.
+It never returns `flagHash`.
 
 File download route uses an explicit allowlist:
 
@@ -380,7 +354,7 @@ const challengeFiles = {
 }
 ```
 
-It checks that the challenge exists, is unlocked, and is mode-available.
+It checks that the challenge exists and is unlocked.
 It sets `Cache-Control: private, no-store` and uses `res.download`.
 
 `server/uploads/` is gitignored. The file currently exists at:
@@ -394,23 +368,20 @@ UPCOMING or the challenge is DRAFT.
 
 ## 7. Challenge database models
 
-The Prisma schema already includes these models. No schema migration is
-currently required for the planned submission/hint work.
+The Prisma schema includes these individual-only models.
 
 ### ChallengeSolve
 
 -   `id`
 -   `eventId`
 -   `challengeId`
--   `soloRegistrationId?`
--   `squadId?`
--   `submittedByRegistrationId`
+-   `registrationId`
 -   `pointsAwarded`
 -   `solvedAt`
--   Unique constraints prevent duplicate solve per challenge/solo
-    registration and challenge/squad.
+-   Unique `(challengeId, registrationId)` prevents a duplicate solve
+    for the same participant.
 
-Exactly one of `soloRegistrationId` and `squadId` is intended to be set.
+Every solve belongs to exactly one individual event registration.
 
 ### ChallengeSubmission
 
@@ -418,12 +389,12 @@ Exactly one of `soloRegistrationId` and `squadId` is intended to be set.
 -   `eventId`
 -   `challengeId`
 -   `registrationId`
--   `squadId?`
 -   `submittedFlagHash`
 -   `isCorrect`
 -   `attemptedAt`
 
-Every attempt should be recorded using a hash, never the plaintext flag.
+Every attempt is attributed to an individual registration and recorded
+using a hash, never the plaintext flag.
 
 ### ChallengeHint
 
@@ -443,16 +414,8 @@ Every attempt should be recorded using a hash, never the plaintext flag.
 -   `unlockedAt`
 -   Unique `(hintId, registrationId)`.
 
-For team hint unlocks, create unlock records for all current team
-members in the same transaction.
-
-### TeamReward
-
--   `id`
--   `eventId`
--   `solveId`
--   `points`
--   `awardedAt`
+Each unlock belongs to the participant who requested it and is never
+shared with another participant.
 
 ### IndividualReward
 
@@ -500,7 +463,6 @@ Challenge details:
 -   Slug: `challenge-1`
 -   Category: `Investigation`
 -   Difficulty: `BEGINNER`
--   Mode: `BOTH`
 -   Status: `DRAFT`
 -   Optional: false
 -   Points: 100
@@ -601,32 +563,23 @@ Vite proxies `/api` to `http://localhost:4000`.
 -   `/verify-email`
 -   `/dashboard` --- protected route
 
-The challenge routes/UI have not yet been confirmed as implemented.
+The challenge list and challenge detail routes are implemented.
 
 ### Dashboard
 
 File: `client/src/pages/Dashboard.jsx`
 
-The dashboard is working and currently shows:
+The dashboard shows:
 
 -   Current event details and status.
--   Participant registration status.
--   Participation mode and study year.
--   Team management when a participant belongs to a team.
--   Team creation and joining forms for participants without a team.
--   Current team name, status, member count, invite code, and members.
--   Leave-team action.
+-   Individual participant registration status.
+-   Study year and registration state.
+-   A link to the mission archive.
 
-The current dashboard uses `Promise.allSettled()` for event and
-registration retrieval, then fetches `/events/:slug/teams/me`.
-
-The current test account `test01@gmail.com` is verified and registered
-as a TEAM participant in the `Unknown Operators` team. That team was
-shown as FORMING with two members out of four. Do not assume these local
-test records are present in another environment.
-
-**The user explicitly said the team-management UI is already correct.
-Move on; do not spend more time auditing or rebuilding it.**
+The dashboard uses `Promise.allSettled()` for event and registration
+retrieval. It no longer calls a team endpoint. Registration is
+individual-only, and there are no team forms, invite codes, member
+lists or leave-team actions.
 
 ### Visual direction
 
@@ -641,136 +594,65 @@ Keep the existing CSS and page styling consistent.
 
 ## 11. Immediate work remaining --- priority order
 
-### Priority 1: Finish challenge backend
+### Completed: individual challenge backend
 
-This is the current active milestone.
+Implemented files:
 
-#### A. Fix locked challenge description exposure
+-   `server/src/services/challenge.service.js` --- progression and
+    per-participant unlock state.
+-   `server/src/services/challenge-submission.service.js` --- flag
+    verification, attempts and individual scoring.
+-   `server/src/services/challenge-hint.service.js` --- ordered hint
+    unlocking and penalty projection.
+-   `server/src/routes/challenge.routes.js` --- list, detail, hints and
+    submission endpoints.
 
-Inspect `server/src/services/challenge.service.js`. If it still returns
-`description` for locked or mode-incompatible challenges, omit it unless
-both conditions are true:
+Behavior:
 
-``` js
-unlocked && modeAvailable
-```
-
-Do not expose future challenge clues through the list endpoint.
-
-#### B. Implement flag submission
-
-Suggested new file:
-
-``` text
-server/src/services/challenge-submission.service.js
-```
-
-Suggested endpoint:
-
-``` http
-POST /api/events/:slug/challenges/:challengeSlug/submit
-Content-Type: application/json
-
-{ "flag": "..." }
-```
-
-Requirements:
-
--   Require authentication.
--   Require event LIVE, active registration, mode availability, and
-    challenge unlocked.
--   Validate flag type and maximum length (the flag utility currently
-    limits to 256 characters).
--   Verify using `verifyFlag()` and the stored `flagHash`.
--   Record every attempt in `ChallengeSubmission` using a hash, never
+-   Requires authentication, a `LIVE` event, an active individual
+    registration and an unlocked challenge.
+-   Validates flag type and maximum length (256 characters).
+-   Verifies with `verifyFlag()` against the stored `flagHash`.
+-   Records every attempt in `ChallengeSubmission` using a hash, never
     plaintext.
--   Do not reveal the correct flag or stored hash.
--   Return a generic incorrect response for wrong flags.
--   On correct flag, create `ChallengeSolve` and reward records
-    atomically.
--   Solo solve: one `IndividualReward` for full points; no `TeamReward`.
--   Team solve: one `TeamReward` for full points and `IndividualReward`
-    for each member present at solve time, each
-    `floor(points / memberCount)`.
--   Record the submitting registration in `submittedByRegistrationId`.
--   Ensure concurrent correct submissions cannot create duplicate solves
-    or duplicate rewards. Use database uniqueness constraints and
-    transaction handling; do not rely only on a prior read.
--   If the challenge was already solved, return a clear already-solved
-    response without awarding again.
--   Consider a per-user/per-team rate limit to limit brute force.
--   Never include `flagHash`, `submittedFlagHash`, or plaintext
-    submitted flags in responses/logs.
+-   Returns a generic incorrect response for wrong flags and never
+    reveals the stored hash.
+-   Creates `ChallengeSolve` and `IndividualReward` atomically.
+-   Applies the hint penalty: 10% of base points per unlocked hint,
+    rounded down.
+-   Uses transaction locking and the unique
+    `(challengeId, registrationId)` constraint to prevent duplicate
+    solves and rewards under concurrency.
+-   Returns an already-solved response without awarding again.
+-   Exposes hint content only to the participant who unlocked it.
+-   Enforces hint order and makes repeat unlocks idempotent.
+-   Returns locked challenge descriptions only after unlock.
 
-#### C. Implement hint APIs
+### Completed: challenge frontend
 
-Suggested endpoints:
+Routes and pages:
 
-``` http
-GET  /api/events/:slug/challenges/:challengeSlug/hints
-POST /api/events/:slug/challenges/:challengeSlug/hints/:hintId/unlock
-```
-
-Requirements:
-
--   Require authentication and the same challenge eligibility checks.
--   Do not reveal locked hint content.
--   Only allow hints to unlock in intended order: hint 1, then hint 2,
-    then hint 3.
--   No hint score penalty.
--   Solo unlock creates a `HintUnlock` for the solo registration.
--   Team unlock creates `HintUnlock` rows for all current members,
-    atomically.
--   Existing unlocks should be idempotent and should not create
-    duplicates.
--   A participant joining later must not receive historical hint
-    unlocks.
--   Return unlocked hint content only to participants with an unlock
-    record.
--   Do not expose all three hint contents in the initial list response.
-
-#### D. Add abuse protection and test
-
--   Apply rate limiting to flag submission.
--   Validate input with Zod or existing project conventions.
--   Check error handling and transaction rollback.
--   Test solo and team success paths, wrong flags, duplicate correct
-    submissions, concurrent submissions, mode mismatch, locked
-    challenge, event not live, and team membership changes.
--   Use a separate development event or controlled test setup. The
-    current event is UPCOMING and challenge 1 is DRAFT; challenge APIs
-    require LIVE and PUBLISHED. Do not casually alter the actual event
-    or challenge status.
--   Do not reset or wipe the database to test.
-
-### Priority 2: Build challenge frontend
-
-After backend endpoints are implemented and tested:
-
-1.  Add protected challenge-list route, e.g. `/events/:slug/challenges`.
-2.  Add challenge detail route,
-    e.g. `/events/:slug/challenges/:challengeSlug`.
-3.  Mission list should show title, category, difficulty, points, mode,
+1.  Protected challenge list at `/events/:slug/challenges`.
+2.  Protected challenge detail at
+    `/events/:slug/challenges/:challengeSlug`.
+3.  Mission list shows title, category, difficulty, points and
     locked/available/solved state.
-4.  Locked missions must not expose descriptions or clues.
-5.  Detail view should show description, points, evidence download, flag
-    submission, and progressive hints.
-6.  Display correct/incorrect/already-solved states clearly.
-7.  Refresh progress after successful solve.
-8.  Show participant progress and points.
-9.  Use existing Axios API client and AuthContext.
-10. Preserve the established visual design.
+4.  Locked missions do not expose descriptions or clues.
+5.  Detail view shows description, points, evidence download, flag
+    submission and progressive hints.
+6.  Correct, incorrect and already-solved states are shown clearly.
+7.  Progress refreshes after a successful solve.
+8.  Participant progress and points are shown.
+9.  Uses the existing Axios API client and AuthContext.
+10. Preserves the established visual design.
 
-### Priority 3: Leaderboards and progress
+### Backlog: leaderboards and progress
 
--   Team leaderboard based on `TeamReward`.
--   Individual leaderboard based on `IndividualReward`.
--   Keep solo and team rankings distinct.
--   Do not derive individual scores from current team membership; use
-    immutable reward rows.
+-   Single individual leaderboard based on `IndividualReward`.
+-   Use immutable reward rows, not a mutable score counter.
 -   Organizer analytics and CSV/Excel export later.
 
-### Priority 4: Organizer/admin functionality
+### Backlog: Organizer/admin functionality
 
 Not implemented/confirmed yet:
 
@@ -780,12 +662,12 @@ Not implemented/confirmed yet:
 -   Registration analytics.
 -   Challenge attempts, solves, hint usage, and completion analytics.
 -   CSV/Excel exports.
--   Team/member moderation.
+-   Participant moderation.
 -   Audit logs and event operations.
 
 Do not expose admin functionality until role-based authorization exists.
 
-### Priority 5: Production hardening and deployment
+### Backlog: Production hardening and deployment
 
 Before a real event:
 
@@ -852,17 +734,14 @@ The dashboard was observed displaying:
 PROJECT UNKNOWN 2026
 STATUS: UPCOMING
 
-PARTICIPATION: TEAM
+PARTICIPATION: INDIVIDUAL
 STUDY YEAR: FIRST
 STATUS: ACTIVE
-
-TEAM: Unknown Operators
-TEAM STATUS: FORMING
-MEMBERS: 2/4
 ```
 
-This confirms the participant dashboard and team display were
-functioning in the local environment at that point.
+This confirms the individual participant dashboard was functioning in the
+local environment at that point. Any team display from earlier local
+testing no longer applies, because team functionality has been removed.
 
 ## 14. Useful commands
 
@@ -907,47 +786,39 @@ Do not run `migrate reset` or drop tables as a routine debugging step.
 
 ## 15. Where to resume
 
-**Resume at Priority 1B: implement challenge flag submission.**
+The core platform is implemented for individual participation:
 
-The user has just supplied the Prisma definitions for:
+-   Authentication, email verification and sessions.
+-   Individual event registration.
+-   Challenge list, detail, progression and evidence access.
+-   Flag submission with hashed attempts.
+-   Progressive hints with a 10% per-hint penalty.
+-   Immutable `IndividualReward` scoring.
 
--   `ChallengeSolve`
--   `ChallengeSubmission`
--   `ChallengeHint`
--   `HintUnlock`
--   `TeamReward`
--   `IndividualReward`
+Teams, squads, invite codes, participation modes and team scoring have
+been removed. Do not reintroduce them.
 
-The assistant proposed creating:
+Remaining work is the backlog in §11: a single individual leaderboard,
+organizer/admin functionality with real role-based authorization, and
+production hardening.
 
-``` text
-server/src/services/challenge-submission.service.js
-```
+Before changing challenge code, inspect:
 
-using:
-
-``` bash
-touch server/src/services/challenge-submission.service.js
-```
-
-No implementation has yet been supplied or confirmed for this file. Do
-not assume it exists or is complete.
-
-Before implementing, inspect the current versions of:
-
--   `server/src/utils/flag.util.js`
+-   `server/prisma/schema.prisma`
 -   `server/src/services/challenge.service.js`
+-   `server/src/services/challenge-submission.service.js`
+-   `server/src/services/challenge-hint.service.js`
 -   `server/src/routes/challenge.routes.js`
--   Relevant Prisma relations and any existing rate limiter utilities.
 
-Then implement the submission service and route using the actual schema
-and preserve the scoring rules above. After that implement hint
-endpoints, test APIs, and build the frontend.
+Apply the individual-only migration added in
+`server/prisma/migrations/20261210000000_individual_participation`
+before running against a database that still has team tables. Read the
+migration header for data-conversion warnings and take a backup first.
 
 ------------------------------------------------------------------------
 
 **Core instruction to the next agent:** Continue from the current
-codebase. Do not restart the project, rebuild authentication, rework the
-dashboard/team management, or spend time rechecking already-confirmed
-features. The next real deliverable is a secure, transaction-safe
-challenge submission backend.
+codebase. Do not restart the project, rebuild authentication, rebuild
+individual event registration, or reintroduce team functionality. Every
+submission, hint unlock, solve and reward must be attributed to exactly
+one individual participant.

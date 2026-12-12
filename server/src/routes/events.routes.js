@@ -96,14 +96,12 @@ router.post('/:slug/register', requireAuth, async (req, res, next) => {
         eventId: event.id,
         userId: req.user.id,
         rollNumber: rollNumber.trim().toUpperCase(),
-        studyYear,
-        participationMode: 'SOLO'
+        studyYear
       },
       select: {
         id: true,
         rollNumber: true,
         studyYear: true,
-        participationMode: true,
         status: true,
         registeredAt: true,
         event: {
@@ -116,7 +114,7 @@ router.post('/:slug/register', requireAuth, async (req, res, next) => {
     })
 
     return res.status(201).json({
-      message: 'Event registration successful',
+      message: 'Individual event registration successful',
       registration
     })
   } catch (error) {
@@ -155,7 +153,6 @@ router.get('/:slug/registration', requireAuth, async (req, res, next) => {
         id: true,
         rollNumber: true,
         studyYear: true,
-        participationMode: true,
         status: true,
         registeredAt: true
       }

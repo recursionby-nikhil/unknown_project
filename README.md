@@ -1,8 +1,8 @@
 # PROJECT UNKNOWN
 
-A campus mystery and capture-the-flag platform. Participants register, join a
-solo or team operation, and work through seven connected missions: file
-analysis, web recon, authentication, cryptography and forensics.
+A campus mystery and capture-the-flag platform. Participants register
+individually and work through seven connected missions: file analysis, web
+recon, authentication, cryptography and forensics.
 
 The platform is a normal PERN application. The intentionally vulnerable
 mission services live in `challenges/` and are completely separate from the
@@ -226,7 +226,7 @@ node scripts/set-event-state.mjs open    # registration open, missions hidden
 node scripts/set-event-state.mjs live    # missions playable again
 ```
 
-Neither command deletes accounts, teams, solves or rewards.
+Neither command deletes accounts, registrations, solves or rewards.
 
 ---
 
@@ -329,9 +329,9 @@ username: archive_operator
 password: reading-room-2018
 ```
 
-Scoring: every hint costs 10% of that mission's award. Solo solves award
-individual points. Team solves award team points and split individual rewards,
-with every submission attributed to the participant who submitted it.
+Scoring: every hint costs 10% of that mission's award. Each solve awards
+individual points to the participant who submitted it. There is no team
+scoring, shared progress or shared hint state.
 
 ---
 
@@ -373,10 +373,6 @@ All routes are under `/api`.
 | `GET` | `/events/:slug` | Public event details |
 | `POST` | `/events/:slug/register` | Register for the event |
 | `GET` | `/events/:slug/registration` | Current event registration |
-| `POST` | `/events/:slug/teams` | Create a team |
-| `POST` | `/events/:slug/teams/join` | Join or switch team by invite code |
-| `POST` | `/events/:slug/teams/leave` | Leave the current team |
-| `GET` | `/events/:slug/teams/me` | Current team and membership |
 | `GET` | `/events/:slug/challenges` | Mission list and progression |
 | `GET` | `/events/:slug/challenges/:challengeSlug` | Mission detail |
 | `GET` | `/events/:slug/challenges/:challengeSlug/files/:name` | Download a mission file |
@@ -385,7 +381,7 @@ All routes are under `/api`.
 | `POST` | `/events/:slug/challenges/:challengeSlug/hints/:hintId/unlock` | Unlock a hint |
 
 All authorization and progression checks happen on the server. The client
-never supplies its own score, role, team ID or unlock state.
+never supplies its own score, role, participant ID or unlock state.
 
 ---
 
@@ -420,7 +416,6 @@ never supplies its own score, role, team ID or unlock state.
 | `Event registration is not currently open` | Run `node scripts/set-event-state.mjs open`, register, then `live` |
 | `This event is not currently live` | Run `node scripts/set-event-state.mjs live` |
 | `Complete the previous challenges to unlock this one` | Missions unlock strictly in order; solve mission 1 first |
-| `This challenge is not available in your participation mode` | Mode-specific missions only apply to solo or team play |
 | Port already in use | Stop the other process or change `PORT` / the sandbox port |
 | Frontend loads but API calls fail | Confirm the API is on port `4000`; Vite proxies `/api` to it |
 

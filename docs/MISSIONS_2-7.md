@@ -17,7 +17,6 @@ These come from the schema and services, not from taste:
 | Max **3 hints** per challenge | `ChallengeHint_order_check` (`orderNumber BETWEEN 1 AND 3`) | Every mission gets exactly 3 hints. |
 | Main missions unlock **strictly sequentially** in `sortOrder` | `challenge.service.js` | Mission 2 is locked until mission 1 is solved, 3 until 2, etc. |
 | Optional challenges never block and are always visible | `challenge.service.js` | Side missions can be picked up at any time. |
-| A non-optional challenge that is `SOLO`-only blocks every team, and vice versa | same | **All main-chain missions must be `mode: BOTH`.** Mode-specific challenges may only be optional. |
 | Points must be positive; solves and rewards are immutable | DB checks, `challenge-submission.service.js` | Each hint costs 10% of the challenge award; the deduction is snapshotted at solve time. |
 | Flags stored only as HMAC-SHA256; plaintext never persisted | `flag.util.js` | Organizers must keep the plaintext list safe; `FLAG_HMAC_SECRET` must not rotate. |
 | No real campus or third-party infrastructure | `AGENTS.md` | Missions 2–4 need project-owned sandbox services with explicit scope statements in the briefing. |
@@ -29,23 +28,23 @@ These come from the schema and services, not from taste:
 
 ## 2. Chain overview
 
-| # | Slug | Title | Category | Difficulty | Mode | Points | Optional |
+| # | Slug | Title | Category | Difficulty | Points | Optional |
 |---|---|---|---|---|---|---|---|
-| 1 | `challenge-1` | The Forgotten Document | Investigation | BEGINNER | BOTH | 100 | no |
-| 2 | `challenge-2` | The Hidden Gateway | Network Recon | BEGINNER | BOTH | 150 | no |
-| 3 | `challenge-3` | The Forgotten Directory | Web Recon | EASY | BOTH | 200 | no |
-| 4 | `challenge-4` | The Administrator | Authentication | MEDIUM | BOTH | 250 | no |
-| 5 | `challenge-5` | The Encrypted Transmission | Cryptography | BEGINNER | BOTH | 300 | no |
-| 6 | `challenge-6` | The Missing Records | Forensics | MEDIUM | BOTH | 350 | no |
-| 7 | `challenge-7` | The Final Archive | Investigation | HARD | BOTH | 400 | no |
+| 1 | `challenge-1` | The Forgotten Document | Investigation | BEGINNER | 100 | no |
+| 2 | `challenge-2` | The Hidden Gateway | Network Recon | BEGINNER | 150 | no |
+| 3 | `challenge-3` | The Forgotten Directory | Web Recon | EASY | 200 | no |
+| 4 | `challenge-4` | The Administrator | Authentication | MEDIUM | 250 | no |
+| 5 | `challenge-5` | The Encrypted Transmission | Cryptography | BEGINNER | 300 | no |
+| 6 | `challenge-6` | The Missing Records | Forensics | MEDIUM | 350 | no |
+| 7 | `challenge-7` | The Final Archive | Investigation | HARD | 400 | no |
 
 Total main chain: **1750 points**, a strict +50 ladder from mission 1.
 
 Two optional side missions are proposed in §10. They are not part of the chain and
 can be added later without affecting anything above.
 
-Suggested optional split once the chain works: keep one `TEAM`-only and one
-`SOLO`-only side mission, which is the only place mode-specific play is safe.
+Optional side missions are open to every individually registered participant and
+never block the main chain.
 
 ---
 
@@ -56,7 +55,6 @@ slug: challenge-2
 title: The Hidden Gateway
 category: Web Recon
 difficulty: BEGINNER
-mode: BOTH
 points: 150
 sortOrder: 2
 isOptional: false
@@ -134,7 +132,7 @@ used when seeding, or the challenge becomes unsolvable.
 the real hostname once the sandbox is deployed.
 
 **Unlock behaviour**: non-optional and `sortOrder: 2`, so it stays **locked**
-until mission 1 is solved on the participant's own registration or team. It is
+until mission 1 is solved on the participant's own registration. It is
 seeded `PUBLISHED` alongside mission 1.
 
 ## 4. Mission 3 — The Forgotten Directory  *(implemented)*
@@ -144,7 +142,6 @@ slug: challenge-3
 title: The Forgotten Directory
 category: Web Recon
 difficulty: EASY
-mode: BOTH
 points: 200
 sortOrder: 3
 isOptional: false
@@ -222,7 +219,7 @@ Only its HMAC is stored in the database. The same value must be set on the
 sandbox container and used when seeding, or the challenge becomes unsolvable.
 
 **Unlock behaviour**: non-optional and `sortOrder: 3`, so it stays **locked**
-until missions 1 and 2 are solved on the participant's own registration or team.
+until missions 1 and 2 are solved on the participant's own registration.
 
 ## 5. Mission 4 — The Administrator  *(implemented)*
 
@@ -231,7 +228,6 @@ slug: challenge-4
 title: The Administrator
 category: Authentication
 difficulty: MEDIUM
-mode: BOTH
 points: 250
 sortOrder: 4
 isOptional: false
@@ -315,7 +311,7 @@ confirmed value is not written in this repository; only its HMAC is stored.
 After any participant solves, the flag must not change.
 
 **Unlock behaviour**: non-optional and `sortOrder: 4`, so it stays **locked**
-until missions 1–3 are solved on the participant's own registration or team.
+until missions 1–3 are solved on the participant's own registration.
 
 ## 6. Mission 5 — The Encrypted Transmission  *(implemented)*
 
@@ -324,7 +320,6 @@ slug: challenge-5
 title: The Encrypted Transmission
 category: Cryptography
 difficulty: BEGINNER
-mode: BOTH
 points: 300
 sortOrder: 5
 isOptional: false
@@ -396,7 +391,7 @@ directory.
 HMAC is stored; the plaintext is not in this repository or the database.
 
 **Unlock behaviour**: non-optional and `sortOrder: 5`, so it stays **locked**
-until missions 1–4 are solved on the participant's own registration or team.
+until missions 1–4 are solved on the participant's own registration.
 
 ## 7. Mission 6 — The Missing Records  *(implemented)*
 
@@ -405,7 +400,6 @@ slug: challenge-6
 title: The Missing Records
 category: Forensics
 difficulty: MEDIUM
-mode: BOTH
 points: 350
 sortOrder: 6
 isOptional: false
@@ -500,7 +494,7 @@ fit the platform's three-hint limit)
 (`q3_student_records`) is rejected.
 
 **Unlock behaviour**: non-optional and `sortOrder: 6`, so it stays **locked**
-until missions 1–5 are solved on the participant's own registration or team.
+until missions 1–5 are solved on the participant's own registration.
 
 ## 8. Mission 7 — The Final Archive  *(implemented)*
 
@@ -509,7 +503,6 @@ slug: challenge-7
 title: The Final Archive
 category: Investigation
 difficulty: HARD
-mode: BOTH
 points: 400
 sortOrder: 7
 isOptional: false
@@ -638,7 +631,7 @@ flag — is superseded: the fingerprint now derives the portal's access key, and
 the final flag is a normal plaintext flag.
 
 **Unlock behaviour**: non-optional and `sortOrder: 7`, so it stays **locked**
-until missions 1–6 are solved on the participant's own registration or team.
+until missions 1–6 are solved on the participant's own registration.
 
 ## 9. Organizer checklist (what must exist before seeding)
 
@@ -665,13 +658,13 @@ real domains, staff accounts or physical locations.
 
 ## 10. Optional side missions (later, not blocking)
 
-| Slug | Title | Mode | Points | Idea |
-|---|---|---|---|---|
-| `optional-1` | The Broken Signature | TEAM | 150 | Tamper with a signed download; flag in the rejected response. |
-| `optional-2` | Night Watch | SOLO | 100 | Timed: a rotating code in a page that changes every 90 seconds. |
+| Slug | Title | Points | Idea |
+|---|---|---|---|
+| `optional-1` | The Broken Signature | 150 | Tamper with a signed download; flag in the rejected response. |
+| `optional-2` | Night Watch | 100 | Timed: a rotating code in a page that changes every 90 seconds. |
 
-Kept out of the main chain because mode-specific challenges block the wrong
-participants if they are non-optional.
+Kept out of the main chain so they are available to every participant without
+blocking sequential progression.
 
 ---
 
@@ -709,9 +702,8 @@ Before any mission can be published:
 4. **Hint penalty — decided.** Each unlocked hint costs 10% of the challenge's
    base points, rounded down (maximum three hints, so a solve keeps at least
    70%). The deduction is applied when the solve is created and snapshotted into
-   `ChallengeSolve.pointsAwarded`, `IndividualReward.points` and
-   `TeamReward.points`. For teams, distinct hints are counted once across the
-   squad. Existing solves are not recalculated.
+   `ChallengeSolve.pointsAwarded` and `IndividualReward.points`. Existing
+   solves are not recalculated.
 
 **Decided:** flags are unwrapped (no `PU{}` wrapper); points follow a strict +50
 ladder (100/150/200/250/300/350/400 = 1750); missions 2–6 are built and published;
@@ -719,5 +711,5 @@ mission 4 stays MEDIUM at 250 with in-page token tooling (no devtools required);
 mission 5 is BEGINNER at 300 with three free hints and no decoding worksheet;
 mission 6 is MEDIUM at 350 with a browser-only forensic portal and recovery
 console; mission 7 is HARD at 400 with a sealed final archive and an
-intentionally hint-gated derivation; and every main-chain mission is `BOTH` and
+intentionally hint-gated derivation; and every main-chain mission is
 non-optional.

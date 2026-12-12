@@ -400,17 +400,13 @@ export const ModelName = {
   User: 'User',
   Event: 'Event',
   EventRegistration: 'EventRegistration',
-  Squad: 'Squad',
-  SquadMember: 'SquadMember',
   Session: 'Session',
   VerificationToken: 'VerificationToken',
-  TeamChange: 'TeamChange',
   Challenge: 'Challenge',
   ChallengeSolve: 'ChallengeSolve',
   ChallengeSubmission: 'ChallengeSubmission',
   ChallengeHint: 'ChallengeHint',
   HintUnlock: 'HintUnlock',
-  TeamReward: 'TeamReward',
   IndividualReward: 'IndividualReward'
 } as const
 
@@ -427,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "event" | "eventRegistration" | "squad" | "squadMember" | "session" | "verificationToken" | "teamChange" | "challenge" | "challengeSolve" | "challengeSubmission" | "challengeHint" | "hintUnlock" | "teamReward" | "individualReward"
+    modelProps: "user" | "event" | "eventRegistration" | "session" | "verificationToken" | "challenge" | "challengeSolve" | "challengeSubmission" | "challengeHint" | "hintUnlock" | "individualReward"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -653,154 +649,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Squad: {
-      payload: Prisma.$SquadPayload<ExtArgs>
-      fields: Prisma.SquadFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SquadFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SquadFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        findFirst: {
-          args: Prisma.SquadFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SquadFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        findMany: {
-          args: Prisma.SquadFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>[]
-        }
-        create: {
-          args: Prisma.SquadCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        createMany: {
-          args: Prisma.SquadCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SquadCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>[]
-        }
-        delete: {
-          args: Prisma.SquadDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        update: {
-          args: Prisma.SquadUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        deleteMany: {
-          args: Prisma.SquadDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SquadUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SquadUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>[]
-        }
-        upsert: {
-          args: Prisma.SquadUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadPayload>
-        }
-        aggregate: {
-          args: Prisma.SquadAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSquad>
-        }
-        groupBy: {
-          args: Prisma.SquadGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SquadGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SquadCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SquadCountAggregateOutputType> | number
-        }
-      }
-    }
-    SquadMember: {
-      payload: Prisma.$SquadMemberPayload<ExtArgs>
-      fields: Prisma.SquadMemberFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SquadMemberFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SquadMemberFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        findFirst: {
-          args: Prisma.SquadMemberFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SquadMemberFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        findMany: {
-          args: Prisma.SquadMemberFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>[]
-        }
-        create: {
-          args: Prisma.SquadMemberCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        createMany: {
-          args: Prisma.SquadMemberCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SquadMemberCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>[]
-        }
-        delete: {
-          args: Prisma.SquadMemberDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        update: {
-          args: Prisma.SquadMemberUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        deleteMany: {
-          args: Prisma.SquadMemberDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SquadMemberUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SquadMemberUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>[]
-        }
-        upsert: {
-          args: Prisma.SquadMemberUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SquadMemberPayload>
-        }
-        aggregate: {
-          args: Prisma.SquadMemberAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSquadMember>
-        }
-        groupBy: {
-          args: Prisma.SquadMemberGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SquadMemberGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SquadMemberCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SquadMemberCountAggregateOutputType> | number
-        }
-      }
-    }
     Session: {
       payload: Prisma.$SessionPayload<ExtArgs>
       fields: Prisma.SessionFieldRefs
@@ -946,80 +794,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.VerificationTokenCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.VerificationTokenCountAggregateOutputType> | number
-        }
-      }
-    }
-    TeamChange: {
-      payload: Prisma.$TeamChangePayload<ExtArgs>
-      fields: Prisma.TeamChangeFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.TeamChangeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.TeamChangeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        findFirst: {
-          args: Prisma.TeamChangeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.TeamChangeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        findMany: {
-          args: Prisma.TeamChangeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>[]
-        }
-        create: {
-          args: Prisma.TeamChangeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        createMany: {
-          args: Prisma.TeamChangeCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.TeamChangeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>[]
-        }
-        delete: {
-          args: Prisma.TeamChangeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        update: {
-          args: Prisma.TeamChangeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        deleteMany: {
-          args: Prisma.TeamChangeDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.TeamChangeUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.TeamChangeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>[]
-        }
-        upsert: {
-          args: Prisma.TeamChangeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamChangePayload>
-        }
-        aggregate: {
-          args: Prisma.TeamChangeAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTeamChange>
-        }
-        groupBy: {
-          args: Prisma.TeamChangeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamChangeGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.TeamChangeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamChangeCountAggregateOutputType> | number
         }
       }
     }
@@ -1393,80 +1167,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    TeamReward: {
-      payload: Prisma.$TeamRewardPayload<ExtArgs>
-      fields: Prisma.TeamRewardFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.TeamRewardFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.TeamRewardFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        findFirst: {
-          args: Prisma.TeamRewardFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.TeamRewardFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        findMany: {
-          args: Prisma.TeamRewardFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>[]
-        }
-        create: {
-          args: Prisma.TeamRewardCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        createMany: {
-          args: Prisma.TeamRewardCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.TeamRewardCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>[]
-        }
-        delete: {
-          args: Prisma.TeamRewardDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        update: {
-          args: Prisma.TeamRewardUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        deleteMany: {
-          args: Prisma.TeamRewardDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.TeamRewardUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.TeamRewardUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>[]
-        }
-        upsert: {
-          args: Prisma.TeamRewardUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamRewardPayload>
-        }
-        aggregate: {
-          args: Prisma.TeamRewardAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTeamReward>
-        }
-        groupBy: {
-          args: Prisma.TeamRewardGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamRewardGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.TeamRewardCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamRewardCountAggregateOutputType> | number
-        }
-      }
-    }
     IndividualReward: {
       payload: Prisma.$IndividualRewardPayload<ExtArgs>
       fields: Prisma.IndividualRewardFieldRefs
@@ -1616,39 +1316,12 @@ export const EventRegistrationScalarFieldEnum = {
   userId: 'userId',
   rollNumber: 'rollNumber',
   studyYear: 'studyYear',
-  participationMode: 'participationMode',
   status: 'status',
   registeredAt: 'registeredAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type EventRegistrationScalarFieldEnum = (typeof EventRegistrationScalarFieldEnum)[keyof typeof EventRegistrationScalarFieldEnum]
-
-
-export const SquadScalarFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  name: 'name',
-  inviteCode: 'inviteCode',
-  status: 'status',
-  createdByUserId: 'createdByUserId',
-  createdByRegistrationId: 'createdByRegistrationId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SquadScalarFieldEnum = (typeof SquadScalarFieldEnum)[keyof typeof SquadScalarFieldEnum]
-
-
-export const SquadMemberScalarFieldEnum = {
-  id: 'id',
-  squadId: 'squadId',
-  registrationId: 'registrationId',
-  eventId: 'eventId',
-  joinedAt: 'joinedAt'
-} as const
-
-export type SquadMemberScalarFieldEnum = (typeof SquadMemberScalarFieldEnum)[keyof typeof SquadMemberScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -1677,19 +1350,6 @@ export const VerificationTokenScalarFieldEnum = {
 export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
-export const TeamChangeScalarFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  registrationId: 'registrationId',
-  fromSquadId: 'fromSquadId',
-  toSquadId: 'toSquadId',
-  type: 'type',
-  changedAt: 'changedAt'
-} as const
-
-export type TeamChangeScalarFieldEnum = (typeof TeamChangeScalarFieldEnum)[keyof typeof TeamChangeScalarFieldEnum]
-
-
 export const ChallengeScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
@@ -1698,7 +1358,6 @@ export const ChallengeScalarFieldEnum = {
   description: 'description',
   category: 'category',
   difficulty: 'difficulty',
-  mode: 'mode',
   status: 'status',
   isOptional: 'isOptional',
   points: 'points',
@@ -1716,9 +1375,7 @@ export const ChallengeSolveScalarFieldEnum = {
   id: 'id',
   eventId: 'eventId',
   challengeId: 'challengeId',
-  soloRegistrationId: 'soloRegistrationId',
-  squadId: 'squadId',
-  submittedByRegistrationId: 'submittedByRegistrationId',
+  registrationId: 'registrationId',
   pointsAwarded: 'pointsAwarded',
   solvedAt: 'solvedAt'
 } as const
@@ -1731,7 +1388,6 @@ export const ChallengeSubmissionScalarFieldEnum = {
   eventId: 'eventId',
   challengeId: 'challengeId',
   registrationId: 'registrationId',
-  squadId: 'squadId',
   submittedFlagHash: 'submittedFlagHash',
   isCorrect: 'isCorrect',
   attemptedAt: 'attemptedAt'
@@ -1761,17 +1417,6 @@ export const HintUnlockScalarFieldEnum = {
 } as const
 
 export type HintUnlockScalarFieldEnum = (typeof HintUnlockScalarFieldEnum)[keyof typeof HintUnlockScalarFieldEnum]
-
-
-export const TeamRewardScalarFieldEnum = {
-  id: 'id',
-  eventId: 'eventId',
-  solveId: 'solveId',
-  points: 'points',
-  awardedAt: 'awardedAt'
-} as const
-
-export type TeamRewardScalarFieldEnum = (typeof TeamRewardScalarFieldEnum)[keyof typeof TeamRewardScalarFieldEnum]
 
 
 export const IndividualRewardScalarFieldEnum = {
@@ -1873,20 +1518,6 @@ export type ListEnumStudyYearFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
- * Reference to a field of type 'ParticipationMode'
- */
-export type EnumParticipationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipationMode'>
-    
-
-
-/**
- * Reference to a field of type 'ParticipationMode[]'
- */
-export type ListEnumParticipationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ParticipationMode[]'>
-    
-
-
-/**
  * Reference to a field of type 'RegistrationStatus'
  */
 export type EnumRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegistrationStatus'>
@@ -1897,20 +1528,6 @@ export type EnumRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'RegistrationStatus[]'
  */
 export type ListEnumRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegistrationStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'SquadStatus'
- */
-export type EnumSquadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SquadStatus'>
-    
-
-
-/**
- * Reference to a field of type 'SquadStatus[]'
- */
-export type ListEnumSquadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SquadStatus[]'>
     
 
 
@@ -1929,20 +1546,6 @@ export type ListEnumTokenPurposeFieldRefInput<$PrismaModel> = FieldRefInputType<
 
 
 /**
- * Reference to a field of type 'TeamChangeType'
- */
-export type EnumTeamChangeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeamChangeType'>
-    
-
-
-/**
- * Reference to a field of type 'TeamChangeType[]'
- */
-export type ListEnumTeamChangeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TeamChangeType[]'>
-    
-
-
-/**
  * Reference to a field of type 'ChallengeDifficulty'
  */
 export type EnumChallengeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChallengeDifficulty'>
@@ -1953,20 +1556,6 @@ export type EnumChallengeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'ChallengeDifficulty[]'
  */
 export type ListEnumChallengeDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChallengeDifficulty[]'>
-    
-
-
-/**
- * Reference to a field of type 'ChallengeMode'
- */
-export type EnumChallengeModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChallengeMode'>
-    
-
-
-/**
- * Reference to a field of type 'ChallengeMode[]'
- */
-export type ListEnumChallengeModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChallengeMode[]'>
     
 
 
@@ -2172,17 +1761,13 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   event?: Prisma.EventOmit
   eventRegistration?: Prisma.EventRegistrationOmit
-  squad?: Prisma.SquadOmit
-  squadMember?: Prisma.SquadMemberOmit
   session?: Prisma.SessionOmit
   verificationToken?: Prisma.VerificationTokenOmit
-  teamChange?: Prisma.TeamChangeOmit
   challenge?: Prisma.ChallengeOmit
   challengeSolve?: Prisma.ChallengeSolveOmit
   challengeSubmission?: Prisma.ChallengeSubmissionOmit
   challengeHint?: Prisma.ChallengeHintOmit
   hintUnlock?: Prisma.HintUnlockOmit
-  teamReward?: Prisma.TeamRewardOmit
   individualReward?: Prisma.IndividualRewardOmit
 }
 

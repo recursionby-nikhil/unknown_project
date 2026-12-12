@@ -15,7 +15,6 @@ export default {
   title: 'The Final Archive',
   category: 'Investigation',
   difficulty: 'HARD',
-  mode: 'BOTH',
   points: 400,
   sortOrder: 7,
   isOptional: false,

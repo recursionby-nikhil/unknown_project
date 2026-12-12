@@ -15,7 +15,6 @@ export default {
   title: 'The Missing Records',
   category: 'Forensics',
   difficulty: 'MEDIUM',
-  mode: 'BOTH',
   points: 350,
   sortOrder: 6,
   isOptional: false,

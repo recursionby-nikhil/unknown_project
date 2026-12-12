@@ -7,7 +7,7 @@
 - [x] Prisma schema and initial migration
 - [x] Student registration and email verification
 - [x] Authentication and sessions
-- [ ] Solo and team participation
+- [ ] Individual participation
 - [ ] Challenge and flag engine
 - [ ] Hints, scoring and unlocks
 - [ ] Player dashboard

@@ -37,7 +37,6 @@ function validate(definition) {
     'description',
     'category',
     'difficulty',
-    'mode',
     'points',
     'sortOrder',
     'flagEnv'
@@ -109,7 +108,6 @@ async function main() {
     description: definition.description,
     category: definition.category,
     difficulty: definition.difficulty,
-    mode: definition.mode,
     isOptional: Boolean(definition.isOptional),
     points: definition.points,
     sortOrder: definition.sortOrder,
@@ -176,7 +174,6 @@ async function main() {
   console.log(`\n${existing ? 'Updated' : 'Created'} ${challenge.slug}`)
   console.log(`  title     : ${challenge.title}`)
   console.log(`  status    : ${challenge.status}`)
-  console.log(`  mode      : ${challenge.mode}`)
   console.log(`  points    : ${challenge.points}`)
   console.log(`  sortOrder : ${challenge.sortOrder}`)
   console.log(`  hints     : ${definition.hints.length}`)

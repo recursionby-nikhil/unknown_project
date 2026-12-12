@@ -44,7 +44,6 @@ export type ChallengeMinAggregateOutputType = {
   description: string | null
   category: string | null
   difficulty: $Enums.ChallengeDifficulty | null
-  mode: $Enums.ChallengeMode | null
   status: $Enums.ChallengeStatus | null
   isOptional: boolean | null
   points: number | null
@@ -63,7 +62,6 @@ export type ChallengeMaxAggregateOutputType = {
   description: string | null
   category: string | null
   difficulty: $Enums.ChallengeDifficulty | null
-  mode: $Enums.ChallengeMode | null
   status: $Enums.ChallengeStatus | null
   isOptional: boolean | null
   points: number | null
@@ -82,7 +80,6 @@ export type ChallengeCountAggregateOutputType = {
   description: number
   category: number
   difficulty: number
-  mode: number
   status: number
   isOptional: number
   points: number
@@ -113,7 +110,6 @@ export type ChallengeMinAggregateInputType = {
   description?: true
   category?: true
   difficulty?: true
-  mode?: true
   status?: true
   isOptional?: true
   points?: true
@@ -132,7 +128,6 @@ export type ChallengeMaxAggregateInputType = {
   description?: true
   category?: true
   difficulty?: true
-  mode?: true
   status?: true
   isOptional?: true
   points?: true
@@ -151,7 +146,6 @@ export type ChallengeCountAggregateInputType = {
   description?: true
   category?: true
   difficulty?: true
-  mode?: true
   status?: true
   isOptional?: true
   points?: true
@@ -257,7 +251,6 @@ export type ChallengeGroupByOutputType = {
   description: string
   category: string
   difficulty: $Enums.ChallengeDifficulty
-  mode: $Enums.ChallengeMode
   status: $Enums.ChallengeStatus
   isOptional: boolean
   points: number
@@ -299,7 +292,6 @@ export type ChallengeWhereInput = {
   description?: Prisma.StringFilter<"Challenge"> | string
   category?: Prisma.StringFilter<"Challenge"> | string
   difficulty?: Prisma.EnumChallengeDifficultyFilter<"Challenge"> | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFilter<"Challenge"> | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFilter<"Challenge"> | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFilter<"Challenge"> | boolean
   points?: Prisma.IntFilter<"Challenge"> | number
@@ -322,7 +314,6 @@ export type ChallengeOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
-  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isOptional?: Prisma.SortOrder
   points?: Prisma.SortOrder
@@ -350,7 +341,6 @@ export type ChallengeWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Challenge"> | string
   category?: Prisma.StringFilter<"Challenge"> | string
   difficulty?: Prisma.EnumChallengeDifficultyFilter<"Challenge"> | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFilter<"Challenge"> | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFilter<"Challenge"> | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFilter<"Challenge"> | boolean
   points?: Prisma.IntFilter<"Challenge"> | number
@@ -373,7 +363,6 @@ export type ChallengeOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
-  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isOptional?: Prisma.SortOrder
   points?: Prisma.SortOrder
@@ -400,7 +389,6 @@ export type ChallengeScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Challenge"> | string
   category?: Prisma.StringWithAggregatesFilter<"Challenge"> | string
   difficulty?: Prisma.EnumChallengeDifficultyWithAggregatesFilter<"Challenge"> | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeWithAggregatesFilter<"Challenge"> | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusWithAggregatesFilter<"Challenge"> | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolWithAggregatesFilter<"Challenge"> | boolean
   points?: Prisma.IntWithAggregatesFilter<"Challenge"> | number
@@ -418,7 +406,6 @@ export type ChallengeCreateInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -441,7 +428,6 @@ export type ChallengeUncheckedCreateInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -462,7 +448,6 @@ export type ChallengeUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -485,7 +470,6 @@ export type ChallengeUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -507,7 +491,6 @@ export type ChallengeCreateManyInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -525,7 +508,6 @@ export type ChallengeUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -544,7 +526,6 @@ export type ChallengeUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -583,7 +564,6 @@ export type ChallengeCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
-  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isOptional?: Prisma.SortOrder
   points?: Prisma.SortOrder
@@ -607,7 +587,6 @@ export type ChallengeMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
-  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isOptional?: Prisma.SortOrder
   points?: Prisma.SortOrder
@@ -626,7 +605,6 @@ export type ChallengeMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
-  mode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isOptional?: Prisma.SortOrder
   points?: Prisma.SortOrder
@@ -691,10 +669,6 @@ export type ChallengeUncheckedUpdateManyWithoutEventNestedInput = {
 
 export type EnumChallengeDifficultyFieldUpdateOperationsInput = {
   set?: $Enums.ChallengeDifficulty
-}
-
-export type EnumChallengeModeFieldUpdateOperationsInput = {
-  set?: $Enums.ChallengeMode
 }
 
 export type EnumChallengeStatusFieldUpdateOperationsInput = {
@@ -762,7 +736,6 @@ export type ChallengeCreateWithoutEventInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -783,7 +756,6 @@ export type ChallengeUncheckedCreateWithoutEventInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -834,7 +806,6 @@ export type ChallengeScalarWhereInput = {
   description?: Prisma.StringFilter<"Challenge"> | string
   category?: Prisma.StringFilter<"Challenge"> | string
   difficulty?: Prisma.EnumChallengeDifficultyFilter<"Challenge"> | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFilter<"Challenge"> | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFilter<"Challenge"> | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFilter<"Challenge"> | boolean
   points?: Prisma.IntFilter<"Challenge"> | number
@@ -852,7 +823,6 @@ export type ChallengeCreateWithoutSolvesInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -874,7 +844,6 @@ export type ChallengeUncheckedCreateWithoutSolvesInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -910,7 +879,6 @@ export type ChallengeUpdateWithoutSolvesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -932,7 +900,6 @@ export type ChallengeUncheckedUpdateWithoutSolvesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -952,7 +919,6 @@ export type ChallengeCreateWithoutSubmissionsInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -974,7 +940,6 @@ export type ChallengeUncheckedCreateWithoutSubmissionsInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -1010,7 +975,6 @@ export type ChallengeUpdateWithoutSubmissionsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1032,7 +996,6 @@ export type ChallengeUncheckedUpdateWithoutSubmissionsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1052,7 +1015,6 @@ export type ChallengeCreateWithoutHintsInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -1074,7 +1036,6 @@ export type ChallengeUncheckedCreateWithoutHintsInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -1110,7 +1071,6 @@ export type ChallengeUpdateWithoutHintsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1132,7 +1092,6 @@ export type ChallengeUncheckedUpdateWithoutHintsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1152,7 +1111,6 @@ export type ChallengeCreateManyEventInput = {
   description: string
   category: string
   difficulty?: $Enums.ChallengeDifficulty
-  mode?: $Enums.ChallengeMode
   status?: $Enums.ChallengeStatus
   isOptional?: boolean
   points: number
@@ -1170,7 +1128,6 @@ export type ChallengeUpdateWithoutEventInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1191,7 +1148,6 @@ export type ChallengeUncheckedUpdateWithoutEventInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1212,7 +1168,6 @@ export type ChallengeUncheckedUpdateManyWithoutEventInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.EnumChallengeDifficultyFieldUpdateOperationsInput | $Enums.ChallengeDifficulty
-  mode?: Prisma.EnumChallengeModeFieldUpdateOperationsInput | $Enums.ChallengeMode
   status?: Prisma.EnumChallengeStatusFieldUpdateOperationsInput | $Enums.ChallengeStatus
   isOptional?: Prisma.BoolFieldUpdateOperationsInput | boolean
   points?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1280,7 +1235,6 @@ export type ChallengeSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   description?: boolean
   category?: boolean
   difficulty?: boolean
-  mode?: boolean
   status?: boolean
   isOptional?: boolean
   points?: boolean
@@ -1304,7 +1258,6 @@ export type ChallengeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   category?: boolean
   difficulty?: boolean
-  mode?: boolean
   status?: boolean
   isOptional?: boolean
   points?: boolean
@@ -1324,7 +1277,6 @@ export type ChallengeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   category?: boolean
   difficulty?: boolean
-  mode?: boolean
   status?: boolean
   isOptional?: boolean
   points?: boolean
@@ -1344,7 +1296,6 @@ export type ChallengeSelectScalar = {
   description?: boolean
   category?: boolean
   difficulty?: boolean
-  mode?: boolean
   status?: boolean
   isOptional?: boolean
   points?: boolean
@@ -1355,7 +1306,7 @@ export type ChallengeSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ChallengeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "title" | "slug" | "description" | "category" | "difficulty" | "mode" | "status" | "isOptional" | "points" | "sortOrder" | "flagHash" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["challenge"]>
+export type ChallengeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "title" | "slug" | "description" | "category" | "difficulty" | "status" | "isOptional" | "points" | "sortOrder" | "flagHash" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["challenge"]>
 export type ChallengeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   event?: boolean | Prisma.EventDefaultArgs<ExtArgs>
   solves?: boolean | Prisma.Challenge$solvesArgs<ExtArgs>
@@ -1386,7 +1337,6 @@ export type $ChallengePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     description: string
     category: string
     difficulty: $Enums.ChallengeDifficulty
-    mode: $Enums.ChallengeMode
     status: $Enums.ChallengeStatus
     isOptional: boolean
     points: number
@@ -1829,7 +1779,6 @@ export interface ChallengeFieldRefs {
   readonly description: Prisma.FieldRef<"Challenge", 'String'>
   readonly category: Prisma.FieldRef<"Challenge", 'String'>
   readonly difficulty: Prisma.FieldRef<"Challenge", 'ChallengeDifficulty'>
-  readonly mode: Prisma.FieldRef<"Challenge", 'ChallengeMode'>
   readonly status: Prisma.FieldRef<"Challenge", 'ChallengeStatus'>
   readonly isOptional: Prisma.FieldRef<"Challenge", 'Boolean'>
   readonly points: Prisma.FieldRef<"Challenge", 'Int'>

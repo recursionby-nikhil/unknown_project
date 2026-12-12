@@ -23,38 +23,15 @@ enum EventStatus {
   ARCHIVED
 }
 
-enum ParticipationMode {
-  SOLO
-  TEAM
-}
-
 enum RegistrationStatus {
   ACTIVE
   WITHDRAWN
   DISQUALIFIED
 }
 
-enum SquadStatus {
-  FORMING
-  LOCKED
-  DISBANDED
-}
-
 enum TokenPurpose {
   EMAIL_VERIFICATION
   PASSWORD_RESET
-}
-
-enum TeamChangeType {
-  JOINED
-  LEFT
-  SWITCHED
-}
-
-enum ChallengeMode {
-  SOLO
-  TEAM
-  BOTH
 }
 
 enum ChallengeStatus {
@@ -83,7 +60,6 @@ model User {
   registrations EventRegistration[]
   sessions      Session[]
   tokens        VerificationToken[]
-  createdSquads Squad[]             @relation("SquadCreator")
 }
 
 model Event {
@@ -102,8 +78,6 @@ model Event {
   updatedAt DateTime @updatedAt
 
   registrations EventRegistration[]
-  squads        Squad[]
-  teamChanges   TeamChange[]
   challenges    Challenge[]
 
   @@index([status, startsAt])
@@ -114,74 +88,25 @@ model EventRegistration {
   eventId String
   userId  String
 
-  rollNumber        String
-  studyYear         StudyYear
-  participationMode ParticipationMode  @default(SOLO)
-  status            RegistrationStatus @default(ACTIVE)
+  rollNumber String
+  studyYear  StudyYear
+  status     RegistrationStatus @default(ACTIVE)
 
   registeredAt DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  event           Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  user            User         @relation(fields: [userId], references: [id], onDelete: Restrict)
-  squadMembership SquadMember?
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
 
-  createdSquads            Squad[]               @relation("RegistrationSquads")
-  teamChanges              TeamChange[]
-  soloChallengeSolves      ChallengeSolve[]      @relation("SoloChallengeSolver")
-  challengeSolvesSubmitted ChallengeSolve[]      @relation("ChallengeSubmitter")
-  challengeSubmissions     ChallengeSubmission[]
-  hintUnlocks              HintUnlock[]
-  individualRewards        IndividualReward[]
+  challengeSolves      ChallengeSolve[]
+  challengeSubmissions ChallengeSubmission[]
+  hintUnlocks          HintUnlock[]
+  individualRewards    IndividualReward[]
 
   @@unique([eventId, userId])
   @@unique([eventId, rollNumber])
   @@unique([id, eventId])
   @@index([eventId, studyYear])
-  @@index([eventId, participationMode])
-}
-
-model Squad {
-  id         String      @id @default(uuid())
-  eventId    String
-  name       String
-  inviteCode String      @unique
-  status     SquadStatus @default(FORMING)
-
-  createdByUserId         String
-  createdByRegistrationId String
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  event               Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  createdBy           User              @relation("SquadCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
-  creatorRegistration EventRegistration @relation("RegistrationSquads", fields: [createdByRegistrationId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  changesFrom     TeamChange[]     @relation("TeamChangeFrom")
-  changesTo       TeamChange[]     @relation("TeamChangeTo")
-  challengeSolves ChallengeSolve[] @relation("SquadChallengeSolves")
-
-  members              SquadMember[]
-  challengeSubmissions ChallengeSubmission[]
-
-  @@unique([eventId, name])
-  @@unique([id, eventId])
-  @@index([eventId, status])
-}
-
-model SquadMember {
-  id             String   @id @default(uuid())
-  squadId        String
-  registrationId String   @unique
-  eventId        String
-  joinedAt       DateTime @default(now())
-
-  squad        Squad             @relation(fields: [squadId, eventId], references: [id, eventId], onDelete: Cascade)
-  registration EventRegistration @relation(fields: [registrationId, eventId], references: [id, eventId], onDelete: Cascade)
-
-  @@unique([registrationId, eventId])
-  @@index([squadId, eventId])
 }
 
 model Session {
@@ -212,27 +137,6 @@ model VerificationToken {
   @@index([userId, purpose])
 }
 
-model TeamChange {
-  id             String         @id @default(uuid())
-  eventId        String
-  registrationId String
-  fromSquadId    String?
-  toSquadId      String?
-  type           TeamChangeType
-  changedAt      DateTime       @default(now())
-
-  event        Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  registration EventRegistration @relation(fields: [registrationId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  fromSquad Squad? @relation("TeamChangeFrom", fields: [fromSquadId, eventId], references: [id, eventId], onDelete: Restrict)
-  toSquad   Squad? @relation("TeamChangeTo", fields: [toSquadId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  @@index([registrationId, changedAt])
-  @@index([eventId, changedAt])
-  @@index([fromSquadId])
-  @@index([toSquadId])
-}
-
 model Challenge {
   id      String @id @default(uuid())
   eventId String
@@ -243,7 +147,6 @@ model Challenge {
   category    String
 
   difficulty ChallengeDifficulty @default(BEGINNER)
-  mode       ChallengeMode       @default(BOTH)
   status     ChallengeStatus     @default(DRAFT)
   isOptional Boolean             @default(false)
 
@@ -271,26 +174,18 @@ model ChallengeSolve {
   eventId     String
   challengeId String
 
-  soloRegistrationId        String?
-  squadId                   String?
-  submittedByRegistrationId String
+  registrationId String
 
   pointsAwarded Int
   solvedAt      DateTime @default(now())
 
   challenge Challenge @relation(fields: [challengeId, eventId], references: [id, eventId], onDelete: Restrict)
 
-  soloRegistration EventRegistration? @relation("SoloChallengeSolver", fields: [soloRegistrationId, eventId], references: [id, eventId], onDelete: Restrict)
+  registration EventRegistration @relation(fields: [registrationId, eventId], references: [id, eventId], onDelete: Restrict)
 
-  squad Squad? @relation("SquadChallengeSolves", fields: [squadId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  submittedByRegistration EventRegistration @relation("ChallengeSubmitter", fields: [submittedByRegistrationId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  teamReward        TeamReward?
   individualRewards IndividualReward[]
 
-  @@unique([challengeId, soloRegistrationId])
-  @@unique([challengeId, squadId])
+  @@unique([challengeId, registrationId])
   @@unique([id, eventId])
   @@index([eventId, solvedAt])
 }
@@ -301,7 +196,6 @@ model ChallengeSubmission {
   challengeId String
 
   registrationId String
-  squadId        String?
 
   submittedFlagHash String
   isCorrect         Boolean
@@ -311,8 +205,6 @@ model ChallengeSubmission {
   challenge Challenge @relation(fields: [challengeId, eventId], references: [id, eventId], onDelete: Restrict)
 
   registration EventRegistration @relation(fields: [registrationId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  squad Squad? @relation(fields: [squadId, eventId], references: [id, eventId], onDelete: Restrict)
 
   @@index([challengeId, registrationId, attemptedAt])
   @@index([eventId, attemptedAt])
@@ -350,19 +242,6 @@ model HintUnlock {
 
   @@unique([hintId, registrationId])
   @@index([registrationId, unlockedAt])
-}
-
-model TeamReward {
-  id      String @id @default(uuid())
-  eventId String
-  solveId String @unique
-
-  points    Int
-  awardedAt DateTime @default(now())
-
-  solve ChallengeSolve @relation(fields: [solveId, eventId], references: [id, eventId], onDelete: Restrict)
-
-  @@unique([solveId, eventId])
 }
 
 model IndividualReward {

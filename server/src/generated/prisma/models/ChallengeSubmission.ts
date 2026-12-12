@@ -29,7 +29,6 @@ export type ChallengeSubmissionMinAggregateOutputType = {
   eventId: string | null
   challengeId: string | null
   registrationId: string | null
-  squadId: string | null
   submittedFlagHash: string | null
   isCorrect: boolean | null
   attemptedAt: Date | null
@@ -40,7 +39,6 @@ export type ChallengeSubmissionMaxAggregateOutputType = {
   eventId: string | null
   challengeId: string | null
   registrationId: string | null
-  squadId: string | null
   submittedFlagHash: string | null
   isCorrect: boolean | null
   attemptedAt: Date | null
@@ -51,7 +49,6 @@ export type ChallengeSubmissionCountAggregateOutputType = {
   eventId: number
   challengeId: number
   registrationId: number
-  squadId: number
   submittedFlagHash: number
   isCorrect: number
   attemptedAt: number
@@ -64,7 +61,6 @@ export type ChallengeSubmissionMinAggregateInputType = {
   eventId?: true
   challengeId?: true
   registrationId?: true
-  squadId?: true
   submittedFlagHash?: true
   isCorrect?: true
   attemptedAt?: true
@@ -75,7 +71,6 @@ export type ChallengeSubmissionMaxAggregateInputType = {
   eventId?: true
   challengeId?: true
   registrationId?: true
-  squadId?: true
   submittedFlagHash?: true
   isCorrect?: true
   attemptedAt?: true
@@ -86,7 +81,6 @@ export type ChallengeSubmissionCountAggregateInputType = {
   eventId?: true
   challengeId?: true
   registrationId?: true
-  squadId?: true
   submittedFlagHash?: true
   isCorrect?: true
   attemptedAt?: true
@@ -170,7 +164,6 @@ export type ChallengeSubmissionGroupByOutputType = {
   eventId: string
   challengeId: string
   registrationId: string
-  squadId: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt: Date
@@ -202,13 +195,11 @@ export type ChallengeSubmissionWhereInput = {
   eventId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   registrationId?: Prisma.StringFilter<"ChallengeSubmission"> | string
-  squadId?: Prisma.StringNullableFilter<"ChallengeSubmission"> | string | null
   submittedFlagHash?: Prisma.StringFilter<"ChallengeSubmission"> | string
   isCorrect?: Prisma.BoolFilter<"ChallengeSubmission"> | boolean
   attemptedAt?: Prisma.DateTimeFilter<"ChallengeSubmission"> | Date | string
   challenge?: Prisma.XOR<Prisma.ChallengeScalarRelationFilter, Prisma.ChallengeWhereInput>
   registration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
-  squad?: Prisma.XOR<Prisma.SquadNullableScalarRelationFilter, Prisma.SquadWhereInput> | null
 }
 
 export type ChallengeSubmissionOrderByWithRelationInput = {
@@ -216,13 +207,11 @@ export type ChallengeSubmissionOrderByWithRelationInput = {
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
   registrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedFlagHash?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
   attemptedAt?: Prisma.SortOrder
   challenge?: Prisma.ChallengeOrderByWithRelationInput
   registration?: Prisma.EventRegistrationOrderByWithRelationInput
-  squad?: Prisma.SquadOrderByWithRelationInput
 }
 
 export type ChallengeSubmissionWhereUniqueInput = Prisma.AtLeast<{
@@ -233,13 +222,11 @@ export type ChallengeSubmissionWhereUniqueInput = Prisma.AtLeast<{
   eventId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   registrationId?: Prisma.StringFilter<"ChallengeSubmission"> | string
-  squadId?: Prisma.StringNullableFilter<"ChallengeSubmission"> | string | null
   submittedFlagHash?: Prisma.StringFilter<"ChallengeSubmission"> | string
   isCorrect?: Prisma.BoolFilter<"ChallengeSubmission"> | boolean
   attemptedAt?: Prisma.DateTimeFilter<"ChallengeSubmission"> | Date | string
   challenge?: Prisma.XOR<Prisma.ChallengeScalarRelationFilter, Prisma.ChallengeWhereInput>
   registration?: Prisma.XOR<Prisma.EventRegistrationScalarRelationFilter, Prisma.EventRegistrationWhereInput>
-  squad?: Prisma.XOR<Prisma.SquadNullableScalarRelationFilter, Prisma.SquadWhereInput> | null
 }, "id">
 
 export type ChallengeSubmissionOrderByWithAggregationInput = {
@@ -247,7 +234,6 @@ export type ChallengeSubmissionOrderByWithAggregationInput = {
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
   registrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedFlagHash?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
   attemptedAt?: Prisma.SortOrder
@@ -264,7 +250,6 @@ export type ChallengeSubmissionScalarWhereWithAggregatesInput = {
   eventId?: Prisma.StringWithAggregatesFilter<"ChallengeSubmission"> | string
   challengeId?: Prisma.StringWithAggregatesFilter<"ChallengeSubmission"> | string
   registrationId?: Prisma.StringWithAggregatesFilter<"ChallengeSubmission"> | string
-  squadId?: Prisma.StringNullableWithAggregatesFilter<"ChallengeSubmission"> | string | null
   submittedFlagHash?: Prisma.StringWithAggregatesFilter<"ChallengeSubmission"> | string
   isCorrect?: Prisma.BoolWithAggregatesFilter<"ChallengeSubmission"> | boolean
   attemptedAt?: Prisma.DateTimeWithAggregatesFilter<"ChallengeSubmission"> | Date | string
@@ -277,7 +262,6 @@ export type ChallengeSubmissionCreateInput = {
   attemptedAt?: Date | string
   challenge: Prisma.ChallengeCreateNestedOneWithoutSubmissionsInput
   registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSubmissionsInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSubmissionsInput
 }
 
 export type ChallengeSubmissionUncheckedCreateInput = {
@@ -285,7 +269,6 @@ export type ChallengeSubmissionUncheckedCreateInput = {
   eventId: string
   challengeId: string
   registrationId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -298,7 +281,6 @@ export type ChallengeSubmissionUpdateInput = {
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSubmissionsNestedInput
   registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSubmissionsNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSubmissionsNestedInput
 }
 
 export type ChallengeSubmissionUncheckedUpdateInput = {
@@ -306,7 +288,6 @@ export type ChallengeSubmissionUncheckedUpdateInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
   registrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -317,7 +298,6 @@ export type ChallengeSubmissionCreateManyInput = {
   eventId: string
   challengeId: string
   registrationId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -335,7 +315,6 @@ export type ChallengeSubmissionUncheckedUpdateManyInput = {
   eventId?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
   registrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -356,7 +335,6 @@ export type ChallengeSubmissionCountOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
   registrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
   submittedFlagHash?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
   attemptedAt?: Prisma.SortOrder
@@ -367,7 +345,6 @@ export type ChallengeSubmissionMaxOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
   registrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
   submittedFlagHash?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
   attemptedAt?: Prisma.SortOrder
@@ -378,7 +355,6 @@ export type ChallengeSubmissionMinOrderByAggregateInput = {
   eventId?: Prisma.SortOrder
   challengeId?: Prisma.SortOrder
   registrationId?: Prisma.SortOrder
-  squadId?: Prisma.SortOrder
   submittedFlagHash?: Prisma.SortOrder
   isCorrect?: Prisma.SortOrder
   attemptedAt?: Prisma.SortOrder
@@ -423,48 +399,6 @@ export type ChallengeSubmissionUncheckedUpdateManyWithoutRegistrationNestedInput
   connect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
   update?: Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutRegistrationInput | Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutRegistrationInput[]
   updateMany?: Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutRegistrationInput | Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutRegistrationInput[]
-  deleteMany?: Prisma.ChallengeSubmissionScalarWhereInput | Prisma.ChallengeSubmissionScalarWhereInput[]
-}
-
-export type ChallengeSubmissionCreateNestedManyWithoutSquadInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSubmissionCreateWithoutSquadInput[] | Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput | Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSubmissionCreateManySquadInputEnvelope
-  connect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-}
-
-export type ChallengeSubmissionUncheckedCreateNestedManyWithoutSquadInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSubmissionCreateWithoutSquadInput[] | Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput | Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSubmissionCreateManySquadInputEnvelope
-  connect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-}
-
-export type ChallengeSubmissionUpdateManyWithoutSquadNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSubmissionCreateWithoutSquadInput[] | Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput | Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput[]
-  upsert?: Prisma.ChallengeSubmissionUpsertWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSubmissionUpsertWithWhereUniqueWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSubmissionCreateManySquadInputEnvelope
-  set?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  delete?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  connect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  update?: Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutSquadInput[]
-  updateMany?: Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutSquadInput | Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutSquadInput[]
-  deleteMany?: Prisma.ChallengeSubmissionScalarWhereInput | Prisma.ChallengeSubmissionScalarWhereInput[]
-}
-
-export type ChallengeSubmissionUncheckedUpdateManyWithoutSquadNestedInput = {
-  create?: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput> | Prisma.ChallengeSubmissionCreateWithoutSquadInput[] | Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput[]
-  connectOrCreate?: Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput | Prisma.ChallengeSubmissionCreateOrConnectWithoutSquadInput[]
-  upsert?: Prisma.ChallengeSubmissionUpsertWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSubmissionUpsertWithWhereUniqueWithoutSquadInput[]
-  createMany?: Prisma.ChallengeSubmissionCreateManySquadInputEnvelope
-  set?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  disconnect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  delete?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  connect?: Prisma.ChallengeSubmissionWhereUniqueInput | Prisma.ChallengeSubmissionWhereUniqueInput[]
-  update?: Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutSquadInput | Prisma.ChallengeSubmissionUpdateWithWhereUniqueWithoutSquadInput[]
-  updateMany?: Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutSquadInput | Prisma.ChallengeSubmissionUpdateManyWithWhereWithoutSquadInput[]
   deleteMany?: Prisma.ChallengeSubmissionScalarWhereInput | Prisma.ChallengeSubmissionScalarWhereInput[]
 }
 
@@ -516,13 +450,11 @@ export type ChallengeSubmissionCreateWithoutRegistrationInput = {
   isCorrect: boolean
   attemptedAt?: Date | string
   challenge: Prisma.ChallengeCreateNestedOneWithoutSubmissionsInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSubmissionsInput
 }
 
 export type ChallengeSubmissionUncheckedCreateWithoutRegistrationInput = {
   id?: string
   challengeId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -562,54 +494,9 @@ export type ChallengeSubmissionScalarWhereInput = {
   eventId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   challengeId?: Prisma.StringFilter<"ChallengeSubmission"> | string
   registrationId?: Prisma.StringFilter<"ChallengeSubmission"> | string
-  squadId?: Prisma.StringNullableFilter<"ChallengeSubmission"> | string | null
   submittedFlagHash?: Prisma.StringFilter<"ChallengeSubmission"> | string
   isCorrect?: Prisma.BoolFilter<"ChallengeSubmission"> | boolean
   attemptedAt?: Prisma.DateTimeFilter<"ChallengeSubmission"> | Date | string
-}
-
-export type ChallengeSubmissionCreateWithoutSquadInput = {
-  id?: string
-  submittedFlagHash: string
-  isCorrect: boolean
-  attemptedAt?: Date | string
-  challenge: Prisma.ChallengeCreateNestedOneWithoutSubmissionsInput
-  registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSubmissionsInput
-}
-
-export type ChallengeSubmissionUncheckedCreateWithoutSquadInput = {
-  id?: string
-  challengeId: string
-  registrationId: string
-  submittedFlagHash: string
-  isCorrect: boolean
-  attemptedAt?: Date | string
-}
-
-export type ChallengeSubmissionCreateOrConnectWithoutSquadInput = {
-  where: Prisma.ChallengeSubmissionWhereUniqueInput
-  create: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput>
-}
-
-export type ChallengeSubmissionCreateManySquadInputEnvelope = {
-  data: Prisma.ChallengeSubmissionCreateManySquadInput | Prisma.ChallengeSubmissionCreateManySquadInput[]
-  skipDuplicates?: boolean
-}
-
-export type ChallengeSubmissionUpsertWithWhereUniqueWithoutSquadInput = {
-  where: Prisma.ChallengeSubmissionWhereUniqueInput
-  update: Prisma.XOR<Prisma.ChallengeSubmissionUpdateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedUpdateWithoutSquadInput>
-  create: Prisma.XOR<Prisma.ChallengeSubmissionCreateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedCreateWithoutSquadInput>
-}
-
-export type ChallengeSubmissionUpdateWithWhereUniqueWithoutSquadInput = {
-  where: Prisma.ChallengeSubmissionWhereUniqueInput
-  data: Prisma.XOR<Prisma.ChallengeSubmissionUpdateWithoutSquadInput, Prisma.ChallengeSubmissionUncheckedUpdateWithoutSquadInput>
-}
-
-export type ChallengeSubmissionUpdateManyWithWhereWithoutSquadInput = {
-  where: Prisma.ChallengeSubmissionScalarWhereInput
-  data: Prisma.XOR<Prisma.ChallengeSubmissionUpdateManyMutationInput, Prisma.ChallengeSubmissionUncheckedUpdateManyWithoutSquadInput>
 }
 
 export type ChallengeSubmissionCreateWithoutChallengeInput = {
@@ -618,13 +505,11 @@ export type ChallengeSubmissionCreateWithoutChallengeInput = {
   isCorrect: boolean
   attemptedAt?: Date | string
   registration: Prisma.EventRegistrationCreateNestedOneWithoutChallengeSubmissionsInput
-  squad?: Prisma.SquadCreateNestedOneWithoutChallengeSubmissionsInput
 }
 
 export type ChallengeSubmissionUncheckedCreateWithoutChallengeInput = {
   id?: string
   registrationId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -659,7 +544,6 @@ export type ChallengeSubmissionUpdateManyWithWhereWithoutChallengeInput = {
 export type ChallengeSubmissionCreateManyRegistrationInput = {
   id?: string
   challengeId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -671,13 +555,11 @@ export type ChallengeSubmissionUpdateWithoutRegistrationInput = {
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSubmissionsNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSubmissionsNestedInput
 }
 
 export type ChallengeSubmissionUncheckedUpdateWithoutRegistrationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -686,43 +568,6 @@ export type ChallengeSubmissionUncheckedUpdateWithoutRegistrationInput = {
 export type ChallengeSubmissionUncheckedUpdateManyWithoutRegistrationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
-  isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChallengeSubmissionCreateManySquadInput = {
-  id?: string
-  challengeId: string
-  registrationId: string
-  submittedFlagHash: string
-  isCorrect: boolean
-  attemptedAt?: Date | string
-}
-
-export type ChallengeSubmissionUpdateWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
-  isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  challenge?: Prisma.ChallengeUpdateOneRequiredWithoutSubmissionsNestedInput
-  registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSubmissionsNestedInput
-}
-
-export type ChallengeSubmissionUncheckedUpdateWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
-  isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ChallengeSubmissionUncheckedUpdateManyWithoutSquadInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  challengeId?: Prisma.StringFieldUpdateOperationsInput | string
-  registrationId?: Prisma.StringFieldUpdateOperationsInput | string
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -731,7 +576,6 @@ export type ChallengeSubmissionUncheckedUpdateManyWithoutSquadInput = {
 export type ChallengeSubmissionCreateManyChallengeInput = {
   id?: string
   registrationId: string
-  squadId?: string | null
   submittedFlagHash: string
   isCorrect: boolean
   attemptedAt?: Date | string
@@ -743,13 +587,11 @@ export type ChallengeSubmissionUpdateWithoutChallengeInput = {
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registration?: Prisma.EventRegistrationUpdateOneRequiredWithoutChallengeSubmissionsNestedInput
-  squad?: Prisma.SquadUpdateOneWithoutChallengeSubmissionsNestedInput
 }
 
 export type ChallengeSubmissionUncheckedUpdateWithoutChallengeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   registrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -758,7 +600,6 @@ export type ChallengeSubmissionUncheckedUpdateWithoutChallengeInput = {
 export type ChallengeSubmissionUncheckedUpdateManyWithoutChallengeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   registrationId?: Prisma.StringFieldUpdateOperationsInput | string
-  squadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedFlagHash?: Prisma.StringFieldUpdateOperationsInput | string
   isCorrect?: Prisma.BoolFieldUpdateOperationsInput | boolean
   attemptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -771,13 +612,11 @@ export type ChallengeSubmissionSelect<ExtArgs extends runtime.Types.Extensions.I
   eventId?: boolean
   challengeId?: boolean
   registrationId?: boolean
-  squadId?: boolean
   submittedFlagHash?: boolean
   isCorrect?: boolean
   attemptedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSubmission"]>
 
 export type ChallengeSubmissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -785,13 +624,11 @@ export type ChallengeSubmissionSelectCreateManyAndReturn<ExtArgs extends runtime
   eventId?: boolean
   challengeId?: boolean
   registrationId?: boolean
-  squadId?: boolean
   submittedFlagHash?: boolean
   isCorrect?: boolean
   attemptedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSubmission"]>
 
 export type ChallengeSubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -799,13 +636,11 @@ export type ChallengeSubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime
   eventId?: boolean
   challengeId?: boolean
   registrationId?: boolean
-  squadId?: boolean
   submittedFlagHash?: boolean
   isCorrect?: boolean
   attemptedAt?: boolean
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }, ExtArgs["result"]["challengeSubmission"]>
 
 export type ChallengeSubmissionSelectScalar = {
@@ -813,27 +648,23 @@ export type ChallengeSubmissionSelectScalar = {
   eventId?: boolean
   challengeId?: boolean
   registrationId?: boolean
-  squadId?: boolean
   submittedFlagHash?: boolean
   isCorrect?: boolean
   attemptedAt?: boolean
 }
 
-export type ChallengeSubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "challengeId" | "registrationId" | "squadId" | "submittedFlagHash" | "isCorrect" | "attemptedAt", ExtArgs["result"]["challengeSubmission"]>
+export type ChallengeSubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "eventId" | "challengeId" | "registrationId" | "submittedFlagHash" | "isCorrect" | "attemptedAt", ExtArgs["result"]["challengeSubmission"]>
 export type ChallengeSubmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }
 export type ChallengeSubmissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }
 export type ChallengeSubmissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   challenge?: boolean | Prisma.ChallengeDefaultArgs<ExtArgs>
   registration?: boolean | Prisma.EventRegistrationDefaultArgs<ExtArgs>
-  squad?: boolean | Prisma.ChallengeSubmission$squadArgs<ExtArgs>
 }
 
 export type $ChallengeSubmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -841,14 +672,12 @@ export type $ChallengeSubmissionPayload<ExtArgs extends runtime.Types.Extensions
   objects: {
     challenge: Prisma.$ChallengePayload<ExtArgs>
     registration: Prisma.$EventRegistrationPayload<ExtArgs>
-    squad: Prisma.$SquadPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     eventId: string
     challengeId: string
     registrationId: string
-    squadId: string | null
     submittedFlagHash: string
     isCorrect: boolean
     attemptedAt: Date
@@ -1248,7 +1077,6 @@ export interface Prisma__ChallengeSubmissionClient<T, Null = never, ExtArgs exte
   readonly [Symbol.toStringTag]: "PrismaPromise"
   challenge<T extends Prisma.ChallengeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeDefaultArgs<ExtArgs>>): Prisma.Prisma__ChallengeClient<runtime.Types.Result.GetResult<Prisma.$ChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   registration<T extends Prisma.EventRegistrationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EventRegistrationDefaultArgs<ExtArgs>>): Prisma.Prisma__EventRegistrationClient<runtime.Types.Result.GetResult<Prisma.$EventRegistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  squad<T extends Prisma.ChallengeSubmission$squadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChallengeSubmission$squadArgs<ExtArgs>>): Prisma.Prisma__SquadClient<runtime.Types.Result.GetResult<Prisma.$SquadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1282,7 +1110,6 @@ export interface ChallengeSubmissionFieldRefs {
   readonly eventId: Prisma.FieldRef<"ChallengeSubmission", 'String'>
   readonly challengeId: Prisma.FieldRef<"ChallengeSubmission", 'String'>
   readonly registrationId: Prisma.FieldRef<"ChallengeSubmission", 'String'>
-  readonly squadId: Prisma.FieldRef<"ChallengeSubmission", 'String'>
   readonly submittedFlagHash: Prisma.FieldRef<"ChallengeSubmission", 'String'>
   readonly isCorrect: Prisma.FieldRef<"ChallengeSubmission", 'Boolean'>
   readonly attemptedAt: Prisma.FieldRef<"ChallengeSubmission", 'DateTime'>
@@ -1684,25 +1511,6 @@ export type ChallengeSubmissionDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many ChallengeSubmissions to delete.
    */
   limit?: number
-}
-
-/**
- * ChallengeSubmission.squad
- */
-export type ChallengeSubmission$squadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Squad
-   */
-  select?: Prisma.SquadSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Squad
-   */
-  omit?: Prisma.SquadOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SquadInclude<ExtArgs> | null
-  where?: Prisma.SquadWhereInput
 }
 
 /**

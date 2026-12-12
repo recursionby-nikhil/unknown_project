@@ -14,7 +14,6 @@ export default {
   title: 'The Administrator',
   category: 'Authentication',
   difficulty: 'MEDIUM',
-  mode: 'BOTH',
   points: 250,
   sortOrder: 4,
   isOptional: false,

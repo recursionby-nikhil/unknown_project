@@ -1,4 +1,3 @@
-
 import { prisma } from '../config/database.js'
 import { getParticipantChallenges } from './challenge.service.js'
 import { hashFlag, verifyFlag } from '../utils/flag.util.js'
@@ -25,7 +24,7 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
   const submittedFlag = flag.trim()
   const submittedFlagHash = hashFlag(submittedFlag)
 
-  // 2. Validate event, registration and challenge progression
+  // 2. Validate event, individual registration and challenge progression
   const progress = await getParticipantChallenges(slug, userId)
 
   const challengeProgress = progress.challenges.find(
@@ -34,10 +33,6 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
 
   if (!challengeProgress) {
     throwError('CHALLENGE_NOT_FOUND')
-  }
-
-  if (!challengeProgress.modeAvailable) {
-    throwError('CHALLENGE_MODE_UNAVAILABLE')
   }
 
   if (!challengeProgress.isUnlocked) {
@@ -76,7 +71,6 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         eventId: progress.eventId,
         challengeId: challenge.id,
         registrationId: progress.registrationId,
-        squadId: progress.squadId,
         submittedFlagHash,
         isCorrect: false
       }
@@ -89,8 +83,8 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
     }
   }
 
-  // 5. Correct submissions: lock the event row to serialize
-  // team membership changes and concurrent solve transactions.
+  // 5. Correct submissions: lock the event row to serialize concurrent
+  // solve transactions for this event.
   try {
     return await prisma.$transaction(async tx => {
       await tx.$queryRaw`
@@ -109,7 +103,7 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         throwError('EVENT_NOT_LIVE')
       }
 
-      // Recheck registration and membership after acquiring the lock.
+      // Recheck the individual registration after acquiring the lock.
       const registration = await tx.eventRegistration.findUnique({
         where: {
           eventId_userId: {
@@ -119,47 +113,12 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         },
         select: {
           id: true,
-          status: true,
-          participationMode: true,
-          squadMembership: {
-            select: {
-              squad: {
-                select: {
-                  id: true,
-                  status: true,
-                  members: {
-                    select: {
-                      registrationId: true
-                    }
-                  }
-                }
-              }
-            }
-          }
+          status: true
         }
       })
 
       if (!registration || registration.status !== 'ACTIVE') {
         throwError('REGISTRATION_REQUIRED')
-      }
-
-      const squad = registration.squadMembership?.squad ?? null
-
-      const currentSquadId = squad?.id ?? null
-
-      if (
-        (registration.participationMode === 'TEAM' && !squad) ||
-        (registration.participationMode === 'SOLO' && squad)
-      ) {
-        throwError('PARTICIPATION_STATE_INVALID')
-      }
-
-      if (currentSquadId !== progress.squadId) {
-        throwError('PARTICIPATION_STATE_CHANGED')
-      }
-
-      if (squad && !['FORMING', 'LOCKED'].includes(squad.status)) {
-        throwError('PARTICIPATION_STATE_INVALID')
       }
 
       // Ensure the challenge is still published and verify against
@@ -197,7 +156,6 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
           eventId: progress.eventId,
           challengeId: currentChallenge.id,
           registrationId: registration.id,
-          squadId: currentSquadId,
           submittedFlagHash,
           isCorrect: currentlyCorrect
         }
@@ -211,14 +169,12 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         }
       }
 
-      // 6. Check whether this participant/team already solved it.
+      // 6. Check whether this individual already solved it.
       const existingSolve = await tx.challengeSolve.findFirst({
         where: {
           eventId: progress.eventId,
           challengeId: currentChallenge.id,
-          ...(squad
-            ? { squadId: squad.id }
-            : { soloRegistrationId: registration.id })
+          registrationId: registration.id
         },
         select: {
           id: true
@@ -234,16 +190,11 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         }
       }
 
-      // 7. Apply the hint penalty. Team hints are shared with every member,
-      // so count distinct hints across the squad rather than one per row.
-      const hintRegistrationIds = squad
-        ? squad.members.map(member => member.registrationId)
-        : [registration.id]
-
+      // 7. Apply the hint penalty to this individual's unlocks.
       const unlockedHints = await tx.hintUnlock.findMany({
         where: {
           eventId: progress.eventId,
-          registrationId: { in: hintRegistrationIds },
+          registrationId: registration.id,
           hint: { challengeId: currentChallenge.id }
         },
         select: { hintId: true },
@@ -257,75 +208,24 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         awardedPoints
       } = hintPenalty(currentChallenge.points, hintsUsed)
 
-      // 8. Create the solve record.
+      // 8. Create the individual solve record.
       const solve = await tx.challengeSolve.create({
         data: {
           eventId: progress.eventId,
           challengeId: currentChallenge.id,
-          soloRegistrationId: squad ? null : registration.id,
-          squadId: squad?.id ?? null,
-          submittedByRegistrationId: registration.id,
+          registrationId: registration.id,
           pointsAwarded: awardedPoints
         }
       })
 
-      // 9. Award individual points for solo participation.
-      if (!squad) {
-        await tx.individualReward.create({
-          data: {
-            eventId: progress.eventId,
-            solveId: solve.id,
-            registrationId: registration.id,
-            points: awardedPoints
-          }
-        })
-
-        return {
-          correct: true,
-          solved: true,
-          alreadySolved: false,
-          pointsAwarded: awardedPoints,
-          hintPenalty: {
-            hintsUsed,
-            pointsPerHint,
-            pointsDeducted
-          },
-          message: 'Correct flag! Challenge solved.'
-        }
-      }
-
-      // 10. Award the reduced total to the team.
-      const memberRegistrationIds = squad.members.map(
-        member => member.registrationId
-      )
-
-      if (
-        memberRegistrationIds.length === 0 ||
-        !memberRegistrationIds.includes(registration.id)
-      ) {
-        throwError('PARTICIPATION_STATE_INVALID')
-      }
-
-      const individualPoints = Math.floor(
-        awardedPoints / memberRegistrationIds.length
-      )
-
-      await tx.teamReward.create({
+      // 9. Award individual points.
+      await tx.individualReward.create({
         data: {
           eventId: progress.eventId,
           solveId: solve.id,
+          registrationId: registration.id,
           points: awardedPoints
         }
-      })
-
-      // Snapshot the current members and their individual rewards.
-      await tx.individualReward.createMany({
-        data: memberRegistrationIds.map(registrationId => ({
-          eventId: progress.eventId,
-          solveId: solve.id,
-          registrationId,
-          points: individualPoints
-        }))
       })
 
       return {
@@ -333,14 +233,12 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         solved: true,
         alreadySolved: false,
         pointsAwarded: awardedPoints,
-        individualPointsAwarded: individualPoints,
-        teamPointsAwarded: awardedPoints,
         hintPenalty: {
           hintsUsed,
           pointsPerHint,
           pointsDeducted
         },
-        message: 'Correct flag! Your team solved the challenge.'
+        message: 'Correct flag! Challenge solved.'
       }
     })
   } catch (error) {
@@ -351,9 +249,7 @@ export async function submitChallengeFlag(slug, challengeSlug, userId, flag) {
         where: {
           eventId: progress.eventId,
           challengeId: challenge.id,
-          ...(progress.squadId
-            ? { squadId: progress.squadId }
-            : { soloRegistrationId: progress.registrationId })
+          registrationId: progress.registrationId
         },
         select: { id: true }
       })
