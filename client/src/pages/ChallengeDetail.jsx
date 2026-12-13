@@ -129,7 +129,11 @@ export default function ChallengeDetail() {
           <>
             <p className="eyebrow">
               {challenge.category.toUpperCase()} //{' '}
-              {challenge.difficulty} // {challenge.points} PTS
+              {challenge.difficulty} //{' '}
+              {challenge.pointsAwarded ??
+                challenge.pointsIfSolved ??
+                challenge.points}{' '}
+              PTS
             </p>
 
             <h2>{challenge.title}</h2>

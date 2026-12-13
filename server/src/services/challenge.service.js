@@ -1,4 +1,5 @@
 import { prisma } from '../config/database.js'
+import { hintPenalty } from '../utils/scoring.util.js'
 
 export async function getParticipantChallenges(slug, userId) {
   const event = await prisma.event.findUnique({
@@ -56,19 +57,55 @@ export async function getParticipantChallenges(slug, userId) {
     }
   })
 
+  // Points are snapshotted per solve when the flag is accepted, after the
+  // hint penalty. Never recompute a solved challenge from its base points.
   const solves = await prisma.challengeSolve.findMany({
     where: {
       eventId: event.id,
       registrationId: registration.id
     },
     select: {
-      challengeId: true
+      challengeId: true,
+      pointsAwarded: true
     }
   })
 
-  const solvedIds = new Set(
-    solves.map(solve => solve.challengeId)
+  const awardedByChallenge = new Map(
+    solves.map(solve => [solve.challengeId, solve.pointsAwarded])
   )
+
+  const solvedIds = new Set(awardedByChallenge.keys())
+
+  const earnedPoints = solves.reduce(
+    (total, solve) => total + solve.pointsAwarded,
+    0
+  )
+
+  // Hint unlocks belong to the individual registration. They only matter
+  // for unsolved challenges: a solve freezes its award at submission time.
+  const hintUnlocks = await prisma.hintUnlock.findMany({
+    where: {
+      eventId: event.id,
+      registrationId: registration.id
+    },
+    select: {
+      hint: {
+        select: {
+          challengeId: true
+        }
+      }
+    }
+  })
+
+  const hintsUsedByChallenge = new Map()
+
+  for (const unlock of hintUnlocks) {
+    const challengeId = unlock.hint.challengeId
+    hintsUsedByChallenge.set(
+      challengeId,
+      (hintsUsedByChallenge.get(challengeId) ?? 0) + 1
+    )
+  }
 
   const relevantMainChallenges = challenges.filter(
     challenge => !challenge.isOptional
@@ -89,6 +126,7 @@ export async function getParticipantChallenges(slug, userId) {
   return {
     eventId: event.id,
     registrationId: registration.id,
+    earnedPoints,
 
     challenges: challenges.map(challenge => {
       const solved = solvedIds.has(challenge.id)
@@ -96,6 +134,15 @@ export async function getParticipantChallenges(slug, userId) {
       const unlocked = challenge.isOptional
         ? true
         : mainProgress.get(challenge.id) ?? false
+
+      const hintsUsed = hintsUsedByChallenge.get(challenge.id) ?? 0
+      const penalty = hintPenalty(challenge.points, hintsUsed)
+
+      // A solved challenge keeps the award that was snapshotted when it was
+      // solved; later hint unlocks must not rewrite history.
+      const pointsAwarded = solved
+        ? awardedByChallenge.get(challenge.id)
+        : null
 
       return {
         id: challenge.id,
@@ -106,6 +153,11 @@ export async function getParticipantChallenges(slug, userId) {
         points: challenge.points,
         sortOrder: challenge.sortOrder,
         isOptional: challenge.isOptional,
+
+        hintsUsed,
+        pointsDeducted: solved ? null : penalty.pointsDeducted,
+        pointsAwarded,
+        pointsIfSolved: solved ? pointsAwarded : penalty.awardedPoints,
 
         ...(unlocked
           ? { description: challenge.description }

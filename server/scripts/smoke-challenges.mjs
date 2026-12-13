@@ -167,6 +167,14 @@ async function main() {
   check('solve unlocks next challenge for the solver', aliceSecond?.isUnlocked === true)
   check('progress is not shared with another participant', bobSecond?.isUnlocked === false)
 
+  const aliceFirst = aliceList.data.challenges.find(c => c.slug === 'smoke-first')
+  check('list reports snapshotted award for solved challenge', aliceFirst?.pointsAwarded === 70 && aliceFirst?.isSolved === true,
+    JSON.stringify(aliceFirst))
+  check('list summary uses award not base points', aliceList.data.earnedPoints === 70,
+    String(aliceList.data.earnedPoints))
+  check('list reports projected award for open challenge', aliceSecond?.pointsIfSolved === 100,
+    JSON.stringify(aliceSecond))
+
   const bobRight = await call('POST', `/events/${eventSlug}/challenges/smoke-first/submit`, { cookie: bob.cookie, body: { flag: 'individual_flag_1' } })
   check('second participant scores independently', bobRight.status === 200 && bobRight.data.pointsAwarded === 100,
     JSON.stringify(bobRight.data))

@@ -180,7 +180,11 @@ router.get('/:slug/challenges/:challengeSlug', requireAuth, async (req, res, nex
         ...challenge,
         files,
         hasFile: files.length > 0,
-        isSolved: challengeProgress.isSolved
+        isSolved: challengeProgress.isSolved,
+        hintsUsed: challengeProgress.hintsUsed,
+        pointsAwarded: challengeProgress.pointsAwarded,
+        pointsIfSolved: challengeProgress.pointsIfSolved,
+        pointsDeducted: challengeProgress.pointsDeducted
       }
     })
   } catch (error) {

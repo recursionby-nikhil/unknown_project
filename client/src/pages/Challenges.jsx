@@ -47,9 +47,18 @@ export default function Challenges() {
 
   const challenges = data?.challenges ?? []
   const solvedCount = challenges.filter(challenge => challenge.isSolved).length
-  const earnedPoints = challenges
-    .filter(challenge => challenge.isSolved)
-    .reduce((total, challenge) => total + challenge.points, 0)
+
+  // The API sends the authoritative total (sum of the snapshotted solve
+  // awards). The fallback only exists for older payloads.
+  const earnedPoints =
+    data?.earnedPoints ??
+    challenges
+      .filter(challenge => challenge.isSolved)
+      .reduce(
+        (total, challenge) =>
+          total + (challenge.pointsAwarded ?? challenge.points),
+        0
+      )
 
   return (
     <main className="page">
@@ -99,6 +108,20 @@ export default function Challenges() {
                 const state = stateOf(challenge)
                 const clickable = challenge.isUnlocked
 
+                // Solved missions show the snapshotted award; open ones show
+                // what solving now would pay after unlocked hints.
+                const displayPoints = challenge.isSolved
+                  ? challenge.pointsAwarded ?? challenge.points
+                  : challenge.pointsIfSolved ?? challenge.points
+
+                const pointsDeducted = challenge.isSolved
+                  ? Math.max(
+                      0,
+                      challenge.points -
+                        (challenge.pointsAwarded ?? challenge.points)
+                    )
+                  : challenge.pointsDeducted ?? 0
+
                 const body = (
                   <>
                     <span className="mission-index">
@@ -111,7 +134,10 @@ export default function Challenges() {
                       <div className="mission-tags">
                         <span>{challenge.category.toUpperCase()}</span>
                         <span>{challenge.difficulty}</span>
-                        <span>{challenge.points} PTS</span>
+                        <span>{displayPoints} PTS</span>
+                        {pointsDeducted > 0 && (
+                          <span>−{pointsDeducted} HINTS</span>
+                        )}
                         {challenge.isOptional && <span>OPTIONAL</span>}
                       </div>
                     </div>
