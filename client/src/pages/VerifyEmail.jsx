@@ -1,6 +1,6 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import Navbar from '../components/Navbar'
 import api from '../lib/api'
 
 export default function VerifyEmail() {
@@ -9,6 +9,7 @@ export default function VerifyEmail() {
   const requestStarted = useRef(false)
 
   const token = params.get('token')
+  const failed = status !== 'VERIFYING' && status !== 'SUCCESS'
 
   useEffect(() => {
     if (requestStarted.current) return
@@ -34,35 +35,45 @@ export default function VerifyEmail() {
 
   return (
     <main className="page">
-      <section className="auth-panel">
-        <p className="eyebrow">IDENTITY VERIFICATION</p>
+      <Navbar />
 
-        <h2>
-          {status === 'VERIFYING' && 'VERIFYING EMAIL...'}
-          {status === 'SUCCESS' && 'EMAIL VERIFIED'}
-          {status !== 'VERIFYING' && status !== 'SUCCESS' && 'VERIFICATION FAILED'}
-        </h2>
+      <section className="form-shell is-single">
+        <div className="form-panel">
+          <div className="file-head">
+            <span>File_00</span>
+            <span>Identity check</span>
+          </div>
 
-        <p className="description">
-          {status === 'VERIFYING' && 'Please wait while we validate your verification token.'}
-          {status === 'SUCCESS' && 'Your email address has been verified. You can now log in.'}
-        </p>
+          <p className="path">auth/verify-email</p>
 
-        {status !== 'VERIFYING' && status !== 'SUCCESS' && (
-          <p className="form-error">{status}</p>
-        )}
+          <h2 aria-live="polite">
+            {status === 'VERIFYING' && 'Verifying email…'}
+            {status === 'SUCCESS' && 'Email verified'}
+            {failed && 'Verification failed'}
+          </h2>
 
-        {status === 'SUCCESS' && (
-          <Link className="primary" to="/login">
-            CONTINUE TO LOGIN
-          </Link>
-        )}
+          <p className="description">
+            {status === 'VERIFYING' &&
+              'Hold on while the office validates your verification token.'}
+            {status === 'SUCCESS' &&
+              'Your identity is confirmed. You can now log in to open your personnel file.'}
+          </p>
 
-        {status !== 'VERIFYING' && status !== 'SUCCESS' && (
-          <Link to="/login">Return to login</Link>
-        )}
+          {failed && <p className="form-error">{status}</p>}
+
+          {status === 'SUCCESS' && (
+            <Link className="primary" to="/login">
+              <span className="prompt">&gt;</span> Continue to login
+            </Link>
+          )}
+
+          {failed && (
+            <p className="auth-switch">
+              <Link to="/login">Return to login</Link>
+            </p>
+          )}
+        </div>
       </section>
     </main>
   )
 }
-

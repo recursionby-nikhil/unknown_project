@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, LockKeyhole } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../context/AuthContext'
 import api from '../lib/api'
@@ -84,113 +85,166 @@ export default function Dashboard() {
   if (loading) {
     return (
       <main className="page">
-        <p className="page-message">LOADING DASHBOARD...</p>
+        <Navbar />
+        <p className="page-message">Loading dashboard…</p>
       </main>
     )
   }
+
+  const registered = Boolean(registration)
 
   return (
     <main className="page">
       <Navbar />
 
-      <section className="dashboard-panel">
-        <p className="eyebrow">
-          INVESTIGATION DIVISION // PERSONNEL FILE
-        </p>
+      <section className="dossier">
+        <header className="dash-head">
+          <div>
+            <p className="path">personnel/me</p>
+            <h2>Welcome, {user?.fullName || 'agent'}</h2>
+            <p className="lede">{user?.email}</p>
+          </div>
 
-        <h2>WELCOME, {user?.fullName?.toUpperCase()}</h2>
-        <p className="description">{user?.email}</p>
+          <div className="dash-chips">
+            <span className="tag tag-live">Individual</span>
+            <span className="tag">
+              {registered ? 'Registration confirmed' : 'Registration open'}
+            </span>
+          </div>
+        </header>
 
         {error && <p className="form-error">{error}</p>}
         {success && <p className="form-success">{success}</p>}
 
-        <div className="event-card">
-          <p className="eyebrow">CURRENT OPERATION</p>
-
-          <h3>{event?.name || 'PROJECT UNKNOWN 2026'}</h3>
-
-          <p>{event?.description}</p>
-
-          <p className="event-status">
-            STATUS: {event?.status || 'UNKNOWN'}
-          </p>
-        </div>
-
-        {!registration ? (
-          <div className="event-card">
-            <p className="eyebrow">JOIN THE INVESTIGATION</p>
-
-            <h3>INDIVIDUAL EVENT REGISTRATION</h3>
-
-            <p>
-              Create your participant record to access the challenges.
-              Every participant competes individually.
-            </p>
-
-            <form onSubmit={handleRegister} className="auth-form">
-              <label>COLLEGE ROLL NUMBER</label>
-
-              <input
-                value={form.rollNumber}
-                onChange={e =>
-                  setForm({ ...form, rollNumber: e.target.value })
-                }
-                required
-              />
-
-              <label>YEAR OF STUDY</label>
-
-              <select
-                value={form.studyYear}
-                onChange={e =>
-                  setForm({ ...form, studyYear: e.target.value })
-                }
-              >
-                <option value="FIRST">1st Year</option>
-                <option value="SECOND">2nd Year</option>
-                <option value="THIRD">3rd Year</option>
-                <option value="FOURTH">4th Year</option>
-              </select>
-
-              <button className="primary" disabled={submitting}>
-                {submitting ? 'REGISTERING...' : 'REGISTER FOR EVENT'}
-              </button>
-            </form>
-          </div>
-        ) : (
-          <>
-            <div className="event-card">
-              <p className="eyebrow">PARTICIPANT STATUS</p>
-
-              <h3>REGISTRATION CONFIRMED</h3>
-
-              <p>Your individual event registration is active.</p>
-
-              <p>Participation: INDIVIDUAL</p>
-              <p>Study year: {registration.studyYear}</p>
-
-              <p className="event-status">
-                STATUS: {registration.status}
-              </p>
+        <div className="dash-grid">
+          <article className="dash-card dash-span-7">
+            <div className="dash-card-head">
+              <span>Current operation</span>
+              <span className="tag tag-live">{event?.status || 'Unknown'}</span>
             </div>
 
-            <div className="event-card">
-              <p className="eyebrow">CHALLENGE ACCESS</p>
+            <h3>{event?.name || 'PROJECT UNKNOWN 2026'}</h3>
 
-              <h3>MISSION ARCHIVE</h3>
+            <p>{event?.description}</p>
+
+            <dl className="dash-data">
+              <div>
+                <dt>Status</dt>
+                <dd>{event?.status || 'Unknown'}</dd>
+              </div>
+              <div>
+                <dt>Participation</dt>
+                <dd>Individual</dd>
+              </div>
+              <div>
+                <dt>Registration</dt>
+                <dd>{registered ? 'Confirmed' : 'Not filed'}</dd>
+              </div>
+            </dl>
+          </article>
+
+          {registered ? (
+            <article className="dash-card dash-span-5">
+              <div className="dash-card-head">
+                <span>Participant record</span>
+                <span className="tag tag-live">Confirmed</span>
+              </div>
+
+              <h3>Registration confirmed</h3>
 
               <p>
-                Open the mission archive to access unlocked challenges,
-                recovered files, progressive hints and flag submission.
-                Your solves, hints and points belong to you alone.
+                Your record is active. Every solve, hint and point stays attached
+                to this identity.
               </p>
 
-              <Link className="secondary mission-link" to={challengesPath}>
-                OPEN MISSIONS
-              </Link>
+              <dl className="dash-data">
+                <div>
+                  <dt>Study year</dt>
+                  <dd>{registration.studyYear}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd>{registration.status}</dd>
+                </div>
+              </dl>
+            </article>
+          ) : (
+            <article className="dash-card dash-span-5">
+              <div className="dash-card-head">
+                <span>Personnel intake</span>
+                <span className="tag tag-muted">Open</span>
+              </div>
+
+              <h3>Register for the event</h3>
+
+              <form onSubmit={handleRegister} className="auth-form">
+                <div className="field-grid">
+                  <div className="field">
+                    <label htmlFor="roll-number">Roll number</label>
+                    <input
+                      id="roll-number"
+                      value={form.rollNumber}
+                      onChange={e =>
+                        setForm({ ...form, rollNumber: e.target.value })
+                      }
+                      required
+                    />
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="study-year">Year</label>
+                    <select
+                      id="study-year"
+                      value={form.studyYear}
+                      onChange={e =>
+                        setForm({ ...form, studyYear: e.target.value })
+                      }
+                    >
+                      <option value="FIRST">1st year</option>
+                      <option value="SECOND">2nd year</option>
+                      <option value="THIRD">3rd year</option>
+                      <option value="FOURTH">4th year</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button className="primary" disabled={submitting}>
+                  <span className="prompt">&gt;</span>
+                  {submitting ? 'Registering…' : 'Register for event'}
+                </button>
+              </form>
+            </article>
+          )}
+
+          <article className="dash-card dash-span-12 dash-archive">
+            <div className="dash-archive-copy">
+              <div className="dash-card-head">
+                <span>Mission archive</span>
+                <span className={`tag ${registered ? 'tag-live' : 'tag-muted'}`}>
+                  {registered ? 'Open' : 'Sealed'}
+                </span>
+              </div>
+
+              <h3>{registered ? 'Mission archive' : 'Archive sealed'}</h3>
+
+              <p>
+                {registered
+                  ? 'Open the archive to reach unlocked challenges, evidence files, progressive hints and flag submission.'
+                  : 'Register above to release the mission files. The archive opens once your individual record is filed.'}
+              </p>
             </div>
-          </>
-        )}
+
+            {registered ? (
+              <Link className="secondary mission-link" to={challengesPath}>
+                Open missions <ArrowRight size={14} />
+              </Link>
+            ) : (
+              <span className="dash-locked">
+                <LockKeyhole size={14} /> Unlocks after registration
+              </span>
+            )}
+          </article>
+        </div>
       </section>
     </main>
   )

@@ -40,39 +40,81 @@ export default function Register() {
     <main className="page">
       <Navbar />
 
-      <section className="auth-panel">
-        <p className="eyebrow">INVESTIGATION DIVISION // NEW PERSONNEL</p>
-        <h2>CREATE ACCOUNT</h2>
-        <p className="description">Create your account to enter the investigation system.</p>
+      <section className="form-shell">
+        <aside className="form-aside">
+          <p className="path">auth/register</p>
+          <ul className="protocol">
+            <li>One file per person. Team and squad play are not supported.</li>
+            <li>Use a college email so the office can reach you.</li>
+            <li>Your password is hashed before it is stored.</li>
+          </ul>
+          <p className="aside-note">
+            Registration is the start of your record, not a leaderboard entry.
+            Everything you recover is logged against this identity.
+          </p>
+        </aside>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <label>FULL NAME</label>
-          <input name="fullName" value={form.fullName} onChange={update} required />
+        <div className="form-panel">
+          <div className="file-head">
+            <span>File_01</span>
+            <span>New personnel</span>
+          </div>
 
-          <label>EMAIL ADDRESS</label>
-          <input name="email" type="email" value={form.email} onChange={update} required />
+          <h2>Create account</h2>
+          <p className="description">
+            Create your account to enter the investigation system.
+          </p>
 
-          <label>PASSWORD</label>
-          <input
-            name="password"
-            type="password"
-            value={form.password}
-            onChange={update}
-            minLength={12}
-            maxLength={128}
-            required
-          />
+          <form onSubmit={handleSubmit} className="auth-form">
+            <label htmlFor="register-name">Full name</label>
+            <input
+              id="register-name"
+              name="fullName"
+              autoComplete="name"
+              value={form.fullName}
+              onChange={update}
+              required
+            />
 
-          {error && <p className="form-error">{error}</p>}
+            <label htmlFor="register-email">Email address</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={form.email}
+              onChange={update}
+              required
+            />
 
-          <button className="primary" disabled={loading}>
-            {loading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT'}
-          </button>
-        </form>
+            <label htmlFor="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              value={form.password}
+              onChange={update}
+              minLength={12}
+              maxLength={128}
+              required
+            />
+            <p className="form-note">
+              Twelve characters minimum. Length matters more than punctuation.
+            </p>
 
-        <p className="auth-switch">
-          Already registered? <Link to="/login">Sign in</Link>
-        </p>
+            {error && <p className="form-error">{error}</p>}
+
+            <button className="primary" disabled={loading}>
+              <span className="prompt">&gt;</span>
+              {loading ? 'Creating account…' : 'Create account'}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            Already registered? <Link to="/login">Sign in</Link>
+          </p>
+        </div>
       </section>
     </main>
   )

@@ -32,41 +32,65 @@ export default function Login() {
     <main className="page">
       <Navbar />
 
-      <section className="auth-panel">
-        <p className="eyebrow">INVESTIGATION DIVISION // PERSONNEL ACCESS</p>
-        <h2>ACCESS PORTAL</h2>
+      <section className="form-shell">
+        <aside className="form-aside">
+          <p className="path">auth/login</p>
+          <ul className="protocol">
+            <li>Credentials are checked on the server, never in the browser.</li>
+            <li>Your session is sealed in an HTTP-only cookie.</li>
+            <li>Every attempt is attributed to your personnel file.</li>
+          </ul>
+          <p className="aside-note">
+            Field identities are individual. Nothing you solve, read or spend is
+            shared with another participant.
+          </p>
+        </aside>
 
-        {location.state?.message && (
-          <p className="form-success">{location.state.message}</p>
-        )}
+        <div className="form-panel">
+          <div className="file-head">
+            <span>File_02</span>
+            <span>Personnel access</span>
+          </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <label>EMAIL ADDRESS</label>
-          <input
-            type="email"
-            value={email}
-            onChange={e => setEmail(e.target.value)}
-            required
-          />
+          <h2>Access portal</h2>
 
-          <label>PASSWORD</label>
-          <input
-            type="password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            required
-          />
+          {location.state?.message && (
+            <p className="form-success">{location.state.message}</p>
+          )}
 
-          {error && <p className="form-error">{error}</p>}
+          <form onSubmit={handleSubmit} className="auth-form">
+            <label htmlFor="login-email">Email address</label>
+            <input
+              id="login-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+            />
 
-          <button className="primary" disabled={loading}>
-            {loading ? 'AUTHENTICATING...' : 'LOGIN'}
-          </button>
-        </form>
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+            />
 
-        <p className="auth-switch">
-          New here? <Link to="/register">Create an account</Link>
-        </p>
+            {error && <p className="form-error">{error}</p>}
+
+            <button className="primary" disabled={loading}>
+              <span className="prompt">&gt;</span>
+              {loading ? 'Authenticating…' : 'Sign in'}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            New here? <Link to="/register">Create an account</Link>
+          </p>
+        </div>
       </section>
     </main>
   )

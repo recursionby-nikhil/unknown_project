@@ -5,6 +5,35 @@ import { ArrowLeft, Download, FileText, LockKeyhole } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import api from '../lib/api'
 import { EVENT_SLUG } from '../lib/event'
+import forgottenBg from '../../forgotten-document.webp'
+import gatewayBg from '../../hidden-gateway.webp'
+import directoryBg from '../../forgotten-directory.webp'
+
+// Missions that ship their own recovered-art backdrop. The server stays the
+// source of truth for progress; this only selects presentation.
+const MISSION_BACKDROPS = {
+  'challenge-1': {
+    page: 'forgotten-page',
+    panel: 'forgotten-panel',
+    layer: 'forgotten-bg',
+    image: forgottenBg,
+    title: 'The Forgotten Document'
+  },
+  'challenge-2': {
+    page: 'gateway-page',
+    panel: 'gateway-panel',
+    layer: 'gateway-bg',
+    image: gatewayBg,
+    title: 'The Hidden Gateway'
+  },
+  'challenge-3': {
+    page: 'directory-page',
+    panel: 'directory-panel',
+    layer: 'directory-bg',
+    image: directoryBg,
+    title: 'The Forgotten Directory'
+  }
+}
 
 export default function ChallengeDetail() {
   const { slug = EVENT_SLUG, challengeSlug } = useParams()
@@ -105,22 +134,41 @@ export default function ChallengeDetail() {
     }
   }
 
+  // Pick the backdrop by slug, falling back to the server-provided title.
+  const backdrop =
+    MISSION_BACKDROPS[challengeSlug] ||
+    MISSION_BACKDROPS[challenge?.slug] ||
+    Object.values(MISSION_BACKDROPS).find(
+      entry => entry.title === challenge?.title
+    ) ||
+    null
+
   return (
-    <main className="page">
+    <main className={`page${backdrop ? ` ${backdrop.page}` : ''}`}>
+      {backdrop && (
+        <div
+          className={backdrop.layer}
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${backdrop.image}")` }}
+        />
+      )}
+
       <Navbar />
 
-      <section className="challenge-panel">
+      <section
+        className={`challenge-panel${backdrop ? ` ${backdrop.panel}` : ''}`}
+      >
         <Link className="back-link" to={missionsPath}>
-          <ArrowLeft size={14} /> ALL MISSIONS
+          <ArrowLeft size={14} /> All missions
         </Link>
 
-        {loading && <p className="page-message">DECRYPTING MISSION FILE...</p>}
+        {loading && <p className="page-message">Decrypting mission file…</p>}
 
         {!loading && error && (
           <>
             <p className="form-error">{error}</p>
             <Link className="secondary" to={missionsPath}>
-              RETURN TO MISSIONS
+              Return to missions
             </Link>
           </>
         )}
@@ -128,23 +176,22 @@ export default function ChallengeDetail() {
         {!loading && !error && challenge && (
           <>
             <p className="eyebrow">
-              {challenge.category.toUpperCase()} //{' '}
-              {challenge.difficulty} //{' '}
+              {challenge.category} // {challenge.difficulty} //{' '}
               {challenge.pointsAwarded ??
                 challenge.pointsIfSolved ??
                 challenge.points}{' '}
-              PTS
+              pts
             </p>
 
             <h2>{challenge.title}</h2>
 
             <p className="event-status">
-              PARTICIPATION: INDIVIDUAL //{' '}
-              {challenge.isSolved ? 'STATUS: SOLVED' : 'STATUS: ACTIVE'}
+              Participation: individual //{' '}
+              {challenge.isSolved ? 'Status: solved' : 'Status: active'}
             </p>
 
-            <div className="event-card">
-              <p className="eyebrow">BRIEFING</p>
+            <div className="file-block">
+              <p className="eyebrow">Briefing</p>
 
               {challenge.description
                 .split('\n')
@@ -168,18 +215,19 @@ export default function ChallengeDetail() {
               )}
             </div>
 
-            <div className="event-card">
-              <p className="eyebrow">FLAG SUBMISSION</p>
+            <div className="file-block">
+              <p className="eyebrow">Flag submission</p>
 
               {challenge.isSolved ? (
                 <p className="form-success">
-                  MISSION COMPLETE. No further submission is required.
+                  Mission complete. No further submission is required.
                 </p>
               ) : (
                 <form onSubmit={handleSubmit} className="auth-form">
-                  <label>FLAG</label>
+                  <label htmlFor="flag">Flag</label>
 
                   <input
+                    id="flag"
                     value={flag}
                     onChange={e => setFlag(e.target.value)}
                     placeholder="Enter the recovered flag"
@@ -188,7 +236,8 @@ export default function ChallengeDetail() {
                   />
 
                   <button className="primary" disabled={submitting}>
-                    {submitting ? 'VERIFYING...' : 'SUBMIT FLAG'}
+                    <span className="prompt">&gt;</span>
+                    {submitting ? 'Verifying…' : 'Submit flag'}
                   </button>
                 </form>
               )}
@@ -212,8 +261,8 @@ export default function ChallengeDetail() {
               )}
             </div>
 
-            <div className="event-card">
-              <p className="eyebrow">PROGRESSIVE HINTS</p>
+            <div className="file-block">
+              <p className="eyebrow">Progressive hints</p>
 
               <p className="description">
                 {hintMeta && hintMeta.pointsPerHint > 0 ? (
@@ -245,7 +294,7 @@ export default function ChallengeDetail() {
                     }`}
                   >
                     <div className="hint-head">
-                      <span>HINT {hint.orderNumber}</span>
+                      <span>Hint {hint.orderNumber}</span>
 
                       <span
                         className={
@@ -254,7 +303,7 @@ export default function ChallengeDetail() {
                             : 'hint-state'
                         }
                       >
-                        {hint.isUnlocked ? 'REVEALED' : 'SEALED'}
+                        {hint.isUnlocked ? 'Revealed' : 'Sealed'}
                       </span>
                     </div>
 
@@ -267,10 +316,10 @@ export default function ChallengeDetail() {
                         disabled={unlockingHintId === hint.id}
                       >
                         {unlockingHintId === hint.id
-                          ? 'UNLOCKING...'
+                          ? 'Unlocking…'
                           : hintMeta && hintMeta.pointsPerHint > 0
-                            ? `UNLOCK HINT ${hint.orderNumber} (−${hintMeta.pointsPerHint} PTS)`
-                            : `UNLOCK HINT ${hint.orderNumber}`}
+                            ? `Unlock hint ${hint.orderNumber} (−${hintMeta.pointsPerHint} pts)`
+                            : `Unlock hint ${hint.orderNumber}`}
                       </button>
                     )}
 
