@@ -39,7 +39,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="page">
+    <main className="page home-page">
       <Navbar />
 
       <section className="hero">

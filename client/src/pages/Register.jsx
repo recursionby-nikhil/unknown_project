@@ -37,7 +37,7 @@ export default function Register() {
   }
 
   return (
-    <main className="page">
+    <main className="page register-page">
       <Navbar />
 
       <section className="form-shell">

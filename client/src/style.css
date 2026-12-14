@@ -58,6 +58,24 @@ body {
   line-height: 1.6;
 }
 
+/* Home, login and register: a plain black canvas. No grid wash, no glow. */
+body:has(.home-page),
+body:has(.login-page),
+body:has(.register-page) {
+  background: var(--void);
+}
+
+body:has(.home-page)::before,
+body:has(.login-page)::before,
+body:has(.register-page)::before {
+  display: none;
+}
+
+/* the hero's tick ring reads as noise on the plain canvas */
+.home-page .hero::before {
+  display: none;
+}
+
 /* terminal grid + scanlines, kept quiet */
 body::before {
   content: '';
@@ -1020,15 +1038,10 @@ h1 {
    ============================================================ */
 
 .dossier,
-.archive,
-.challenge-panel {
+.archive {
   flex: 1;
   width: min(100%, 940px);
   margin: clamp(34px, 6vh, 66px) auto 90px;
-}
-
-.challenge-panel {
-  width: min(100%, 860px);
 }
 
 .dossier .path,
@@ -1037,8 +1050,7 @@ h1 {
 }
 
 .dossier h2,
-.archive h2,
-.challenge-panel h2 {
+.archive h2 {
   margin: 0 0 12px;
   font-family: var(--font-display);
   font-size: clamp(32px, 5vw, 56px);
@@ -1914,1356 +1926,593 @@ a.mission-card:hover .mission-arrow {
 }
 
 /* ============================================================
-   Mission file — challenge detail
+   Mission file — open dossier, two columns
    ============================================================ */
+
+.mission-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: var(--scene-pos, center);
+  background-repeat: no-repeat;
+  opacity: var(--scene-opacity, 0.66);
+  filter: saturate(0.97) contrast(1.04);
+  pointer-events: none;
+}
+
+/* One scrim for every scene: dark enough to read over, open enough to see. */
+.mission-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 22%, var(--scene-glow, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(2, 3, 5, 0.82) 0%, rgba(2, 3, 5, 0.68) 45%, rgba(2, 3, 5, 0.92) 100%);
+}
+
+.mission-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-file {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1180px);
+  min-height: 0;
+  margin: clamp(16px, 2.4vh, 26px) auto clamp(18px, 2.4vh, 28px);
+}
 
 .back-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 7px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--ash);
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  color: var(--scene-dim);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .back-link:hover {
-  color: var(--brass);
+  color: var(--scene-accent);
 }
 
-.challenge-panel .eyebrow,
-.file-block > .eyebrow {
-  display: block;
+.mission-head {
+  max-width: 1000px;
+}
+
+.mission-meta {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--scene-dim);
+}
+
+.mission-file h2 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.9vw, 60px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--scene-ink);
+  text-shadow: 0 3px 34px rgba(0, 0, 0, 0.58);
+}
+
+.mission-status {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--scene-dim);
+}
+
+/* ---- Two columns: actions left, briefing right ------------------- */
+
+.mission-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.mission-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(28px, 3.6vw, 56px);
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(18px, 2.4vh, 26px);
+}
+
+.mission-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mission-column--actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mission-column--brief {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.mission-section + .mission-section {
+  margin-top: clamp(18px, 2.6vh, 28px);
+  padding-top: clamp(16px, 2.2vh, 22px);
+  border-top: 1px solid var(--scene-rule);
+}
+
+.mission-section h3 {
   margin: 0 0 12px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--brass);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--scene-dim);
 }
 
-.challenge-panel > .eyebrow {
-  margin-bottom: 10px;
+.mission-body {
+  min-width: 0;
 }
 
-.event-status {
-  margin: 0 0 22px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--dim);
+.mission-body p {
+  margin: 0 0 12px;
+  font-size: 18.5px;
+  line-height: 1.6;
+  color: var(--scene-ink);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
 }
 
-.file-block {
-  position: relative;
-  margin-top: 16px;
-  padding: 19px 21px;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--panel);
-}
-
-.file-block::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 42px;
-  height: 2px;
-  background: var(--blood);
-}
-
-.file-block > .eyebrow {
-  max-width: none;
-  margin-bottom: 13px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--line);
-}
-
-.file-block p {
-  margin: 0 0 10px;
-  max-width: 68ch;
-  font-size: 13px;
-  line-height: 1.85;
-  color: var(--ash);
-}
-
-.file-block p:last-child {
+.mission-body p:last-child {
   margin-bottom: 0;
 }
 
-.evidence-list {
+.mission-body a {
+  color: var(--scene-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--scene-rule);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.mission-body a:hover {
+  color: var(--scene-ink);
+  text-decoration-color: var(--scene-accent);
+}
+
+.mission-files {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mission-file-link {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  margin-top: 14px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--scene-rule);
+  font-family: var(--font-mono);
+  font-size: 15.5px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.evidence-link {
-  margin-top: 10px;
+.mission-file-link:hover {
+  border-color: var(--scene-accent);
 }
 
-.evidence-list .evidence-link {
-  margin-top: 0;
+/* ---- Flag submission ------------------------------------------- */
+
+.mission-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
 }
+
+.mission-field {
+  display: grid;
+  gap: 6px;
+}
+
+.mission-field label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--scene-dim);
+}
+
+.mission-field input {
+  width: 100%;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--scene-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--scene-ink);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.mission-field input::placeholder {
+  color: var(--scene-dim);
+  opacity: 0.7;
+}
+
+.mission-field input:focus {
+  border-bottom-color: var(--scene-accent);
+  box-shadow: 0 1px 0 var(--scene-accent);
+}
+
+.mission-submit {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  border: 1px solid var(--scene-accent);
+  border-radius: 0;
+  background: var(--scene-accent);
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mission-submit:hover:not(:disabled) {
+  background: transparent;
+  color: var(--scene-accent);
+}
+
+.mission-submit:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.mission-result {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--scene-ink);
+}
+
+.mission-result.is-success {
+  color: var(--scene-accent);
+}
+
+.mission-result.is-note {
+  color: var(--scene-dim);
+}
+
+.mission-result.is-error {
+  color: var(--danger-bright);
+}
+
+.mission-return {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--scene-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mission-return:hover {
+  color: var(--scene-ink);
+}
+
+/* ---- Hints: numbered rows, not cards --------------------------- */
 
 .hint-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--scene-rule);
+}
+
+.hint-row {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--scene-rule);
 }
 
-.hint-card {
-  padding: 15px 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.18);
+.hint-index {
+  padding-top: 2px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--scene-dim);
 }
 
-.hint-card.hint-unlocked {
-  border-color: var(--brass-dim);
-  background: rgba(0, 255, 110, 0.04);
+.hint-body {
+  min-width: 0;
 }
 
-.hint-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dim);
+.hint-body p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 .hint-state {
-  color: var(--dim);
+  justify-self: end;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--scene-dim);
 }
 
-.hint-state.revealed {
-  color: var(--brass);
+.hint-row.is-revealed .hint-state {
+  color: var(--scene-accent);
 }
 
-.hint-card p {
-  margin: 11px 0 0;
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--bone);
+.hint-unlock {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--scene-accent);
+  font-family: var(--font-mono);
+  font-size: 15.5px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.hint-button {
-  margin-top: 13px;
+.hint-unlock:hover {
+  color: var(--scene-ink);
 }
 
-/* ============================================================
-   Mission 01 — The Forgotten Document
-   ============================================================ */
+.hint-unlock:disabled {
+  color: var(--scene-dim);
+  cursor: progress;
+}
+
+.hint-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  color: var(--scene-dim);
+}
+
+.mission-note {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--scene-dim);
+}
+
+.mission-footnote {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid var(--scene-rule);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--scene-dim);
+}
+
+.mission-file :focus-visible {
+  outline-color: var(--scene-accent);
+}
+
+/* ---- Scene token sets ------------------------------------------ */
 
 .forgotten-page {
-  --ember: #ff9d42;
-  --ember-bright: #ffc178;
-  --moon: #d7e6f5;
-  --moon-dim: #8fa8bd;
-  --parchment: #e9dcc3;
-  --parchment-dim: #b9a98c;
-  position: relative;
+  --scene-ink: #f4ead6;
+  --scene-accent: #ffb066;
+  --scene-dim: #c3b294;
+  --scene-rule: rgba(244, 234, 214, 0.2);
+  --scene-glow: rgba(255, 157, 66, 0.16);
+  --scene-pos: center 58%;
+  --scene-opacity: 0.68;
 }
-
-.forgotten-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 62%;
-  background-repeat: no-repeat;
-  opacity: 0.62;
-  filter: saturate(0.95) contrast(1.04);
-  pointer-events: none;
-}
-
-.forgotten-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 50% 40% at 50% 20%, rgba(200, 224, 255, 0.14), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 50% 94%, rgba(255, 150, 60, 0.13), transparent 62%),
-    linear-gradient(180deg, rgba(3, 5, 9, 0.74) 0%, rgba(3, 5, 9, 0.52) 40%, rgba(3, 5, 9, 0.9) 100%);
-}
-
-.forgotten-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.forgotten-page .back-link {
-  color: var(--moon-dim);
-}
-
-.forgotten-page .back-link:hover {
-  color: var(--ember-bright);
-}
-
-.forgotten-page .eyebrow,
-.forgotten-page .file-block > .eyebrow {
-  color: var(--ember-bright);
-}
-
-.forgotten-page h2 {
-  color: var(--parchment);
-  text-shadow:
-    0 0 30px rgba(160, 200, 240, 0.18),
-    0 1px 0 rgba(0, 0, 0, 0.6);
-}
-
-.forgotten-page .event-status {
-  color: var(--moon-dim);
-}
-
-.forgotten-page .file-block {
-  border-color: rgba(214, 186, 140, 0.26);
-  background: linear-gradient(180deg, rgba(10, 13, 18, 0.84), rgba(4, 6, 10, 0.9));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.forgotten-page .file-block::before {
-  background: var(--ember);
-}
-
-.forgotten-page .file-block > .eyebrow {
-  border-bottom-color: rgba(214, 186, 140, 0.18);
-}
-
-.forgotten-page .file-block p {
-  color: var(--parchment-dim);
-}
-
-.forgotten-page .secondary,
-.forgotten-page .evidence-link {
-  border-color: rgba(255, 157, 66, 0.4);
-  color: var(--ember-bright);
-}
-
-.forgotten-page .secondary:hover {
-  border-color: var(--ember-bright);
-  background: rgba(255, 157, 66, 0.08);
-  color: var(--parchment);
-}
-
-.forgotten-page .primary {
-  border-color: var(--ember);
-  background: var(--ember);
-  color: #1a0c00;
-}
-
-.forgotten-page .primary:hover {
-  border-color: var(--ember-bright);
-  background: var(--ember-bright);
-  color: #1a0c00;
-}
-
-.forgotten-page .primary .prompt {
-  color: rgba(26, 12, 0, 0.6);
-}
-
-.forgotten-page .primary:hover .prompt {
-  color: rgba(26, 12, 0, 0.7);
-}
-
-.forgotten-page .auth-form input {
-  border-color: rgba(214, 186, 140, 0.28);
-  background: rgba(0, 0, 0, 0.4);
-  color: var(--parchment);
-}
-
-.forgotten-page .auth-form input::placeholder {
-  color: var(--parchment-dim);
-  opacity: 0.6;
-}
-
-.forgotten-page .auth-form input:focus {
-  border-color: var(--ember);
-  background: rgba(255, 157, 66, 0.06);
-  box-shadow: 0 0 0 1px rgba(255, 157, 66, 0.35);
-}
-
-.forgotten-page .form-success,
-.forgotten-page .form-success::before {
-  color: var(--ember-bright);
-}
-
-.forgotten-page .form-note {
-  color: var(--parchment-dim);
-}
-
-.forgotten-page .hint-card {
-  border-color: rgba(214, 186, 140, 0.18);
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.forgotten-page .hint-card.hint-unlocked {
-  border-color: rgba(255, 157, 66, 0.45);
-  background: rgba(255, 157, 66, 0.05);
-}
-
-.forgotten-page .hint-head {
-  color: var(--parchment-dim);
-}
-
-.forgotten-page .hint-state.revealed {
-  color: var(--ember-bright);
-}
-
-.forgotten-page .hint-card p {
-  color: var(--parchment);
-}
-
-.forgotten-page .challenge-note {
-  color: var(--moon-dim);
-}
-
-/* ============================================================
-   Mission 02 — The Hidden Gateway
-   ============================================================ */
 
 .gateway-page {
-  --steel: #8fb2d9;
-  --steel-bright: #cfe3f8;
-  --steel-soft: #a9c4e2;
-  --steel-dim: #7d93ad;
-  --steel-deep: #2c3e54;
-  position: relative;
+  --scene-ink: #eaf3ff;
+  --scene-accent: #a9c9ec;
+  --scene-dim: #9fb2c8;
+  --scene-rule: rgba(234, 243, 255, 0.2);
+  --scene-glow: rgba(150, 190, 240, 0.14);
+  --scene-pos: center 52%;
+  --scene-opacity: 0.66;
 }
-
-.gateway-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 54%;
-  background-repeat: no-repeat;
-  opacity: 0.7;
-  filter: saturate(0.92) contrast(1.06);
-  pointer-events: none;
-}
-
-.gateway-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 42% 36% at 50% 42%, rgba(120, 165, 220, 0.1), transparent 66%),
-    radial-gradient(ellipse 72% 46% at 50% 106%, rgba(70, 110, 165, 0.16), transparent 64%),
-    linear-gradient(180deg, rgba(2, 4, 9, 0.7) 0%, rgba(2, 4, 9, 0.44) 38%, rgba(2, 4, 9, 0.9) 100%);
-}
-
-.gateway-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.gateway-page .back-link {
-  color: var(--steel-dim);
-}
-
-.gateway-page .back-link:hover {
-  color: var(--steel-bright);
-}
-
-.gateway-page .eyebrow,
-.gateway-page .file-block > .eyebrow {
-  color: var(--steel-soft);
-}
-
-.gateway-page h2 {
-  color: var(--steel-bright);
-  text-shadow:
-    0 0 32px rgba(130, 175, 235, 0.24),
-    0 1px 0 rgba(0, 0, 0, 0.65);
-}
-
-.gateway-page .event-status {
-  color: var(--steel-dim);
-}
-
-.gateway-page .file-block {
-  border-color: rgba(140, 172, 210, 0.26);
-  background: linear-gradient(180deg, rgba(8, 13, 21, 0.85), rgba(3, 5, 10, 0.91));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.gateway-page .file-block::before {
-  background: var(--steel);
-}
-
-.gateway-page .file-block > .eyebrow {
-  border-bottom-color: rgba(140, 172, 210, 0.18);
-}
-
-.gateway-page .file-block p {
-  color: #b6c6d8;
-}
-
-.gateway-page .secondary,
-.gateway-page .evidence-link {
-  border-color: rgba(143, 178, 217, 0.4);
-  color: var(--steel-soft);
-}
-
-.gateway-page .secondary:hover {
-  border-color: var(--steel-bright);
-  background: rgba(143, 178, 217, 0.08);
-  color: var(--steel-bright);
-}
-
-.gateway-page .primary {
-  border-color: var(--steel);
-  background: var(--steel);
-  color: #061019;
-}
-
-.gateway-page .primary:hover {
-  border-color: var(--steel-bright);
-  background: var(--steel-bright);
-  color: #061019;
-}
-
-.gateway-page .primary .prompt {
-  color: rgba(6, 16, 25, 0.62);
-}
-
-.gateway-page .primary:hover .prompt {
-  color: rgba(6, 16, 25, 0.72);
-}
-
-.gateway-page .auth-form input {
-  border-color: rgba(140, 172, 210, 0.28);
-  background: rgba(0, 3, 8, 0.44);
-  color: var(--steel-bright);
-}
-
-.gateway-page .auth-form input::placeholder {
-  color: var(--steel-dim);
-  opacity: 0.62;
-}
-
-.gateway-page .auth-form input:focus {
-  border-color: var(--steel);
-  background: rgba(143, 178, 217, 0.06);
-  box-shadow: 0 0 0 1px rgba(143, 178, 217, 0.35);
-}
-
-.gateway-page .form-success,
-.gateway-page .form-success::before {
-  color: var(--steel-bright);
-}
-
-.gateway-page .form-note {
-  color: var(--steel-dim);
-}
-
-.gateway-page .hint-card {
-  border-color: rgba(140, 172, 210, 0.18);
-  background: rgba(0, 3, 8, 0.32);
-}
-
-.gateway-page .hint-card.hint-unlocked {
-  border-color: rgba(143, 178, 217, 0.45);
-  background: rgba(143, 178, 217, 0.06);
-}
-
-.gateway-page .hint-head {
-  color: var(--steel-dim);
-}
-
-.gateway-page .hint-state.revealed {
-  color: var(--steel-bright);
-}
-
-.gateway-page .hint-card p {
-  color: var(--steel-soft);
-}
-
-.gateway-page .challenge-note {
-  color: var(--steel-dim);
-}
-
-/* ============================================================
-   Mission 03 — The Forgotten Directory
-   ============================================================ */
 
 .directory-page {
-  --candle: #e8b86a;
-  --candle-bright: #f7d9a1;
-  --parchment: #e7d6b8;
-  --parchment-dim: #b8a684;
-  --moss: #93b07a;
-  position: relative;
+  --scene-ink: #f6e9cd;
+  --scene-accent: #edc27c;
+  --scene-dim: #cbb795;
+  --scene-rule: rgba(246, 233, 205, 0.2);
+  --scene-glow: rgba(255, 200, 130, 0.14);
+  --scene-pos: center 48%;
+  --scene-opacity: 0.68;
 }
-
-.directory-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 48%;
-  background-repeat: no-repeat;
-  opacity: 0.7;
-  filter: saturate(0.98) contrast(1.04);
-  pointer-events: none;
-}
-
-.directory-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 46% 34% at 48% 30%, rgba(255, 214, 150, 0.12), transparent 64%),
-    radial-gradient(ellipse 70% 46% at 50% 106%, rgba(120, 84, 40, 0.2), transparent 62%),
-    linear-gradient(180deg, rgba(6, 4, 2, 0.68) 0%, rgba(6, 4, 2, 0.46) 40%, rgba(6, 4, 2, 0.9) 100%);
-}
-
-.directory-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.directory-page .back-link {
-  color: var(--parchment-dim);
-}
-
-.directory-page .back-link:hover {
-  color: var(--candle-bright);
-}
-
-.directory-page .eyebrow,
-.directory-page .file-block > .eyebrow {
-  color: var(--candle);
-}
-
-.directory-page h2 {
-  color: var(--parchment);
-  text-shadow:
-    0 0 32px rgba(255, 206, 138, 0.24),
-    0 1px 0 rgba(0, 0, 0, 0.7);
-}
-
-.directory-page .event-status {
-  color: var(--parchment-dim);
-}
-
-.directory-page .file-block {
-  border-color: rgba(214, 180, 128, 0.26);
-  background: linear-gradient(180deg, rgba(17, 12, 7, 0.85), rgba(7, 5, 3, 0.91));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.directory-page .file-block::before {
-  background: linear-gradient(180deg, var(--candle), var(--moss));
-}
-
-.directory-page .file-block > .eyebrow {
-  border-bottom-color: rgba(214, 180, 128, 0.18);
-}
-
-.directory-page .file-block p {
-  color: #c9b795;
-}
-
-.directory-page .secondary,
-.directory-page .evidence-link {
-  border-color: rgba(232, 184, 106, 0.4);
-  color: var(--candle-bright);
-}
-
-.directory-page .secondary:hover {
-  border-color: var(--candle-bright);
-  background: rgba(232, 184, 106, 0.08);
-  color: var(--parchment);
-}
-
-.directory-page .primary {
-  border-color: var(--candle);
-  background: var(--candle);
-  color: #1b1104;
-}
-
-.directory-page .primary:hover {
-  border-color: var(--candle-bright);
-  background: var(--candle-bright);
-  color: #1b1104;
-}
-
-.directory-page .primary .prompt {
-  color: rgba(27, 17, 4, 0.6);
-}
-
-.directory-page .primary:hover .prompt {
-  color: rgba(27, 17, 4, 0.72);
-}
-
-.directory-page .auth-form input {
-  border-color: rgba(214, 180, 128, 0.28);
-  background: rgba(0, 0, 0, 0.38);
-  color: var(--parchment);
-}
-
-.directory-page .auth-form input::placeholder {
-  color: var(--parchment-dim);
-  opacity: 0.62;
-}
-
-.directory-page .auth-form input:focus {
-  border-color: var(--candle);
-  background: rgba(232, 184, 106, 0.06);
-  box-shadow: 0 0 0 1px rgba(232, 184, 106, 0.35);
-}
-
-.directory-page .form-success,
-.directory-page .form-success::before {
-  color: var(--candle-bright);
-}
-
-.directory-page .form-note {
-  color: var(--parchment-dim);
-}
-
-.directory-page .hint-card {
-  border-color: rgba(214, 180, 128, 0.18);
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.directory-page .hint-card.hint-unlocked {
-  border-color: rgba(147, 176, 122, 0.45);
-  background: rgba(147, 176, 122, 0.07);
-}
-
-.directory-page .hint-head {
-  color: var(--parchment-dim);
-}
-
-.directory-page .hint-state.revealed {
-  color: var(--moss);
-}
-
-.directory-page .hint-card p {
-  color: var(--parchment);
-}
-
-.directory-page .challenge-note {
-  color: var(--parchment-dim);
-}
-
-/* ============================================================
-   Mission 04 — The Administrator
-   ============================================================ */
 
 .administrator-page {
-  --moon: #cddaee;
-  --moon-bright: #e9f1fc;
-  --moon-dim: #8598b2;
-  --lamp: #e6a95e;
-  --lamp-bright: #f8d39a;
-  --night: #070c17;
-  position: relative;
+  --scene-ink: #f1f6ff;
+  --scene-accent: #f0b76d;
+  --scene-dim: #a7b8cd;
+  --scene-rule: rgba(241, 246, 255, 0.2);
+  --scene-glow: rgba(240, 183, 109, 0.12);
+  --scene-pos: center 46%;
+  --scene-opacity: 0.66;
 }
-
-.administrator-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 46%;
-  background-repeat: no-repeat;
-  opacity: 0.68;
-  filter: saturate(0.96) contrast(1.05);
-  pointer-events: none;
-}
-
-/* mist rolling up the street, plus one warm doorway in the cold */
-.administrator-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 34% 26% at 28% 64%, rgba(255, 178, 92, 0.13), transparent 66%),
-    radial-gradient(ellipse 60% 32% at 50% 82%, rgba(150, 180, 220, 0.12), transparent 70%),
-    radial-gradient(ellipse 46% 34% at 62% 18%, rgba(140, 165, 215, 0.1), transparent 68%),
-    linear-gradient(180deg, rgba(3, 6, 13, 0.72) 0%, rgba(3, 6, 13, 0.48) 42%, rgba(3, 6, 13, 0.92) 100%);
-}
-
-.administrator-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.administrator-page .back-link {
-  color: var(--moon-dim);
-}
-
-.administrator-page .back-link:hover {
-  color: var(--lamp-bright);
-}
-
-.administrator-page .eyebrow,
-.administrator-page .file-block > .eyebrow {
-  color: var(--lamp);
-}
-
-.administrator-page h2 {
-  color: var(--moon-bright);
-  text-shadow:
-    0 0 34px rgba(160, 190, 235, 0.26),
-    0 1px 0 rgba(0, 0, 0, 0.7);
-}
-
-.administrator-page .event-status {
-  color: var(--moon-dim);
-}
-
-.administrator-page .file-block {
-  border-color: rgba(170, 190, 220, 0.24);
-  background: linear-gradient(180deg, rgba(8, 12, 23, 0.86), rgba(3, 5, 10, 0.92));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* dossier spine: cold moonlight down to the one lit door */
-.administrator-page .file-block::before {
-  background: linear-gradient(180deg, var(--lamp), #4c6688);
-}
-
-.administrator-page .file-block > .eyebrow {
-  border-bottom-color: rgba(170, 190, 220, 0.18);
-}
-
-.administrator-page .file-block p {
-  color: #b9c8dc;
-}
-
-.administrator-page .secondary,
-.administrator-page .evidence-link {
-  border-color: rgba(205, 218, 238, 0.36);
-  color: var(--moon);
-}
-
-.administrator-page .secondary:hover {
-  border-color: var(--lamp-bright);
-  background: rgba(230, 169, 94, 0.08);
-  color: var(--lamp-bright);
-}
-
-.administrator-page .primary {
-  border-color: var(--lamp);
-  background: var(--lamp);
-  color: #170d02;
-  box-shadow: 0 0 22px rgba(230, 169, 94, 0.24);
-}
-
-.administrator-page .primary:hover {
-  border-color: var(--lamp-bright);
-  background: var(--lamp-bright);
-  color: #170d02;
-  box-shadow: 0 0 30px rgba(248, 211, 154, 0.32);
-}
-
-.administrator-page .primary .prompt {
-  color: rgba(23, 13, 2, 0.6);
-}
-
-.administrator-page .primary:hover .prompt {
-  color: rgba(23, 13, 2, 0.72);
-}
-
-.administrator-page .auth-form input {
-  border-color: rgba(170, 190, 220, 0.26);
-  background: rgba(0, 3, 8, 0.42);
-  color: var(--moon-bright);
-}
-
-.administrator-page .auth-form input::placeholder {
-  color: var(--moon-dim);
-  opacity: 0.62;
-}
-
-.administrator-page .auth-form input:focus {
-  border-color: var(--lamp);
-  background: rgba(230, 169, 94, 0.06);
-  box-shadow: 0 0 0 1px rgba(230, 169, 94, 0.35);
-}
-
-.administrator-page .form-success,
-.administrator-page .form-success::before {
-  color: var(--lamp-bright);
-}
-
-.administrator-page .form-note {
-  color: var(--moon-dim);
-}
-
-.administrator-page .hint-card {
-  border-color: rgba(170, 190, 220, 0.18);
-  background: rgba(0, 3, 8, 0.3);
-}
-
-.administrator-page .hint-card.hint-unlocked {
-  border-color: rgba(230, 169, 94, 0.45);
-  background: rgba(230, 169, 94, 0.06);
-}
-
-.administrator-page .hint-head {
-  color: var(--moon-dim);
-}
-
-.administrator-page .hint-state.revealed {
-  color: var(--lamp-bright);
-}
-
-.administrator-page .hint-card p {
-  color: var(--moon);
-}
-
-.administrator-page .challenge-note {
-  color: var(--moon-dim);
-}
-
-/* ============================================================
-   Mission 05 — The Encrypted Transmission
-   ============================================================ */
 
 .transmission-page {
-  --orrery: #c9a25e;
-  --orrery-bright: #efd4a2;
-  --starlight: #dfe8f7;
-  --starlight-dim: #91a1ba;
-  position: relative;
+  --scene-ink: #edf3ff;
+  --scene-accent: #d8b273;
+  --scene-dim: #aebbd0;
+  --scene-rule: rgba(237, 243, 255, 0.2);
+  --scene-glow: rgba(201, 162, 94, 0.14);
+  --scene-pos: center 44%;
+  --scene-opacity: 0.68;
 }
-
-.transmission-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 44%;
-  background-repeat: no-repeat;
-  opacity: 0.7;
-  filter: saturate(0.98) contrast(1.05);
-  pointer-events: none;
-}
-
-/* star globes above, brass instrument below: one observatory chamber */
-.transmission-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 30% 24% at 22% 16%, rgba(150, 185, 245, 0.16), transparent 64%),
-    radial-gradient(ellipse 26% 22% at 66% 14%, rgba(150, 185, 245, 0.12), transparent 66%),
-    radial-gradient(ellipse 52% 40% at 50% 84%, rgba(201, 162, 94, 0.14), transparent 66%),
-    linear-gradient(180deg, rgba(3, 5, 12, 0.72) 0%, rgba(3, 5, 12, 0.5) 44%, rgba(3, 5, 12, 0.9) 100%);
-}
-
-.transmission-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.transmission-page .back-link {
-  color: var(--starlight-dim);
-}
-
-.transmission-page .back-link:hover {
-  color: var(--orrery-bright);
-}
-
-.transmission-page .eyebrow,
-.transmission-page .file-block > .eyebrow {
-  color: var(--orrery);
-}
-
-.transmission-page h2 {
-  color: var(--starlight);
-  text-shadow:
-    0 0 34px rgba(160, 195, 245, 0.24),
-    0 0 60px rgba(201, 162, 94, 0.12),
-    0 1px 0 rgba(0, 0, 0, 0.7);
-}
-
-.transmission-page .event-status {
-  color: var(--starlight-dim);
-}
-
-.transmission-page .file-block {
-  border-color: rgba(190, 170, 130, 0.26);
-  background: linear-gradient(180deg, rgba(9, 12, 21, 0.86), rgba(3, 4, 9, 0.92));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* spine: starlight at the top, instrument brass at the foot */
-.transmission-page .file-block::before {
-  background: linear-gradient(180deg, var(--starlight), var(--orrery));
-}
-
-.transmission-page .file-block > .eyebrow {
-  border-bottom-color: rgba(190, 170, 130, 0.18);
-}
-
-.transmission-page .file-block p {
-  color: #bcc7da;
-}
-
-.transmission-page .secondary,
-.transmission-page .evidence-link {
-  border-color: rgba(201, 162, 94, 0.42);
-  color: var(--orrery-bright);
-}
-
-.transmission-page .secondary:hover {
-  border-color: var(--orrery-bright);
-  background: rgba(201, 162, 94, 0.08);
-  color: var(--starlight);
-}
-
-.transmission-page .primary {
-  border-color: var(--orrery);
-  background: var(--orrery);
-  color: #171006;
-  box-shadow: 0 0 22px rgba(201, 162, 94, 0.22);
-}
-
-.transmission-page .primary:hover {
-  border-color: var(--orrery-bright);
-  background: var(--orrery-bright);
-  color: #171006;
-  box-shadow: 0 0 30px rgba(239, 212, 162, 0.3);
-}
-
-.transmission-page .primary .prompt {
-  color: rgba(23, 16, 6, 0.6);
-}
-
-.transmission-page .primary:hover .prompt {
-  color: rgba(23, 16, 6, 0.72);
-}
-
-.transmission-page .auth-form input {
-  border-color: rgba(190, 170, 130, 0.28);
-  background: rgba(0, 2, 8, 0.4);
-  color: var(--starlight);
-}
-
-.transmission-page .auth-form input::placeholder {
-  color: var(--starlight-dim);
-  opacity: 0.62;
-}
-
-.transmission-page .auth-form input:focus {
-  border-color: var(--orrery);
-  background: rgba(201, 162, 94, 0.06);
-  box-shadow: 0 0 0 1px rgba(201, 162, 94, 0.35);
-}
-
-.transmission-page .form-success,
-.transmission-page .form-success::before {
-  color: var(--orrery-bright);
-}
-
-.transmission-page .form-note {
-  color: var(--starlight-dim);
-}
-
-.transmission-page .hint-card {
-  border-color: rgba(190, 170, 130, 0.18);
-  background: rgba(0, 2, 8, 0.3);
-}
-
-.transmission-page .hint-card.hint-unlocked {
-  border-color: rgba(201, 162, 94, 0.45);
-  background: rgba(201, 162, 94, 0.06);
-}
-
-.transmission-page .hint-head {
-  color: var(--starlight-dim);
-}
-
-.transmission-page .hint-state.revealed {
-  color: var(--orrery-bright);
-}
-
-.transmission-page .hint-card p {
-  color: var(--starlight);
-}
-
-.transmission-page .challenge-note {
-  color: var(--starlight-dim);
-}
-
-/* ============================================================
-   Mission 06 — The Missing Records
-   ============================================================ */
 
 .records-page {
-  --evidence: #ff6a55;
-  --evidence-bright: #ffa08f;
-  --ash: #eadbd4;
-  --ash-dim: #b3928c;
-  position: relative;
+  --scene-ink: #f8eae4;
+  --scene-accent: #ff8170;
+  --scene-dim: #c9a9a2;
+  --scene-rule: rgba(248, 234, 228, 0.2);
+  --scene-glow: rgba(255, 106, 85, 0.16);
+  --scene-pos: center 48%;
+  --scene-opacity: 0.64;
 }
-
-.records-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 48%;
-  background-repeat: no-repeat;
-  opacity: 0.66;
-  filter: saturate(1.02) contrast(1.06);
-  pointer-events: none;
-}
-
-/* an evidence room lit only by the emergency lamps */
-.records-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 32% 30% at 63% 58%, rgba(255, 96, 62, 0.2), transparent 64%),
-    radial-gradient(ellipse 58% 34% at 50% 100%, rgba(160, 30, 20, 0.18), transparent 70%),
-    radial-gradient(ellipse 44% 30% at 50% 8%, rgba(255, 120, 96, 0.1), transparent 68%),
-    linear-gradient(180deg, rgba(9, 2, 3, 0.74) 0%, rgba(9, 2, 3, 0.52) 42%, rgba(9, 2, 3, 0.92) 100%);
-}
-
-.records-page .challenge-panel {
-  position: relative;
-  z-index: 1;
-}
-
-.records-page .back-link {
-  color: var(--ash-dim);
-}
-
-.records-page .back-link:hover {
-  color: var(--evidence-bright);
-}
-
-.records-page .eyebrow,
-.records-page .file-block > .eyebrow {
-  color: var(--evidence);
-}
-
-.records-page h2 {
-  color: var(--ash);
-  text-shadow:
-    0 0 34px rgba(255, 90, 70, 0.24),
-    0 1px 0 rgba(0, 0, 0, 0.7);
-}
-
-.records-page .event-status {
-  color: var(--ash-dim);
-}
-
-.records-page .file-block {
-  border-color: rgba(220, 130, 115, 0.24);
-  background: linear-gradient(180deg, rgba(20, 7, 7, 0.86), rgba(7, 2, 2, 0.92));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* spine: emergency red at the top, charred at the foot */
-.records-page .file-block::before {
-  background: linear-gradient(180deg, var(--evidence), #4a0f0b);
-}
-
-.records-page .file-block > .eyebrow {
-  border-bottom-color: rgba(220, 130, 115, 0.18);
-}
-
-.records-page .file-block p {
-  color: #cbb4ad;
-}
-
-.records-page .file-block li {
-  color: #cbb4ad;
-}
-
-.records-page .file-block li::marker {
-  color: var(--evidence);
-}
-
-.records-page .secondary,
-.records-page .evidence-link {
-  border-color: rgba(255, 106, 85, 0.4);
-  color: var(--evidence-bright);
-}
-
-.records-page .secondary:hover {
-  border-color: var(--evidence-bright);
-  background: rgba(255, 106, 85, 0.08);
-  color: var(--ash);
-}
-
-.records-page .primary {
-  border-color: var(--evidence);
-  background: var(--evidence);
-  color: #1c0503;
-  box-shadow: 0 0 22px rgba(255, 106, 85, 0.24);
-}
-
-.records-page .primary:hover {
-  border-color: var(--evidence-bright);
-  background: var(--evidence-bright);
-  color: #1c0503;
-  box-shadow: 0 0 32px rgba(255, 160, 143, 0.3);
-}
-
-.records-page .primary .prompt {
-  color: rgba(28, 5, 3, 0.62);
-}
-
-.records-page .primary:hover .prompt {
-  color: rgba(28, 5, 3, 0.72);
-}
-
-.records-page .auth-form input {
-  border-color: rgba(220, 130, 115, 0.28);
-  background: rgba(0, 0, 0, 0.4);
-  color: var(--ash);
-}
-
-.records-page .auth-form input::placeholder {
-  color: var(--ash-dim);
-  opacity: 0.62;
-}
-
-.records-page .auth-form input:focus {
-  border-color: var(--evidence);
-  background: rgba(255, 106, 85, 0.06);
-  box-shadow: 0 0 0 1px rgba(255, 106, 85, 0.35);
-}
-
-.records-page .form-success,
-.records-page .form-success::before {
-  color: var(--evidence-bright);
-}
-
-.records-page .form-note {
-  color: var(--ash-dim);
-}
-
-.records-page .hint-card {
-  border-color: rgba(220, 130, 115, 0.18);
-  background: rgba(0, 0, 0, 0.32);
-}
-
-.records-page .hint-card.hint-unlocked {
-  border-color: rgba(255, 106, 85, 0.45);
-  background: rgba(255, 106, 85, 0.06);
-}
-
-.records-page .hint-head {
-  color: var(--ash-dim);
-}
-
-.records-page .hint-state.revealed {
-  color: var(--evidence-bright);
-}
-
-.records-page .hint-card p {
-  color: var(--ash);
-}
-
-.records-page .challenge-note {
-  color: var(--ash-dim);
-}
-
-/* ============================================================
-   Mission 07 — The Final Archive
-   ============================================================ */
 
 .final-page {
-  --inferno: #ff8a3d;
-  --inferno-bright: #ffc27a;
-  --smoke: #7fa0a8;
-  --ember-ash: #d9c3b4;
-  --ember-ash-dim: #a3837a;
-  position: relative;
+  --scene-ink: #ffeed8;
+  --scene-accent: #ffa15e;
+  --scene-dim: #c2a18e;
+  --scene-rule: rgba(255, 238, 216, 0.2);
+  --scene-glow: rgba(255, 138, 61, 0.18);
+  --scene-pos: center 42%;
+  --scene-opacity: 0.66;
 }
 
-.final-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center 42%;
-  background-repeat: no-repeat;
-  opacity: 0.64;
-  filter: saturate(1.02) contrast(1.06);
-  pointer-events: none;
+/* ---- Fit the dossier to one screen on desktop ------------------ */
+
+@media (min-width: 981px) and (min-height: 700px) {
+  .mission-page {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .mission-column {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 10px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scene-dim) transparent;
+  }
+
+  .mission-column::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .mission-column::-webkit-scrollbar-thumb {
+    background: var(--scene-dim);
+    opacity: 0.6;
+  }
+
+  .mission-column::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .mission-column::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
 
-/* burning cove: fire at the waterline, smoke closing in overhead */
-.final-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 34% 28% at 61% 54%, rgba(255, 128, 48, 0.2), transparent 64%),
-    radial-gradient(ellipse 40% 28% at 18% 12%, rgba(90, 130, 138, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(8, 4, 3, 0.76) 0%, rgba(8, 4, 3, 0.5) 44%, rgba(8, 4, 3, 0.92) 100%);
+/* Short laptop screens: keep the same words, tighter rhythm. */
+@media (min-width: 981px) and (max-height: 830px) {
+  .mission-status {
+    display: none;
+  }
+
+  .mission-file h2 {
+    font-size: clamp(34px, 4.3vw, 48px);
+  }
+
+  .mission-body p {
+    margin-bottom: 10px;
+    font-size: 17.5px;
+    line-height: 1.54;
+  }
+
+  .mission-section + .mission-section {
+    margin-top: 16px;
+    padding-top: 13px;
+  }
+
+  .hint-row {
+    padding: 10px 0;
+  }
+
+  .mission-footnote {
+    display: none;
+  }
 }
 
-.final-page .challenge-panel {
-  position: relative;
-  z-index: 1;
+@media (max-width: 980px) {
+  .mission-file {
+    margin: 26px auto 76px;
+  }
+
+  .mission-columns {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 26px;
+  }
+
+  .mission-column--actions,
+  .mission-column--brief {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .mission-column--actions {
+    padding-top: 24px;
+    border-top: 1px solid var(--scene-rule);
+  }
+
+  .mission-section + .mission-section {
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+
+  .mission-form {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-submit {
+    justify-self: start;
+    width: fit-content;
+  }
 }
 
-.final-page .back-link {
-  color: var(--ember-ash-dim);
-}
+@media (max-width: 600px) {
+  .hint-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding: 11px 0;
+  }
 
-.final-page .back-link:hover {
-  color: var(--inferno-bright);
-}
-
-.final-page .eyebrow,
-.final-page .file-block > .eyebrow {
-  color: var(--inferno);
-}
-
-.final-page h2 {
-  color: #ffe4c8;
-  text-shadow:
-    0 0 36px rgba(255, 128, 48, 0.26),
-    0 0 70px rgba(255, 90, 20, 0.12),
-    0 1px 0 rgba(0, 0, 0, 0.7);
-}
-
-.final-page .event-status {
-  color: var(--ember-ash-dim);
-}
-
-.final-page .file-block {
-  border-color: rgba(255, 150, 95, 0.24);
-  background: linear-gradient(180deg, rgba(16, 8, 4, 0.87), rgba(6, 3, 2, 0.93));
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* spine: fire at the top, sea smoke at the foot */
-.final-page .file-block::before {
-  background: linear-gradient(180deg, var(--inferno), #23464b);
-}
-
-.final-page .file-block > .eyebrow {
-  border-bottom-color: rgba(255, 150, 95, 0.18);
-}
-
-.final-page .file-block p {
-  color: #d3bcae;
-}
-
-.final-page .file-block li {
-  color: #d3bcae;
-}
-
-.final-page .file-block li::marker {
-  color: var(--inferno);
-}
-
-.final-page .secondary,
-.final-page .evidence-link {
-  border-color: rgba(255, 138, 61, 0.4);
-  color: var(--inferno-bright);
-}
-
-.final-page .secondary:hover {
-  border-color: var(--inferno-bright);
-  background: rgba(255, 138, 61, 0.08);
-  color: #ffe4c8;
-}
-
-.final-page .primary {
-  border-color: var(--inferno);
-  background: var(--inferno);
-  color: #1d0a02;
-  box-shadow: 0 0 24px rgba(255, 138, 61, 0.3);
-}
-
-.final-page .primary:hover {
-  border-color: var(--inferno-bright);
-  background: var(--inferno-bright);
-  color: #1d0a02;
-  box-shadow: 0 0 34px rgba(255, 194, 122, 0.36);
-}
-
-.final-page .primary .prompt {
-  color: rgba(29, 10, 2, 0.62);
-}
-
-.final-page .primary:hover .prompt {
-  color: rgba(29, 10, 2, 0.72);
-}
-
-.final-page .auth-form input {
-  border-color: rgba(255, 150, 95, 0.28);
-  background: rgba(4, 1, 0, 0.44);
-  color: #ffe4c8;
-}
-
-.final-page .auth-form input::placeholder {
-  color: var(--ember-ash-dim);
-  opacity: 0.62;
-}
-
-.final-page .auth-form input:focus {
-  border-color: var(--inferno);
-  background: rgba(255, 138, 61, 0.06);
-  box-shadow: 0 0 0 1px rgba(255, 138, 61, 0.35);
-}
-
-.final-page .form-success,
-.final-page .form-success::before {
-  color: var(--inferno-bright);
-}
-
-.final-page .form-note {
-  color: var(--ember-ash-dim);
-}
-
-.final-page .hint-card {
-  border-color: rgba(255, 150, 95, 0.18);
-  background: rgba(4, 1, 0, 0.32);
-}
-
-.final-page .hint-card.hint-unlocked {
-  border-color: rgba(255, 138, 61, 0.45);
-  background: rgba(255, 138, 61, 0.06);
-}
-
-.final-page .hint-head {
-  color: var(--ember-ash-dim);
-}
-
-.final-page .hint-state.revealed {
-  color: var(--inferno-bright);
-}
-
-.final-page .hint-card p {
-  color: var(--ember-ash);
-}
-
-.final-page .challenge-note {
-  color: var(--ember-ash-dim);
+  .hint-state {
+    display: none;
+  }
 }
 
 /* ============================================================
@@ -3478,10 +2727,6 @@ a.mission-card:hover .mission-arrow {
 
   .record {
     padding: 17px;
-  }
-
-  .file-block {
-    padding: 16px;
   }
 
   .intercept-log {

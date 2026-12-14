@@ -29,7 +29,7 @@ export default function Login() {
   }
 
   return (
-    <main className="page">
+    <main className="page login-page">
       <Navbar />
 
       <section className="form-shell">
