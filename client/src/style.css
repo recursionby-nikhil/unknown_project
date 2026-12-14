@@ -132,10 +132,10 @@ select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(0, 6, 3, 0.88);
+  background: var(--nav-bg, rgba(0, 6, 3, 0.88));
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--nav-line, var(--line));
 }
 
 /* machine strip above the navigation */
@@ -187,7 +187,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 13px;
-  color: var(--bone);
+  color: var(--nav-ink, var(--bone));
   text-decoration: none;
   font-family: var(--font-display);
   font-size: 17.5px;
@@ -200,23 +200,23 @@ select {
   width: 32px;
   height: 32px;
   flex: none;
-  color: var(--brass);
+  color: var(--nav-accent, var(--brass));
 }
 
 .brand-word .muted {
-  color: var(--dim);
+  color: var(--nav-muted, var(--dim));
 }
 
 .nav-badge {
   margin-left: auto;
   padding: 6px 11px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--nav-line, var(--line));
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--nav-muted, var(--dim));
   white-space: nowrap;
 }
 
@@ -232,7 +232,7 @@ select {
   padding: 6px 0;
   border: 0;
   background: none;
-  color: var(--ash);
+  color: var(--nav-link, var(--ash));
   font-family: var(--font-mono);
   font-size: 14.5px;
   letter-spacing: 0.02em;
@@ -249,7 +249,7 @@ select {
   right: 0;
   bottom: -3px;
   height: 1px;
-  background: var(--brass);
+  background: var(--nav-accent, var(--brass));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.18s ease;
@@ -257,7 +257,7 @@ select {
 
 .nav-links a:hover,
 .nav-links button:hover {
-  color: var(--bone);
+  color: var(--nav-ink, var(--bone));
 }
 
 .nav-links a:hover::after,
@@ -266,7 +266,7 @@ select {
 }
 
 .nav-links a.active {
-  color: var(--brass);
+  color: var(--nav-accent, var(--brass));
 }
 
 /* ============================================================
@@ -2560,6 +2560,786 @@ a.mission-card:hover .mission-arrow {
 
 .directory-page .challenge-note {
   color: var(--parchment-dim);
+}
+
+/* ============================================================
+   Mission 04 — The Administrator
+   ============================================================ */
+
+.administrator-page {
+  --moon: #cddaee;
+  --moon-bright: #e9f1fc;
+  --moon-dim: #8598b2;
+  --lamp: #e6a95e;
+  --lamp-bright: #f8d39a;
+  --night: #070c17;
+  position: relative;
+}
+
+.administrator-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 46%;
+  background-repeat: no-repeat;
+  opacity: 0.68;
+  filter: saturate(0.96) contrast(1.05);
+  pointer-events: none;
+}
+
+/* mist rolling up the street, plus one warm doorway in the cold */
+.administrator-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 26% at 28% 64%, rgba(255, 178, 92, 0.13), transparent 66%),
+    radial-gradient(ellipse 60% 32% at 50% 82%, rgba(150, 180, 220, 0.12), transparent 70%),
+    radial-gradient(ellipse 46% 34% at 62% 18%, rgba(140, 165, 215, 0.1), transparent 68%),
+    linear-gradient(180deg, rgba(3, 6, 13, 0.72) 0%, rgba(3, 6, 13, 0.48) 42%, rgba(3, 6, 13, 0.92) 100%);
+}
+
+.administrator-page .challenge-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.administrator-page .back-link {
+  color: var(--moon-dim);
+}
+
+.administrator-page .back-link:hover {
+  color: var(--lamp-bright);
+}
+
+.administrator-page .eyebrow,
+.administrator-page .file-block > .eyebrow {
+  color: var(--lamp);
+}
+
+.administrator-page h2 {
+  color: var(--moon-bright);
+  text-shadow:
+    0 0 34px rgba(160, 190, 235, 0.26),
+    0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.administrator-page .event-status {
+  color: var(--moon-dim);
+}
+
+.administrator-page .file-block {
+  border-color: rgba(170, 190, 220, 0.24);
+  background: linear-gradient(180deg, rgba(8, 12, 23, 0.86), rgba(3, 5, 10, 0.92));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* dossier spine: cold moonlight down to the one lit door */
+.administrator-page .file-block::before {
+  background: linear-gradient(180deg, var(--lamp), #4c6688);
+}
+
+.administrator-page .file-block > .eyebrow {
+  border-bottom-color: rgba(170, 190, 220, 0.18);
+}
+
+.administrator-page .file-block p {
+  color: #b9c8dc;
+}
+
+.administrator-page .secondary,
+.administrator-page .evidence-link {
+  border-color: rgba(205, 218, 238, 0.36);
+  color: var(--moon);
+}
+
+.administrator-page .secondary:hover {
+  border-color: var(--lamp-bright);
+  background: rgba(230, 169, 94, 0.08);
+  color: var(--lamp-bright);
+}
+
+.administrator-page .primary {
+  border-color: var(--lamp);
+  background: var(--lamp);
+  color: #170d02;
+  box-shadow: 0 0 22px rgba(230, 169, 94, 0.24);
+}
+
+.administrator-page .primary:hover {
+  border-color: var(--lamp-bright);
+  background: var(--lamp-bright);
+  color: #170d02;
+  box-shadow: 0 0 30px rgba(248, 211, 154, 0.32);
+}
+
+.administrator-page .primary .prompt {
+  color: rgba(23, 13, 2, 0.6);
+}
+
+.administrator-page .primary:hover .prompt {
+  color: rgba(23, 13, 2, 0.72);
+}
+
+.administrator-page .auth-form input {
+  border-color: rgba(170, 190, 220, 0.26);
+  background: rgba(0, 3, 8, 0.42);
+  color: var(--moon-bright);
+}
+
+.administrator-page .auth-form input::placeholder {
+  color: var(--moon-dim);
+  opacity: 0.62;
+}
+
+.administrator-page .auth-form input:focus {
+  border-color: var(--lamp);
+  background: rgba(230, 169, 94, 0.06);
+  box-shadow: 0 0 0 1px rgba(230, 169, 94, 0.35);
+}
+
+.administrator-page .form-success,
+.administrator-page .form-success::before {
+  color: var(--lamp-bright);
+}
+
+.administrator-page .form-note {
+  color: var(--moon-dim);
+}
+
+.administrator-page .hint-card {
+  border-color: rgba(170, 190, 220, 0.18);
+  background: rgba(0, 3, 8, 0.3);
+}
+
+.administrator-page .hint-card.hint-unlocked {
+  border-color: rgba(230, 169, 94, 0.45);
+  background: rgba(230, 169, 94, 0.06);
+}
+
+.administrator-page .hint-head {
+  color: var(--moon-dim);
+}
+
+.administrator-page .hint-state.revealed {
+  color: var(--lamp-bright);
+}
+
+.administrator-page .hint-card p {
+  color: var(--moon);
+}
+
+.administrator-page .challenge-note {
+  color: var(--moon-dim);
+}
+
+/* ============================================================
+   Mission 05 — The Encrypted Transmission
+   ============================================================ */
+
+.transmission-page {
+  --orrery: #c9a25e;
+  --orrery-bright: #efd4a2;
+  --starlight: #dfe8f7;
+  --starlight-dim: #91a1ba;
+  position: relative;
+}
+
+.transmission-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 44%;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  filter: saturate(0.98) contrast(1.05);
+  pointer-events: none;
+}
+
+/* star globes above, brass instrument below: one observatory chamber */
+.transmission-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 30% 24% at 22% 16%, rgba(150, 185, 245, 0.16), transparent 64%),
+    radial-gradient(ellipse 26% 22% at 66% 14%, rgba(150, 185, 245, 0.12), transparent 66%),
+    radial-gradient(ellipse 52% 40% at 50% 84%, rgba(201, 162, 94, 0.14), transparent 66%),
+    linear-gradient(180deg, rgba(3, 5, 12, 0.72) 0%, rgba(3, 5, 12, 0.5) 44%, rgba(3, 5, 12, 0.9) 100%);
+}
+
+.transmission-page .challenge-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.transmission-page .back-link {
+  color: var(--starlight-dim);
+}
+
+.transmission-page .back-link:hover {
+  color: var(--orrery-bright);
+}
+
+.transmission-page .eyebrow,
+.transmission-page .file-block > .eyebrow {
+  color: var(--orrery);
+}
+
+.transmission-page h2 {
+  color: var(--starlight);
+  text-shadow:
+    0 0 34px rgba(160, 195, 245, 0.24),
+    0 0 60px rgba(201, 162, 94, 0.12),
+    0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.transmission-page .event-status {
+  color: var(--starlight-dim);
+}
+
+.transmission-page .file-block {
+  border-color: rgba(190, 170, 130, 0.26);
+  background: linear-gradient(180deg, rgba(9, 12, 21, 0.86), rgba(3, 4, 9, 0.92));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* spine: starlight at the top, instrument brass at the foot */
+.transmission-page .file-block::before {
+  background: linear-gradient(180deg, var(--starlight), var(--orrery));
+}
+
+.transmission-page .file-block > .eyebrow {
+  border-bottom-color: rgba(190, 170, 130, 0.18);
+}
+
+.transmission-page .file-block p {
+  color: #bcc7da;
+}
+
+.transmission-page .secondary,
+.transmission-page .evidence-link {
+  border-color: rgba(201, 162, 94, 0.42);
+  color: var(--orrery-bright);
+}
+
+.transmission-page .secondary:hover {
+  border-color: var(--orrery-bright);
+  background: rgba(201, 162, 94, 0.08);
+  color: var(--starlight);
+}
+
+.transmission-page .primary {
+  border-color: var(--orrery);
+  background: var(--orrery);
+  color: #171006;
+  box-shadow: 0 0 22px rgba(201, 162, 94, 0.22);
+}
+
+.transmission-page .primary:hover {
+  border-color: var(--orrery-bright);
+  background: var(--orrery-bright);
+  color: #171006;
+  box-shadow: 0 0 30px rgba(239, 212, 162, 0.3);
+}
+
+.transmission-page .primary .prompt {
+  color: rgba(23, 16, 6, 0.6);
+}
+
+.transmission-page .primary:hover .prompt {
+  color: rgba(23, 16, 6, 0.72);
+}
+
+.transmission-page .auth-form input {
+  border-color: rgba(190, 170, 130, 0.28);
+  background: rgba(0, 2, 8, 0.4);
+  color: var(--starlight);
+}
+
+.transmission-page .auth-form input::placeholder {
+  color: var(--starlight-dim);
+  opacity: 0.62;
+}
+
+.transmission-page .auth-form input:focus {
+  border-color: var(--orrery);
+  background: rgba(201, 162, 94, 0.06);
+  box-shadow: 0 0 0 1px rgba(201, 162, 94, 0.35);
+}
+
+.transmission-page .form-success,
+.transmission-page .form-success::before {
+  color: var(--orrery-bright);
+}
+
+.transmission-page .form-note {
+  color: var(--starlight-dim);
+}
+
+.transmission-page .hint-card {
+  border-color: rgba(190, 170, 130, 0.18);
+  background: rgba(0, 2, 8, 0.3);
+}
+
+.transmission-page .hint-card.hint-unlocked {
+  border-color: rgba(201, 162, 94, 0.45);
+  background: rgba(201, 162, 94, 0.06);
+}
+
+.transmission-page .hint-head {
+  color: var(--starlight-dim);
+}
+
+.transmission-page .hint-state.revealed {
+  color: var(--orrery-bright);
+}
+
+.transmission-page .hint-card p {
+  color: var(--starlight);
+}
+
+.transmission-page .challenge-note {
+  color: var(--starlight-dim);
+}
+
+/* ============================================================
+   Mission 06 — The Missing Records
+   ============================================================ */
+
+.records-page {
+  --evidence: #ff6a55;
+  --evidence-bright: #ffa08f;
+  --ash: #eadbd4;
+  --ash-dim: #b3928c;
+  position: relative;
+}
+
+.records-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+  opacity: 0.66;
+  filter: saturate(1.02) contrast(1.06);
+  pointer-events: none;
+}
+
+/* an evidence room lit only by the emergency lamps */
+.records-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 32% 30% at 63% 58%, rgba(255, 96, 62, 0.2), transparent 64%),
+    radial-gradient(ellipse 58% 34% at 50% 100%, rgba(160, 30, 20, 0.18), transparent 70%),
+    radial-gradient(ellipse 44% 30% at 50% 8%, rgba(255, 120, 96, 0.1), transparent 68%),
+    linear-gradient(180deg, rgba(9, 2, 3, 0.74) 0%, rgba(9, 2, 3, 0.52) 42%, rgba(9, 2, 3, 0.92) 100%);
+}
+
+.records-page .challenge-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.records-page .back-link {
+  color: var(--ash-dim);
+}
+
+.records-page .back-link:hover {
+  color: var(--evidence-bright);
+}
+
+.records-page .eyebrow,
+.records-page .file-block > .eyebrow {
+  color: var(--evidence);
+}
+
+.records-page h2 {
+  color: var(--ash);
+  text-shadow:
+    0 0 34px rgba(255, 90, 70, 0.24),
+    0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.records-page .event-status {
+  color: var(--ash-dim);
+}
+
+.records-page .file-block {
+  border-color: rgba(220, 130, 115, 0.24);
+  background: linear-gradient(180deg, rgba(20, 7, 7, 0.86), rgba(7, 2, 2, 0.92));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* spine: emergency red at the top, charred at the foot */
+.records-page .file-block::before {
+  background: linear-gradient(180deg, var(--evidence), #4a0f0b);
+}
+
+.records-page .file-block > .eyebrow {
+  border-bottom-color: rgba(220, 130, 115, 0.18);
+}
+
+.records-page .file-block p {
+  color: #cbb4ad;
+}
+
+.records-page .file-block li {
+  color: #cbb4ad;
+}
+
+.records-page .file-block li::marker {
+  color: var(--evidence);
+}
+
+.records-page .secondary,
+.records-page .evidence-link {
+  border-color: rgba(255, 106, 85, 0.4);
+  color: var(--evidence-bright);
+}
+
+.records-page .secondary:hover {
+  border-color: var(--evidence-bright);
+  background: rgba(255, 106, 85, 0.08);
+  color: var(--ash);
+}
+
+.records-page .primary {
+  border-color: var(--evidence);
+  background: var(--evidence);
+  color: #1c0503;
+  box-shadow: 0 0 22px rgba(255, 106, 85, 0.24);
+}
+
+.records-page .primary:hover {
+  border-color: var(--evidence-bright);
+  background: var(--evidence-bright);
+  color: #1c0503;
+  box-shadow: 0 0 32px rgba(255, 160, 143, 0.3);
+}
+
+.records-page .primary .prompt {
+  color: rgba(28, 5, 3, 0.62);
+}
+
+.records-page .primary:hover .prompt {
+  color: rgba(28, 5, 3, 0.72);
+}
+
+.records-page .auth-form input {
+  border-color: rgba(220, 130, 115, 0.28);
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--ash);
+}
+
+.records-page .auth-form input::placeholder {
+  color: var(--ash-dim);
+  opacity: 0.62;
+}
+
+.records-page .auth-form input:focus {
+  border-color: var(--evidence);
+  background: rgba(255, 106, 85, 0.06);
+  box-shadow: 0 0 0 1px rgba(255, 106, 85, 0.35);
+}
+
+.records-page .form-success,
+.records-page .form-success::before {
+  color: var(--evidence-bright);
+}
+
+.records-page .form-note {
+  color: var(--ash-dim);
+}
+
+.records-page .hint-card {
+  border-color: rgba(220, 130, 115, 0.18);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.records-page .hint-card.hint-unlocked {
+  border-color: rgba(255, 106, 85, 0.45);
+  background: rgba(255, 106, 85, 0.06);
+}
+
+.records-page .hint-head {
+  color: var(--ash-dim);
+}
+
+.records-page .hint-state.revealed {
+  color: var(--evidence-bright);
+}
+
+.records-page .hint-card p {
+  color: var(--ash);
+}
+
+.records-page .challenge-note {
+  color: var(--ash-dim);
+}
+
+/* ============================================================
+   Mission 07 — The Final Archive
+   ============================================================ */
+
+.final-page {
+  --inferno: #ff8a3d;
+  --inferno-bright: #ffc27a;
+  --smoke: #7fa0a8;
+  --ember-ash: #d9c3b4;
+  --ember-ash-dim: #a3837a;
+  position: relative;
+}
+
+.final-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  opacity: 0.64;
+  filter: saturate(1.02) contrast(1.06);
+  pointer-events: none;
+}
+
+/* burning cove: fire at the waterline, smoke closing in overhead */
+.final-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 28% at 61% 54%, rgba(255, 128, 48, 0.2), transparent 64%),
+    radial-gradient(ellipse 40% 28% at 18% 12%, rgba(90, 130, 138, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(8, 4, 3, 0.76) 0%, rgba(8, 4, 3, 0.5) 44%, rgba(8, 4, 3, 0.92) 100%);
+}
+
+.final-page .challenge-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.final-page .back-link {
+  color: var(--ember-ash-dim);
+}
+
+.final-page .back-link:hover {
+  color: var(--inferno-bright);
+}
+
+.final-page .eyebrow,
+.final-page .file-block > .eyebrow {
+  color: var(--inferno);
+}
+
+.final-page h2 {
+  color: #ffe4c8;
+  text-shadow:
+    0 0 36px rgba(255, 128, 48, 0.26),
+    0 0 70px rgba(255, 90, 20, 0.12),
+    0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.final-page .event-status {
+  color: var(--ember-ash-dim);
+}
+
+.final-page .file-block {
+  border-color: rgba(255, 150, 95, 0.24);
+  background: linear-gradient(180deg, rgba(16, 8, 4, 0.87), rgba(6, 3, 2, 0.93));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* spine: fire at the top, sea smoke at the foot */
+.final-page .file-block::before {
+  background: linear-gradient(180deg, var(--inferno), #23464b);
+}
+
+.final-page .file-block > .eyebrow {
+  border-bottom-color: rgba(255, 150, 95, 0.18);
+}
+
+.final-page .file-block p {
+  color: #d3bcae;
+}
+
+.final-page .file-block li {
+  color: #d3bcae;
+}
+
+.final-page .file-block li::marker {
+  color: var(--inferno);
+}
+
+.final-page .secondary,
+.final-page .evidence-link {
+  border-color: rgba(255, 138, 61, 0.4);
+  color: var(--inferno-bright);
+}
+
+.final-page .secondary:hover {
+  border-color: var(--inferno-bright);
+  background: rgba(255, 138, 61, 0.08);
+  color: #ffe4c8;
+}
+
+.final-page .primary {
+  border-color: var(--inferno);
+  background: var(--inferno);
+  color: #1d0a02;
+  box-shadow: 0 0 24px rgba(255, 138, 61, 0.3);
+}
+
+.final-page .primary:hover {
+  border-color: var(--inferno-bright);
+  background: var(--inferno-bright);
+  color: #1d0a02;
+  box-shadow: 0 0 34px rgba(255, 194, 122, 0.36);
+}
+
+.final-page .primary .prompt {
+  color: rgba(29, 10, 2, 0.62);
+}
+
+.final-page .primary:hover .prompt {
+  color: rgba(29, 10, 2, 0.72);
+}
+
+.final-page .auth-form input {
+  border-color: rgba(255, 150, 95, 0.28);
+  background: rgba(4, 1, 0, 0.44);
+  color: #ffe4c8;
+}
+
+.final-page .auth-form input::placeholder {
+  color: var(--ember-ash-dim);
+  opacity: 0.62;
+}
+
+.final-page .auth-form input:focus {
+  border-color: var(--inferno);
+  background: rgba(255, 138, 61, 0.06);
+  box-shadow: 0 0 0 1px rgba(255, 138, 61, 0.35);
+}
+
+.final-page .form-success,
+.final-page .form-success::before {
+  color: var(--inferno-bright);
+}
+
+.final-page .form-note {
+  color: var(--ember-ash-dim);
+}
+
+.final-page .hint-card {
+  border-color: rgba(255, 150, 95, 0.18);
+  background: rgba(4, 1, 0, 0.32);
+}
+
+.final-page .hint-card.hint-unlocked {
+  border-color: rgba(255, 138, 61, 0.45);
+  background: rgba(255, 138, 61, 0.06);
+}
+
+.final-page .hint-head {
+  color: var(--ember-ash-dim);
+}
+
+.final-page .hint-state.revealed {
+  color: var(--inferno-bright);
+}
+
+.final-page .hint-card p {
+  color: var(--ember-ash);
+}
+
+.final-page .challenge-note {
+  color: var(--ember-ash-dim);
+}
+
+/* ============================================================
+   Themed mastheads — the navigation takes on each scene
+   ============================================================ */
+
+.vault-page {
+  --nav-bg: linear-gradient(180deg, rgba(4, 7, 11, 0.94), rgba(4, 7, 11, 0.78));
+  --nav-line: rgba(255, 157, 66, 0.2);
+  --nav-ink: #ffe6c2;
+  --nav-muted: #8fa8bd;
+  --nav-link: #c8d6e5;
+  --nav-accent: #ff9d42;
+}
+
+.forgotten-page {
+  --nav-bg: linear-gradient(180deg, rgba(5, 7, 11, 0.94), rgba(5, 7, 11, 0.78));
+  --nav-line: rgba(233, 220, 195, 0.18);
+  --nav-ink: #f3e7ce;
+  --nav-muted: #b9a98c;
+  --nav-link: #d3c4a8;
+  --nav-accent: #ffb066;
+}
+
+.gateway-page {
+  --nav-bg: linear-gradient(180deg, rgba(3, 6, 12, 0.94), rgba(3, 6, 12, 0.78));
+  --nav-line: rgba(143, 178, 217, 0.22);
+  --nav-ink: #e2eefc;
+  --nav-muted: #8ba3bd;
+  --nav-link: #b7cde6;
+  --nav-accent: #9dc0e8;
+}
+
+.directory-page {
+  --nav-bg: linear-gradient(180deg, rgba(11, 8, 4, 0.94), rgba(11, 8, 4, 0.78));
+  --nav-line: rgba(232, 184, 106, 0.22);
+  --nav-ink: #f2e2c2;
+  --nav-muted: #bfa98a;
+  --nav-link: #d9c5a2;
+  --nav-accent: #edc27c;
+}
+
+.administrator-page {
+  --nav-bg: linear-gradient(180deg, rgba(4, 7, 14, 0.94), rgba(4, 7, 14, 0.78));
+  --nav-line: rgba(205, 218, 238, 0.2);
+  --nav-ink: #eaf2fd;
+  --nav-muted: #8fa3bd;
+  --nav-link: #c3d2e6;
+  --nav-accent: #f0b76d;
+}
+
+.transmission-page {
+  --nav-bg: linear-gradient(180deg, rgba(4, 6, 13, 0.94), rgba(4, 6, 13, 0.78));
+  --nav-line: rgba(201, 162, 94, 0.22);
+  --nav-ink: #e9f1fc;
+  --nav-muted: #95a6bf;
+  --nav-link: #c8d5e8;
+  --nav-accent: #d8b273;
+}
+
+.records-page {
+  --nav-bg: linear-gradient(180deg, rgba(10, 3, 3, 0.94), rgba(10, 3, 3, 0.78));
+  --nav-line: rgba(255, 106, 85, 0.22);
+  --nav-ink: #f0e2dc;
+  --nav-muted: #bd9a94;
+  --nav-link: #d8beb7;
+  --nav-accent: #ff8170;
+}
+
+.final-page {
+  --nav-bg: linear-gradient(180deg, rgba(8, 4, 2, 0.93), rgba(8, 4, 2, 0.78));
+  --nav-line: rgba(255, 138, 61, 0.22);
+  --nav-ink: #ffe8d0;
+  --nav-muted: #b08f82;
+  --nav-link: #dbc3b3;
+  --nav-accent: #ffa15e;
 }
 
 /* ============================================================

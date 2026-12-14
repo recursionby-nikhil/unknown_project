@@ -8,6 +8,10 @@ import { EVENT_SLUG } from '../lib/event'
 import forgottenBg from '../../forgotten-document.webp'
 import gatewayBg from '../../hidden-gateway.webp'
 import directoryBg from '../../forgotten-directory.webp'
+import administratorBg from '../../the-administrator.webp'
+import transmissionBg from '../../encrypted-transmission.webp'
+import recordsBg from '../../the-missing-records.webp'
+import finalArchiveBg from '../../final-archive.webp'
 
 // Missions that ship their own recovered-art backdrop. The server stays the
 // source of truth for progress; this only selects presentation.
@@ -32,6 +36,34 @@ const MISSION_BACKDROPS = {
     layer: 'directory-bg',
     image: directoryBg,
     title: 'The Forgotten Directory'
+  },
+  'challenge-4': {
+    page: 'administrator-page',
+    panel: 'administrator-panel',
+    layer: 'administrator-bg',
+    image: administratorBg,
+    title: 'The Administrator'
+  },
+  'challenge-5': {
+    page: 'transmission-page',
+    panel: 'transmission-panel',
+    layer: 'transmission-bg',
+    image: transmissionBg,
+    title: 'The Encrypted Transmission'
+  },
+  'challenge-6': {
+    page: 'records-page',
+    panel: 'records-panel',
+    layer: 'records-bg',
+    image: recordsBg,
+    title: 'The Missing Records'
+  },
+  'challenge-7': {
+    page: 'final-page',
+    panel: 'final-panel',
+    layer: 'final-bg',
+    image: finalArchiveBg,
+    title: 'The Final Archive'
   }
 }
 

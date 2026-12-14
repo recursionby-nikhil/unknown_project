@@ -20,10 +20,10 @@ function Sigil() {
         cx="16"
         cy="15.2"
         r="5.1"
-        stroke="var(--blood-bright)"
+        stroke="currentColor"
         strokeWidth="1"
       />
-      <circle cx="16" cy="15.2" r="1.5" fill="var(--blood-bright)" />
+      <circle cx="16" cy="15.2" r="1.5" fill="currentColor" />
       <path d="M5.6 15.2h4.3M22.1 15.2h4.3M16 4.1v4" stroke="currentColor" strokeWidth="1" />
     </svg>
   )
@@ -66,9 +66,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <span className="nav-badge">
+        {/* <span className="nav-badge">
           {user ? 'Field agent' : 'Unverified'}
-        </span>
+        </span> */}
 
         <div className="nav-links">
           {user ? (
