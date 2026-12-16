@@ -12,8 +12,10 @@
 		file_server
 	}
 
+	# No Strict-Transport-Security header: the challenge sandboxes share this
+	# hostname over plain HTTP on their own ports, and HSTS would make browsers
+	# force HTTPS on http://$DOMAIN:8080 etc., breaking them.
 	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
