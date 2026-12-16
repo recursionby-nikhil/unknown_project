@@ -1,5 +1,15 @@
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+}
+
+# Platform SPA + API
 {$DOMAIN} {
 	encode zstd gzip
+	import security_headers
 
 	# Same origin for the SPA and the API: no CORS, cookies just work.
 	handle /api/* {
@@ -11,12 +21,43 @@
 		try_files {path} /index.html
 		file_server
 	}
+}
 
-	# No Strict-Transport-Security header: the challenge sandboxes share this
-	# hostname over plain HTTP on their own ports, and HSTS would make browsers
-	# force HTTPS on http://$DOMAIN:8080 etc., breaking them.
-	header {
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-	}
+# Challenge sandboxes: TLS-terminated on the same hostname, one port each.
+# The sandbox containers are not published directly; they are reachable only
+# through Caddy on the shared sandbox network.
+{$DOMAIN}:8080 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy gateway:8080
+}
+
+{$DOMAIN}:2026 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy gateway:2026
+}
+
+{$DOMAIN}:3000 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy northstar:3000
+}
+
+{$DOMAIN}:4001 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy admin:4001
+}
+
+{$DOMAIN}:4002 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy forensics:4002
+}
+
+{$DOMAIN}:4003 {
+	encode zstd gzip
+	import security_headers
+	reverse_proxy final:4003
 }

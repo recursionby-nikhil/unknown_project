@@ -55,10 +55,19 @@ services:
       DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
     depends_on:
       - api
+    networks:
+      - default
+      - sandbox
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
+      - "8080:8080"
+      - "2026:2026"
+      - "3000:3000"
+      - "4001:4001"
+      - "4002:4002"
+      - "4003:4003"
     volumes:
       - caddy_data:/data
       - caddy_config:/config
@@ -67,3 +76,9 @@ volumes:
   pgdata:
   caddy_data:
   caddy_config:
+
+networks:
+  # Shared with challenges/docker-compose.yml so Caddy can proxy the sandboxes.
+  # Only the web container joins this network; api and db stay on default.
+  sandbox:
+    name: project-unknown-sandbox
