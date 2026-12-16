@@ -12,6 +12,7 @@ import {
   sessionCookieOptions
 } from '../config/session.js'
 import { requireAuth } from '../middleware/auth.middleware.js'
+import { EmailDeliveryError } from '../config/email.js'
 
 import {
   issueVerificationToken,
@@ -45,6 +46,28 @@ function hashToken(token) {
   return createHash('sha256').update(token).digest('hex')
 }
 
+// A delivery failure must not fail an otherwise successful registration: the
+// token is already stored, so the account can recover via resend-verification.
+async function sendVerificationSafely(user) {
+  try {
+    await issueVerificationToken(user.id, user.email)
+    return true
+  } catch (error) {
+    if (error instanceof EmailDeliveryError) {
+      const reason = error.cause
+        ? `${error.message}: ${error.cause.message}`
+        : error.message
+
+      console.error(
+        `[auth] verification email for user ${user.id} was not delivered: ${reason}`
+      )
+      return false
+    }
+
+    throw error
+  }
+}
+
 router.post('/register', authLimiter, async (req, res, next) => {
   try {
     const result = registerSchema.safeParse(req.body)
@@ -76,11 +99,12 @@ router.post('/register', authLimiter, async (req, res, next) => {
       }
     })
 
-    await issueVerificationToken(user.id, user.email)
+    const emailSent = await sendVerificationSafely(user)
 
     return res.status(201).json({
       message: 'Registration successful',
-      user
+      user,
+      emailSent
     })
   } catch (error) {
     if (error.code === 'P2002') {
@@ -218,7 +242,8 @@ router.post('/verify-email', async (req, res, next) => {
 
     if (!verified) {
       return res.status(400).json({
-        error: 'Verification link is invalid, expired or already used'
+        error:
+          'Verification link is invalid, expired or already used. Open the newest verification email, or request a fresh link from the login page.'
       })
     }
 
@@ -256,7 +281,7 @@ router.post('/resend-verification', authLimiter, async (req, res, next) => {
 
     // Same response whether the account exists or not.
     if (user && !user.emailVerifiedAt) {
-      await issueVerificationToken(user.id, user.email)
+      await sendVerificationSafely(user)
     }
 
     return res.status(200).json({

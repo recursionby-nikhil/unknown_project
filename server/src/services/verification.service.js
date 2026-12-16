@@ -18,11 +18,14 @@ export async function issueVerificationToken(userId, email) {
   const expiresAt = new Date(Date.now() + TOKEN_TTL_MS)
 
   await prisma.$transaction(async (tx) => {
+    // Only expired rows are cleared. A resend must never invalidate a link
+    // already sitting in someone's inbox — every emailed link stays usable
+    // until it expires or until the account is verified.
     await tx.verificationToken.deleteMany({
       where: {
         userId,
         purpose: 'EMAIL_VERIFICATION',
-        usedAt: null
+        expiresAt: { lte: new Date() }
       }
     })
 
@@ -36,17 +39,20 @@ export async function issueVerificationToken(userId, email) {
     })
   })
 
-  // const baseUrl = process.env.APP_URL || 'http://localhost:4000'
+  await sendVerificationEmail(email, buildVerificationUrl(token))
+}
 
-  // const verificationUrl =
-  //   `${baseUrl}/api/auth/verify-email?token=${encodeURIComponent(token)}`
+function buildVerificationUrl(token) {
+  const appUrl = process.env.APP_URL
 
-  const frontendUrl = process.env.APP_URL || 'http://localhost:5173'
+  if (!appUrl && process.env.NODE_ENV === 'production') {
+    // A localhost link in a real inbox is worse than a loud failure.
+    throw new Error('APP_URL must be set in production')
+  }
 
-  const verificationUrl =
-  `${frontendUrl}/verify-email?token=${encodeURIComponent(token)}`
+  const frontendUrl = appUrl || 'http://localhost:5173'
 
-  await sendVerificationEmail(email, verificationUrl)
+  return `${frontendUrl}/verify-email?token=${encodeURIComponent(token)}`
 }
 
 export async function verifyEmailToken(token) {
@@ -85,6 +91,16 @@ export async function verifyEmailToken(token) {
     await tx.user.update({
       where: { id: record.userId },
       data: { emailVerifiedAt: now }
+    })
+
+    // Every other outstanding link dies with this one, so an old email cannot
+    // verify the account a second time.
+    await tx.verificationToken.deleteMany({
+      where: {
+        userId: record.userId,
+        purpose: 'EMAIL_VERIFICATION',
+        usedAt: null
+      }
     })
 
     return true

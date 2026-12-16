@@ -10,6 +10,11 @@ import challengeRoutes from './routes/challenge.routes.js'
 
 const app = express()
 
+// Behind Caddy (or any reverse proxy) the real client address arrives in
+// X-Forwarded-For. Without this every request looks like it came from the
+// proxy, which would put all players in one rate-limit bucket.
+app.set('trust proxy', 1)
+
 app.use(helmet())
 app.use(express.json({ limit: '1mb' }))
 app.use(cookieParser())

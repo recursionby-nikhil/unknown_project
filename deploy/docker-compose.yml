@@ -53,7 +53,6 @@ services:
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
-      ACME_EMAIL: ${ACME_EMAIL:-}
     depends_on:
       - api
     ports:
