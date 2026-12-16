@@ -44,13 +44,7 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-copy">
-          <div className="hero-topline">
-            <p className="path">case/2026/project-unknown</p>
-            <p className="stamp">
-              Classified
-              <span>Level 04</span>
-            </p>
-          </div>
+          
 
           <h1>
             Project
@@ -68,22 +62,16 @@ export default function Home() {
             <Link to="/register" className="primary">
               <span className="prompt">&gt;</span> Open access portal
             </Link>
-            <span className="hint-line">Sign-up open / individuals only</span>
+            
           </div>
 
           <dl className="hero-stats">
-            <div>
-              <dt>Clearance</dt>
-              <dd>Level 04</dd>
-            </div>
+           
             <div>
               <dt>Participation</dt>
               <dd>Individual</dd>
             </div>
-            <div>
-              <dt>Uplink</dt>
-              <dd data-state={apiStatus}>{apiStatus}</dd>
-            </div>
+           
           </dl>
         </div>
 
@@ -146,7 +134,7 @@ export default function Home() {
           <span className="footer-mark">Project Unknown</span>© 2026
         </span>
         <p>A field exercise in observation, logic and investigation.</p>
-        <span>Node 3301 / Build 2026.1</span>
+        <span>Treasure Trails@2026</span>
       </footer>
     </main>
   )

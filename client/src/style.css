@@ -65,6 +65,91 @@ body:has(.register-page) {
   background: var(--void);
 }
 
+/* Home + dashboard wear a deeper, quieter green than the terminal default. */
+.home-page,
+.dashboard-page,
+.login-page,
+.register-page {
+  --line: rgba(64, 179, 111, 0.16);
+  --line-strong: rgba(64, 179, 111, 0.32);
+  --bone: #c9e4d2;
+  --ash: #7fae91;
+  --dim: #54806a;
+  --blood: #1c7f48;
+  --blood-bright: #35a468;
+  --oxide: #0a2c1a;
+  --brass: #3aa468;
+  --brass-dim: #2a6f49;
+  --glow: rgba(58, 164, 104, 0.16);
+  --grid: rgba(58, 164, 104, 0.05);
+}
+
+body:has(.dashboard-page) {
+  --grid: rgba(58, 164, 104, 0.05);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(28, 127, 72, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 82% 92%, rgba(58, 164, 104, 0.05) 0%, transparent 70%),
+    var(--void);
+}
+
+/* The few greens those pages hard-code, brought onto the deeper palette. */
+.home-page .title-signal {
+  text-shadow:
+    1.5px 0 rgba(64, 179, 111, 0.45),
+    -1.5px 0 rgba(58, 164, 104, 0.28);
+}
+
+.home-page .stamp {
+  box-shadow: inset 0 0 0 1px rgba(28, 127, 72, 0.3);
+}
+
+/* Cards on home + dashboard: neutral fill, green hairline border, no interior
+   wash or glow until the pointer is over them. */
+.home-page .intercept,
+.dashboard-page .dash-card {
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, rgba(9, 11, 10, 0.82), rgba(2, 3, 3, 0.86));
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.22s ease;
+}
+
+.home-page .intercept-head {
+  background: transparent;
+}
+
+.home-page .intercept .val.redacted {
+  color: #202724;
+  background: #202724;
+}
+
+.dashboard-page .dash-card::before {
+  display: none;
+}
+
+.home-page .intercept:hover,
+.home-page .intercept:focus-within,
+.dashboard-page .dash-card:hover,
+.dashboard-page .dash-card:focus-within {
+  border-color: var(--blood-bright);
+  background: linear-gradient(180deg, rgba(9, 11, 10, 0.82), rgba(2, 3, 3, 0.86));
+  box-shadow:
+    0 0 0 1px rgba(64, 179, 111, 0.22),
+    0 0 26px rgba(58, 164, 104, 0.18);
+}
+
+.dashboard-page .auth-form input:focus,
+.dashboard-page .auth-form select:focus {
+  background: transparent;
+  border-color: var(--brass);
+  box-shadow: 0 0 0 1px rgba(64, 179, 111, 0.32);
+}
+
+.dashboard-page .tag-live {
+  background: transparent;
+}
+
 body:has(.home-page)::before,
 body:has(.login-page)::before,
 body:has(.register-page)::before {
@@ -165,7 +250,7 @@ select {
   padding: 11px 0 10px;
   border-bottom: 1px solid rgba(0, 255, 110, 0.08);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14.85px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--dim);
@@ -208,17 +293,19 @@ select {
   color: var(--nav-ink, var(--bone));
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 17.5px;
+  font-size: 23.62px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.sigil {
-  width: 32px;
-  height: 32px;
+.crest {
+  width: auto;
+  height: 44px;
   flex: none;
-  color: var(--nav-accent, var(--brass));
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 190, 110, 0.16))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
 }
 
 .brand-word .muted {
@@ -231,7 +318,7 @@ select {
   border: 1px solid var(--nav-line, var(--line));
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14.18px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--nav-muted, var(--dim));
@@ -252,7 +339,7 @@ select {
   background: none;
   color: var(--nav-link, var(--ash));
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
@@ -294,7 +381,7 @@ select {
 .path {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14.18px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brass);
@@ -309,7 +396,7 @@ select {
   margin: 0;
   max-width: 56ch;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   line-height: 1.9;
   color: var(--ash);
 }
@@ -317,7 +404,7 @@ select {
 .description {
   margin: 0 0 10px;
   max-width: 66ch;
-  font-size: 13.5px;
+  font-size: 18.23px;
   line-height: 1.85;
   color: var(--ash);
 }
@@ -337,7 +424,7 @@ select {
   background: var(--blood);
   color: var(--bone);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 17.55px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -375,7 +462,7 @@ select {
   background: transparent;
   color: var(--brass);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 16.2px;
   letter-spacing: 0.03em;
   text-decoration: none;
   cursor: pointer;
@@ -398,7 +485,7 @@ select {
   margin: 8px 0;
   padding-left: 15px;
   color: var(--danger-bright);
-  font-size: 13px;
+  font-size: 17.55px;
   line-height: 1.65;
 }
 
@@ -414,7 +501,7 @@ select {
   margin: 8px 0;
   padding-left: 16px;
   color: var(--brass);
-  font-size: 13px;
+  font-size: 17.55px;
   line-height: 1.7;
 }
 
@@ -427,7 +514,7 @@ select {
 
 .form-note {
   color: var(--dim);
-  font-size: 13px;
+  font-size: 17.55px;
   line-height: 1.7;
 }
 
@@ -435,7 +522,7 @@ select {
   margin: auto;
   padding: 90px 0;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 16.2px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brass);
@@ -512,7 +599,7 @@ select {
   transform: rotate(-2.5deg);
   color: var(--blood-bright);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0.18em;
@@ -524,7 +611,7 @@ select {
 .stamp span {
   display: block;
   margin-top: 3px;
-  font-size: 8.5px;
+  font-size: 11.48px;
   letter-spacing: 0.3em;
   color: var(--brass);
 }
@@ -532,7 +619,7 @@ select {
 h1 {
   margin: 30px 0 30px;
   font-family: var(--font-display);
-  font-size: clamp(58px, 9.4vw, 138px);
+  font-size: clamp(64px, 10.4vw, 150px);
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.045em;
@@ -578,7 +665,7 @@ h1 {
 
 .hint-line {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14.18px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
@@ -601,7 +688,7 @@ h1 {
 }
 
 .hero-stats dt {
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
@@ -610,7 +697,7 @@ h1 {
 .hero-stats dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 17.55px;
   color: var(--bone);
 }
 
@@ -652,7 +739,7 @@ h1 {
   padding: 11px 15px;
   border-bottom: 1px solid var(--line);
   background: rgba(0, 255, 110, 0.04);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brass);
@@ -679,7 +766,7 @@ h1 {
   margin: 0;
   padding: 17px 15px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 16.88px;
   line-height: 2.1;
   color: var(--ash);
 }
@@ -731,7 +818,7 @@ h1 {
 .intercept-note {
   margin: 0;
   padding: 0 15px 16px;
-  font-size: 11.5px;
+  font-size: 15.53px;
   line-height: 1.7;
   color: var(--dim);
 }
@@ -743,7 +830,7 @@ h1 {
   gap: 12px;
   padding: 9px 15px;
   border-top: 1px solid var(--line);
-  font-size: 9px;
+  font-size: 12.15px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--dim);
@@ -766,7 +853,7 @@ h1 {
 .manual-head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 38px);
+  font-size: clamp(32.4px, 4.05vw, 51.3px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -789,7 +876,7 @@ h1 {
 .manual-index {
   padding-top: 3px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 16.2px;
   letter-spacing: 0.1em;
   color: var(--brass);
 }
@@ -797,7 +884,7 @@ h1 {
 .manual-list h3 {
   margin: 0 0 5px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 22.95px;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -805,7 +892,7 @@ h1 {
 .manual-list p {
   margin: 0;
   max-width: 62ch;
-  font-size: 13px;
+  font-size: 17.55px;
   line-height: 1.8;
   color: var(--ash);
 }
@@ -818,7 +905,7 @@ h1 {
   padding: 22px 0 32px;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
@@ -884,7 +971,7 @@ h1 {
 .protocol li {
   position: relative;
   padding-left: 22px;
-  font-size: 12.5px;
+  font-size: 16.88px;
   line-height: 1.65;
   color: var(--ash);
 }
@@ -894,14 +981,14 @@ h1 {
   position: absolute;
   left: 0;
   color: var(--brass-dim);
-  font-size: 10.5px;
+  font-size: 14.18px;
 }
 
 .aside-note {
   margin: 26px 0 0;
   padding-top: 15px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
+  font-size: 15.53px;
   line-height: 1.7;
   color: var(--dim);
 }
@@ -936,7 +1023,7 @@ h1 {
   padding: 10px 14px;
   border-bottom: 1px solid var(--line);
   background: rgba(0, 255, 110, 0.04);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
@@ -945,7 +1032,7 @@ h1 {
 .form-panel h2 {
   margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(40.5px, 5.4vw, 62.1px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.025em;
@@ -961,7 +1048,7 @@ h1 {
 .field label {
   margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 15.53px;
   letter-spacing: 0.03em;
   color: var(--ash);
 }
@@ -984,7 +1071,7 @@ h1 {
   background: rgba(0, 0, 0, 0.3);
   color: var(--bone);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 18.9px;
   outline: none;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -1007,7 +1094,7 @@ h1 {
 
 .auth-switch {
   margin: 22px 0 0;
-  font-size: 12.5px;
+  font-size: 16.88px;
   color: var(--ash);
 }
 
@@ -1021,6 +1108,153 @@ h1 {
 .auth-switch a:hover,
 .form-panel a:not(.primary):hover {
   color: var(--bone);
+}
+
+/* ---- Login + register: an open, centred form --------------------
+   No panel, no fills. Hairline underline fields, an outlined button,
+   green kept to focus and hover accents only. */
+
+.auth-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: clamp(28px, 5vh, 56px) 0 clamp(36px, 6vh, 64px);
+}
+
+.auth-head {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.auth-head .path {
+  margin: 0 0 14px;
+  font-size: 15.53px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.auth-head .path::before {
+  content: '';
+}
+
+.auth-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.8vw, 56px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+}
+
+.auth-head .description {
+  margin: 16px auto 0;
+  max-width: 40ch;
+  font-size: 18.23px;
+  line-height: 1.7;
+  color: var(--ash);
+}
+
+.auth-shell .auth-form {
+  gap: 18px;
+  margin-top: 0;
+}
+
+.auth-field {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-shell .auth-form label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15.53px;
+  letter-spacing: 0.03em;
+  color: var(--dim);
+}
+
+.auth-shell .auth-form input {
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 20.25px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-shell .auth-form input:focus {
+  border-bottom-color: var(--blood-bright);
+  background: transparent;
+  box-shadow: 0 1px 0 var(--blood-bright);
+}
+
+.auth-field .form-note {
+  margin: 2px 0 0;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 4px;
+  padding: 15px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: 17.55px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  border-color: var(--blood-bright);
+  color: var(--blood-bright);
+  box-shadow: 0 0 24px rgba(58, 164, 104, 0.16);
+}
+
+.auth-submit:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.auth-shell .auth-switch {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 17.55px;
+  color: var(--dim);
+}
+
+.auth-shell .auth-switch a {
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.auth-shell .auth-switch a:hover {
+  color: var(--blood-bright);
+  text-decoration-color: var(--blood-bright);
+}
+
+.auth-shell .form-success,
+.auth-shell .form-error {
+  margin: 0 0 24px;
 }
 
 .field-grid {
@@ -1053,14 +1287,14 @@ h1 {
 .archive h2 {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 56px);
+  font-size: clamp(43.2px, 6.75vw, 75.6px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .dossier > .lede {
-  font-size: 13px;
+  font-size: 17.55px;
 }
 
 /* ---- Dashboard terminal cards ------------------------------------ */
@@ -1087,7 +1321,7 @@ h1 {
 .dash-head h2 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.4vw, 44px);
+  font-size: clamp(37.8px, 4.59vw, 59.4px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -1096,7 +1330,7 @@ h1 {
 
 .dash-head .lede {
   max-width: 60ch;
-  font-size: 12.5px;
+  font-size: 16.88px;
 }
 
 .dash-chips {
@@ -1123,6 +1357,7 @@ h1 {
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(6, 20, 10, 0.72), rgba(1, 6, 3, 0.72));
   transition:
+    transform 0.22s ease,
     border-color 0.2s ease,
     box-shadow 0.25s ease,
     background 0.25s ease;
@@ -1141,6 +1376,7 @@ h1 {
 
 .dash-card:hover,
 .dash-card:focus-within {
+  transform: translateY(-5px);
   border-color: var(--brass);
   background: linear-gradient(180deg, rgba(7, 24, 12, 0.8), rgba(1, 8, 4, 0.8));
   box-shadow:
@@ -1173,7 +1409,7 @@ h1 {
   padding-bottom: 11px;
   border-bottom: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   letter-spacing: 0.06em;
   color: var(--dim);
 }
@@ -1181,7 +1417,7 @@ h1 {
 .dash-card h3 {
   margin: 0 0 9px;
   font-family: var(--font-display);
-  font-size: clamp(19px, 1.9vw, 24px);
+  font-size: clamp(25.65px, 2.56vw, 32.4px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -1191,7 +1427,7 @@ h1 {
 .dash-card p {
   margin: 0;
   max-width: 58ch;
-  font-size: 13px;
+  font-size: 17.55px;
   line-height: 1.7;
   color: var(--ash);
 }
@@ -1207,7 +1443,7 @@ h1 {
 .dash-data dt {
   margin-bottom: 3px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.1em;
   color: var(--dim);
 }
@@ -1215,7 +1451,7 @@ h1 {
 .dash-data dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 17.55px;
   color: var(--bone);
 }
 
@@ -1230,7 +1466,7 @@ h1 {
 .dash-card .auth-form input,
 .dash-card .auth-form select {
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 17.55px;
 }
 
 .dash-card .primary {
@@ -1259,7 +1495,7 @@ h1 {
 }
 
 .dash-archive p {
-  font-size: 12.5px;
+  font-size: 16.88px;
 }
 
 .dash-locked {
@@ -1267,7 +1503,7 @@ h1 {
   align-items: center;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 15.53px;
   letter-spacing: 0.04em;
   color: var(--dim);
 }
@@ -1290,7 +1526,7 @@ h1 {
   padding: 3px 7px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
-  font-size: 9px;
+  font-size: 12.15px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1323,7 +1559,7 @@ h1 {
   margin-right: 22px;
   padding: 11px 22px 11px 0;
   border-right: 1px solid var(--line);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1338,7 +1574,7 @@ h1 {
   display: block;
   margin-top: 4px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 22.95px;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--bone);
@@ -1390,7 +1626,7 @@ a.mission-card:hover::before {
 
 .mission-index {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 16.2px;
   letter-spacing: 0.06em;
   color: var(--dim);
 }
@@ -1402,7 +1638,7 @@ a.mission-card:hover::before {
 .mission-body h3 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 22.95px;
   font-weight: 500;
   letter-spacing: 0.005em;
   color: var(--bone);
@@ -1413,7 +1649,7 @@ a.mission-card:hover::before {
   flex-wrap: wrap;
   gap: 9px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1430,7 +1666,7 @@ a.mission-card:hover::before {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1476,7 +1712,7 @@ a.mission-card:hover .mission-arrow {
   align-items: center;
   gap: 8px;
   margin-top: 26px;
-  font-size: 11.5px;
+  font-size: 15.53px;
   color: var(--dim);
 }
 
@@ -1549,7 +1785,7 @@ a.mission-card:hover .mission-arrow {
 
 .vault-head .lede {
   max-width: 58ch;
-  font-size: 13px;
+  font-size: 17.55px;
 }
 
 .vault-stats {
@@ -1568,7 +1804,7 @@ a.mission-card:hover .mission-arrow {
 
 .vault-stats dt {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 12.83px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--moon-dim);
@@ -1577,7 +1813,7 @@ a.mission-card:hover .mission-arrow {
 .vault-stats dd {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 29.7px;
   font-weight: 600;
   line-height: 1;
   color: var(--ember-bright);
@@ -1585,7 +1821,7 @@ a.mission-card:hover .mission-arrow {
 }
 
 .vault-stats dd.vault-stats-word {
-  font-size: 15px;
+  font-size: 20.25px;
   color: var(--moon);
   text-shadow: none;
 }
@@ -1695,7 +1931,7 @@ a.mission-card:hover .mission-arrow {
   justify-content: space-between;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12.15px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--moon-dim);
@@ -1838,7 +2074,7 @@ a.mission-card:hover .mission-arrow {
 .chest-prompt {
   margin-top: 2px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 14.18px;
   letter-spacing: 0.05em;
   text-align: center;
   color: var(--moon-dim);
@@ -1870,7 +2106,7 @@ a.mission-card:hover .mission-arrow {
 .chest-panel h3 {
   margin: 0 0 9px;
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 25.65px;
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -1895,7 +2131,7 @@ a.mission-card:hover .mission-arrow {
   gap: 7px;
   margin: 13px 0 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 15.53px;
   color: var(--moon-dim);
 }
 
@@ -1974,7 +2210,7 @@ a.mission-card:hover .mission-arrow {
   gap: 7px;
   margin-bottom: clamp(12px, 1.8vh, 20px);
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 18.23px;
   letter-spacing: 0.01em;
   color: var(--scene-dim);
   text-decoration: none;
@@ -1992,7 +2228,7 @@ a.mission-card:hover .mission-arrow {
 .mission-meta {
   margin: 0 0 10px;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   line-height: 1.55;
   letter-spacing: 0.01em;
   color: var(--scene-dim);
@@ -2002,7 +2238,7 @@ a.mission-card:hover .mission-arrow {
   margin: 0;
   max-width: 24ch;
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.9vw, 60px);
+  font-size: clamp(48.6px, 6.62vw, 81px);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -2013,7 +2249,7 @@ a.mission-card:hover .mission-arrow {
 .mission-status {
   margin: 10px 0 0;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   line-height: 1.5;
   color: var(--scene-dim);
 }
@@ -2063,7 +2299,7 @@ a.mission-card:hover .mission-arrow {
 .mission-section h3 {
   margin: 0 0 12px;
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 18.23px;
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.02em;
@@ -2076,7 +2312,7 @@ a.mission-card:hover .mission-arrow {
 
 .mission-body p {
   margin: 0 0 12px;
-  font-size: 18.5px;
+  font-size: 24.98px;
   line-height: 1.6;
   color: var(--scene-ink);
   text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
@@ -2114,7 +2350,7 @@ a.mission-card:hover .mission-arrow {
   padding-bottom: 4px;
   border-bottom: 1px solid var(--scene-rule);
   font-family: var(--font-mono);
-  font-size: 15.5px;
+  font-size: 20.93px;
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
@@ -2139,7 +2375,7 @@ a.mission-card:hover .mission-arrow {
 
 .mission-field label {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 18.9px;
   color: var(--scene-dim);
 }
 
@@ -2152,7 +2388,7 @@ a.mission-card:hover .mission-arrow {
   background: transparent;
   color: var(--scene-ink);
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 24.3px;
   outline: none;
   transition: border-color 0.15s ease;
 }
@@ -2176,7 +2412,7 @@ a.mission-card:hover .mission-arrow {
   background: var(--scene-accent);
   color: #0a0a0a;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 20.25px;
   letter-spacing: 0.01em;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -2195,7 +2431,7 @@ a.mission-card:hover .mission-arrow {
 .mission-result {
   margin: 14px 0 0;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 20.25px;
   line-height: 1.65;
   color: var(--scene-ink);
 }
@@ -2216,7 +2452,7 @@ a.mission-card:hover .mission-arrow {
   display: inline-block;
   margin-top: 22px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 18.9px;
   color: var(--scene-accent);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -2247,7 +2483,7 @@ a.mission-card:hover .mission-arrow {
 .hint-index {
   padding-top: 2px;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 18.9px;
   font-weight: 500;
   color: var(--scene-dim);
 }
@@ -2258,7 +2494,7 @@ a.mission-card:hover .mission-arrow {
 
 .hint-body p {
   margin: 0;
-  font-size: 17px;
+  font-size: 22.95px;
   line-height: 1.6;
 }
 
@@ -2266,7 +2502,7 @@ a.mission-card:hover .mission-arrow {
   justify-self: end;
   padding-top: 2px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 16.88px;
   color: var(--scene-dim);
 }
 
@@ -2280,7 +2516,7 @@ a.mission-card:hover .mission-arrow {
   background: none;
   color: var(--scene-accent);
   font-family: var(--font-mono);
-  font-size: 15.5px;
+  font-size: 20.93px;
   text-align: left;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -2303,14 +2539,14 @@ a.mission-card:hover .mission-arrow {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   color: var(--scene-dim);
 }
 
 .mission-note {
   margin: 0 0 4px;
   font-family: var(--font-mono);
-  font-size: 14.5px;
+  font-size: 19.58px;
   line-height: 1.62;
   color: var(--scene-dim);
 }
@@ -2320,7 +2556,7 @@ a.mission-card:hover .mission-arrow {
   padding-top: 13px;
   border-top: 1px solid var(--scene-rule);
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 18.23px;
   line-height: 1.6;
   color: var(--scene-dim);
 }
@@ -2444,12 +2680,12 @@ a.mission-card:hover .mission-arrow {
   }
 
   .mission-file h2 {
-    font-size: clamp(34px, 4.3vw, 48px);
+    font-size: clamp(45.9px, 5.8vw, 64.8px);
   }
 
   .mission-body p {
     margin-bottom: 10px;
-    font-size: 17.5px;
+    font-size: 23.62px;
     line-height: 1.54;
   }
 
@@ -2644,7 +2880,7 @@ a.mission-card:hover .mission-arrow {
   }
 
   .system-rail {
-    font-size: 10px;
+    font-size: 13.5px;
     letter-spacing: 0.09em;
   }
 
@@ -2666,7 +2902,7 @@ a.mission-card:hover .mission-arrow {
 
   .nav-links a,
   .nav-links button {
-    font-size: 13.5px;
+    font-size: 18.23px;
   }
 
   h1 {
@@ -2730,13 +2966,13 @@ a.mission-card:hover .mission-arrow {
   }
 
   .intercept-log {
-    font-size: 11.5px;
+    font-size: 15.53px;
   }
 }
 
 @media (max-width: 420px) {
   h1 {
-    font-size: clamp(46px, 14.8vw, 58px);
+    font-size: clamp(52px, 17.5vw, 72px);
   }
 
   .hero-topline {
@@ -2763,6 +2999,11 @@ a.mission-card:hover .mission-arrow {
 
   .intercept-log li {
     opacity: 1;
+    transform: none;
+  }
+
+  .dash-card:hover,
+  .dash-card:focus-within {
     transform: none;
   }
 }

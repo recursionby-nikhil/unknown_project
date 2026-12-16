@@ -84,7 +84,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <main className="page">
+      <main className="page dashboard-page">
         <Navbar />
         <p className="page-message">Loading dashboard…</p>
       </main>
@@ -94,7 +94,7 @@ export default function Dashboard() {
   const registered = Boolean(registration)
 
   return (
-    <main className="page">
+    <main className="page dashboard-page">
       <Navbar />
 
       <section className="dossier">

@@ -2,32 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { challengesPath } from '../lib/event'
-
-function Sigil() {
-  return (
-    <svg
-      className="sigil"
-      viewBox="0 0 32 32"
-      aria-hidden="true"
-      fill="none"
-    >
-      <path
-        d="M16 2.6 27.8 7.4v8.2c0 7.1-5.1 11.9-11.8 13.8C9.3 27.5 4.2 22.7 4.2 15.6V7.4Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-      />
-      <circle
-        cx="16"
-        cy="15.2"
-        r="5.1"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-      <circle cx="16" cy="15.2" r="1.5" fill="currentColor" />
-      <path d="M5.6 15.2h4.3M22.1 15.2h4.3M16 4.1v4" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  )
-}
+import crest from '../../unknown-crest.webp'
 
 function utcClock() {
   return new Date().toISOString().slice(11, 16)
@@ -60,7 +35,7 @@ export default function Navbar() {
 
       <nav className="nav" aria-label="Primary">
         <Link to="/" className="brand">
-          <Sigil />
+          <img className="crest" src={crest} alt="" aria-hidden="true" />
           <span className="brand-word">
             Unknown<span className="muted">.project</span>
           </span>
