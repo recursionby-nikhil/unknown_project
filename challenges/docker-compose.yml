@@ -102,6 +102,9 @@ services:
     networks:
       - sandbox
 
+# The sandboxes stay on their own network (separate from the platform stack,
+# no database, no platform secrets). It cannot be marked `internal: true`:
+# Docker does not publish ports for containers attached only to internal
+# networks, which would make the public sandbox ports unreachable.
 networks:
-  sandbox:
-    internal: true
+  sandbox: {}
