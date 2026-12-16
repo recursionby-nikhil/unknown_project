@@ -1,0 +1,9 @@
+**/node_modules
+.git
+**/.env
+client/dist
+challenges
+docs
+*.log
+.DS_Store
+deploy/backups
