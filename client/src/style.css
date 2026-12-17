@@ -197,8 +197,9 @@ body::after {
 }
 
 ::selection {
-  background: var(--blood);
-  color: #00170a;
+  background: rgba(70, 255, 160, 0.26);
+  background: color-mix(in srgb, var(--selection-accent, var(--brass)) 30%, transparent);
+  color: var(--selection-ink, var(--bone));
 }
 
 a {
@@ -2218,6 +2219,13 @@ a.mission-card:hover .mission-arrow {
   background:
     radial-gradient(ellipse 55% 42% at 50% 22%, var(--scene-glow, transparent), transparent 70%),
     linear-gradient(180deg, rgba(2, 3, 5, 0.82) 0%, rgba(2, 3, 5, 0.68) 45%, rgba(2, 3, 5, 0.92) 100%);
+}
+
+/* Selected text takes the scene's accent instead of the default green. */
+.mission-page,
+.vault-page {
+  --selection-accent: var(--scene-accent, var(--nav-accent));
+  --selection-ink: var(--scene-ink, var(--nav-ink));
 }
 
 .mission-page {
