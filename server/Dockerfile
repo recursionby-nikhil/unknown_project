@@ -16,6 +16,11 @@ RUN npm ci -w server --no-audit --no-fund
 
 COPY server ./server
 
+# Challenge attachments are read at runtime from <repo root>/challenges/assets
+# (see server/src/routes/challenge.routes.js). Without this the deployed API
+# lists no files and the download links never appear.
+COPY challenges/assets ./challenges/assets
+
 WORKDIR /app/server
 
 # Regenerate the Prisma client for this platform. The placeholder URL only

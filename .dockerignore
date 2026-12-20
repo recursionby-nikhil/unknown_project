@@ -2,7 +2,11 @@
 .git
 **/.env
 client/dist
-challenges
+# The API serves challenge attachments from challenges/assets, so that subtree
+# must reach the build context. The sandbox services build from their own
+# contexts and are still excluded.
+challenges/*
+!challenges/assets
 docs
 *.log
 .DS_Store
