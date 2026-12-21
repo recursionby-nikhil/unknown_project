@@ -3,7 +3,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import argon2 from 'argon2'
 import { randomBytes, createHash } from 'node:crypto'
-import rateLimit from 'express-rate-limit'
+import { rateLimit, ipKeyGenerator } from 'express-rate-limit'
 
 import { prisma } from '../config/database.js'
 import {
@@ -21,13 +21,61 @@ import {
 
 const router = Router()
 
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
+const AUTH_WINDOW_MS = 15 * 60 * 1000
+
+function normalizedEmailFromRequest(req) {
+  const raw = req.body?.email
+  return typeof raw === 'string' ? raw.trim().toLowerCase().slice(0, 254) : ''
+}
+
+// Campus players often share one public IP through NAT. Keying failed logins
+// by IP + account keeps one player's typos from locking out everyone else,
+// while still blunting brute force against a single account.
+const failedLoginLimiter = rateLimit({
+  windowMs: AUTH_WINDOW_MS,
   limit: 10,
+  skipSuccessfulRequests: true,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  keyGenerator: req =>
+    `${ipKeyGenerator(req.ip)}:${normalizedEmailFromRequest(req)}`,
+  message: {
+    error: 'Too many failed login attempts for this account. Please try again later.'
+  }
+})
+
+// A per-IP ceiling still stops password spraying across many accounts from
+// one host, without punishing normal logins from a shared campus IP.
+const loginIpLimiter = rateLimit({
+  windowMs: AUTH_WINDOW_MS,
+  limit: 100,
+  skipSuccessfulRequests: true,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: {
-    error: 'Too many attempts. Please try again later.'
+    error: 'Too many login attempts from this network. Please try again later.'
+  }
+})
+
+const registerLimiter = rateLimit({
+  windowMs: AUTH_WINDOW_MS,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error: 'Too many registration attempts. Please try again later.'
+  }
+})
+
+const resendVerificationLimiter = rateLimit({
+  windowMs: AUTH_WINDOW_MS,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  keyGenerator: req =>
+    `${ipKeyGenerator(req.ip)}:${normalizedEmailFromRequest(req)}`,
+  message: {
+    error: 'Too many verification email requests. Please try again later.'
   }
 })
 
@@ -68,7 +116,7 @@ async function sendVerificationSafely(user) {
   }
 }
 
-router.post('/register', authLimiter, async (req, res, next) => {
+router.post('/register', registerLimiter, async (req, res, next) => {
   try {
     const result = registerSchema.safeParse(req.body)
 
@@ -117,7 +165,7 @@ router.post('/register', authLimiter, async (req, res, next) => {
   }
 })
 
-router.post('/login', authLimiter, async (req, res, next) => {
+router.post('/login', loginIpLimiter, failedLoginLimiter, async (req, res, next) => {
   try {
     const result = loginSchema.safeParse(req.body)
 
@@ -256,7 +304,7 @@ router.post('/verify-email', async (req, res, next) => {
 })
 
 // Resend verification email
-router.post('/resend-verification', authLimiter, async (req, res, next) => {
+router.post('/resend-verification', resendVerificationLimiter, async (req, res, next) => {
   try {
     const result = z.object({
       email: z.string().trim().email().max(254)
