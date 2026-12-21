@@ -39,7 +39,30 @@ export async function issueVerificationToken(userId, email) {
     })
   })
 
-  await sendVerificationEmail(email, buildVerificationUrl(token))
+  try {
+    await sendVerificationEmail(email, buildVerificationUrl(token))
+  } catch (error) {
+    // Never keep an undelivered token: it wastes a cooldown slot and can never
+    // reach the user. Resending will issue a fresh one.
+    await prisma.verificationToken.deleteMany({ where: { tokenHash } })
+    throw error
+  }
+}
+
+// Used to coalesce impatient resend clicks / a resend right after registering,
+// so one account cannot burn the email provider's quota with duplicate mail.
+export async function hasFreshVerificationToken(userId, maxAgeMs = 60_000) {
+  const count = await prisma.verificationToken.count({
+    where: {
+      userId,
+      purpose: 'EMAIL_VERIFICATION',
+      usedAt: null,
+      expiresAt: { gt: new Date() },
+      createdAt: { gt: new Date(Date.now() - maxAgeMs) }
+    }
+  })
+
+  return count > 0
 }
 
 function buildVerificationUrl(token) {

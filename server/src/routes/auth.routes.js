@@ -15,6 +15,7 @@ import { requireAuth } from '../middleware/auth.middleware.js'
 import { EmailDeliveryError } from '../config/email.js'
 
 import {
+  hasFreshVerificationToken,
   issueVerificationToken,
   verifyEmailToken
 } from '../services/verification.service.js'
@@ -69,7 +70,7 @@ const registerLimiter = rateLimit({
 
 const resendVerificationLimiter = rateLimit({
   windowMs: AUTH_WINDOW_MS,
-  limit: 5,
+  limit: 10,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   keyGenerator: req =>
@@ -329,7 +330,11 @@ router.post('/resend-verification', resendVerificationLimiter, async (req, res, 
 
     // Same response whether the account exists or not.
     if (user && !user.emailVerifiedAt) {
-      await sendVerificationSafely(user)
+      const alreadySent = await hasFreshVerificationToken(user.id)
+
+      if (!alreadySent) {
+        await sendVerificationSafely(user)
+      }
     }
 
     return res.status(200).json({
