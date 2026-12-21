@@ -38,11 +38,6 @@ export type EventRegistration = Prisma.EventRegistrationModel
  */
 export type Session = Prisma.SessionModel
 /**
- * Model VerificationToken
- * 
- */
-export type VerificationToken = Prisma.VerificationTokenModel
-/**
  * Model Challenge
  * 
  */

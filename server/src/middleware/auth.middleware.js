@@ -31,8 +31,7 @@ export async function requireAuth(req, res, next) {
           select: {
             id: true,
             fullName: true,
-            email: true,
-            emailVerifiedAt: true
+            email: true
           }
         }
       }

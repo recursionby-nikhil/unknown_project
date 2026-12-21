@@ -120,8 +120,6 @@ Notes:
 - `FLAG_HMAC_SECRET` must be at least 32 characters. Once you have seeded
   missions, **do not change it** — every stored flag hash depends on it.
 - `SESSION_SECRET` is reserved for future use.
-- SMTP is optional. If it is not configured, email verification links are
-  printed to the terminal running the API.
 
 ### 4. Apply migrations and generate the Prisma client
 
@@ -202,10 +200,8 @@ The platform separates **account registration** from **event registration**.
 
 1. Open <http://localhost:5173> and create an account.
    Passwords must be at least 12 characters.
-2. Check the terminal running the API. With SMTP unset, it prints:
-   `--- EMAIL VERIFICATION ---` followed by a verification URL.
-3. Open that URL to verify the account, then log in.
-4. On the dashboard, register for the event with a roll number and study year.
+2. Log in immediately — there is no email verification step.
+3. On the dashboard, register for the event with a roll number and study year.
    Event registration only works while the event is `UPCOMING`.
 5. Make the event live and publish the missions:
 
@@ -369,7 +365,6 @@ All routes are under `/api`.
 | `POST` | `/auth/login` | Start a session |
 | `POST` | `/auth/logout` | End the current session |
 | `GET` | `/auth/me` | Current user |
-| `POST` | `/auth/verify-email` | Verify an email token |
 | `GET` | `/events/:slug` | Public event details |
 | `POST` | `/events/:slug/register` | Register for the event |
 | `GET` | `/events/:slug/registration` | Current event registration |

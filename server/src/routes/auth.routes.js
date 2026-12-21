@@ -12,13 +12,6 @@ import {
   sessionCookieOptions
 } from '../config/session.js'
 import { requireAuth } from '../middleware/auth.middleware.js'
-import { EmailDeliveryError } from '../config/email.js'
-
-import {
-  hasFreshVerificationToken,
-  issueVerificationToken,
-  verifyEmailToken
-} from '../services/verification.service.js'
 
 const router = Router()
 
@@ -68,18 +61,6 @@ const registerLimiter = rateLimit({
   }
 })
 
-const resendVerificationLimiter = rateLimit({
-  windowMs: AUTH_WINDOW_MS,
-  limit: 10,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  keyGenerator: req =>
-    `${ipKeyGenerator(req.ip)}:${normalizedEmailFromRequest(req)}`,
-  message: {
-    error: 'Too many verification email requests. Please try again later.'
-  }
-})
-
 const registerSchema = z.object({
   fullName: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
@@ -93,28 +74,6 @@ const loginSchema = z.object({
 
 function hashToken(token) {
   return createHash('sha256').update(token).digest('hex')
-}
-
-// A delivery failure must not fail an otherwise successful registration: the
-// token is already stored, so the account can recover via resend-verification.
-async function sendVerificationSafely(user) {
-  try {
-    await issueVerificationToken(user.id, user.email)
-    return true
-  } catch (error) {
-    if (error instanceof EmailDeliveryError) {
-      const reason = error.cause
-        ? `${error.message}: ${error.cause.message}`
-        : error.message
-
-      console.error(
-        `[auth] verification email for user ${user.id} was not delivered: ${reason}`
-      )
-      return false
-    }
-
-    throw error
-  }
 }
 
 router.post('/register', registerLimiter, async (req, res, next) => {
@@ -148,12 +107,9 @@ router.post('/register', registerLimiter, async (req, res, next) => {
       }
     })
 
-    const emailSent = await sendVerificationSafely(user)
-
     return res.status(201).json({
       message: 'Registration successful',
-      user,
-      emailSent
+      user
     })
   } catch (error) {
     if (error.code === 'P2002') {
@@ -201,12 +157,6 @@ router.post('/login', loginIpLimiter, failedLoginLimiter, async (req, res, next)
       })
     }
 
-    if (!user.emailVerifiedAt) {
-      return res.status(403).json({
-        error: 'Please verify your email before logging in'
-      })
-    }
-
     const token = randomBytes(32).toString('base64url')
     const tokenHash = hashToken(token)
 
@@ -230,8 +180,7 @@ router.post('/login', loginIpLimiter, failedLoginLimiter, async (req, res, next)
       user: {
         id: user.id,
         fullName: user.fullName,
-        email: user.email,
-        emailVerified: Boolean(user.emailVerifiedAt)
+        email: user.email
       }
     })
   } catch (error) {
@@ -270,79 +219,9 @@ router.get('/me', requireAuth, (req, res) => {
     user: {
       id: req.user.id,
       fullName: req.user.fullName,
-      email: req.user.email,
-      emailVerified: Boolean(req.user.emailVerifiedAt)
+      email: req.user.email
     }
   })
-})
-
-// Verify email using a one-time token
-router.post('/verify-email', async (req, res, next) => {
-  try {
-    const token = z.string().min(20).max(200).safeParse(req.body?.token)
-
-    if (!token.success) {
-      return res.status(400).json({
-        error: 'Invalid verification token'
-      })
-    }
-
-    const verified = await verifyEmailToken(token.data)
-
-    if (!verified) {
-      return res.status(400).json({
-        error:
-          'Verification link is invalid, expired or already used. Open the newest verification email, or request a fresh link from the login page.'
-      })
-    }
-
-    return res.status(200).json({
-      message: 'Email verified successfully. You can now log in.'
-    })
-  } catch (error) {
-    next(error)
-  }
-})
-
-// Resend verification email
-router.post('/resend-verification', resendVerificationLimiter, async (req, res, next) => {
-  try {
-    const result = z.object({
-      email: z.string().trim().email().max(254)
-    }).safeParse(req.body)
-
-    if (!result.success) {
-      return res.status(400).json({
-        error: 'A valid email address is required'
-      })
-    }
-
-    const email = result.data.email.toLowerCase()
-
-    const user = await prisma.user.findUnique({
-      where: { email },
-      select: {
-        id: true,
-        email: true,
-        emailVerifiedAt: true
-      }
-    })
-
-    // Same response whether the account exists or not.
-    if (user && !user.emailVerifiedAt) {
-      const alreadySent = await hasFreshVerificationToken(user.id)
-
-      if (!alreadySent) {
-        await sendVerificationSafely(user)
-      }
-    }
-
-    return res.status(200).json({
-      message: 'If the account exists and needs verification, a verification link will be sent.'
-    })
-  } catch (error) {
-    next(error)
-  }
 })
 
 export default router

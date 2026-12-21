@@ -40,14 +40,6 @@ export const RegistrationStatus = {
 export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof RegistrationStatus]
 
 
-export const TokenPurpose = {
-  EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
-  PASSWORD_RESET: 'PASSWORD_RESET'
-} as const
-
-export type TokenPurpose = (typeof TokenPurpose)[keyof typeof TokenPurpose]
-
-
 export const ChallengeStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED',

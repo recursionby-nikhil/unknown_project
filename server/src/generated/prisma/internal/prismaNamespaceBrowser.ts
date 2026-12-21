@@ -55,7 +55,6 @@ export const ModelName = {
   Event: 'Event',
   EventRegistration: 'EventRegistration',
   Session: 'Session',
-  VerificationToken: 'VerificationToken',
   Challenge: 'Challenge',
   ChallengeSolve: 'ChallengeSolve',
   ChallengeSubmission: 'ChallengeSubmission',
@@ -85,7 +84,6 @@ export const UserScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   fullName: 'fullName',
-  emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -135,19 +133,6 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
-
-
-export const VerificationTokenScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  tokenHash: 'tokenHash',
-  purpose: 'purpose',
-  expiresAt: 'expiresAt',
-  usedAt: 'usedAt',
-  createdAt: 'createdAt'
-} as const
-
-export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
 export const ChallengeScalarFieldEnum = {

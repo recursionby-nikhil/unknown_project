@@ -464,6 +464,10 @@ export type EnumEventStatusFieldUpdateOperationsInput = {
   set?: $Enums.EventStatus
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type EventCreateNestedOneWithoutRegistrationsInput = {
   create?: Prisma.XOR<Prisma.EventCreateWithoutRegistrationsInput, Prisma.EventUncheckedCreateWithoutRegistrationsInput>
   connectOrCreate?: Prisma.EventCreateOrConnectWithoutRegistrationsInput

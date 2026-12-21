@@ -36,8 +36,7 @@ async function makeUser(label) {
     data: {
       email: `smoke-${tag}-${label}@example.test`,
       fullName: `Smoke ${label}`,
-      passwordHash: await argon2.hash('SmokeTestPass123!', { type: argon2.argon2id }),
-      emailVerifiedAt: new Date()
+      passwordHash: await argon2.hash('SmokeTestPass123!', { type: argon2.argon2id })
     },
     select: { id: true, email: true }
   })

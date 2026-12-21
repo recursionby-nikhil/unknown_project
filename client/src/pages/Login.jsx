@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../context/AuthContext'
-import api from '../lib/api'
 
 export default function Login() {
   const { login } = useAuth()
@@ -13,34 +12,6 @@ export default function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const [resending, setResending] = useState(false)
-  const [resendMessage, setResendMessage] = useState('')
-  const [resendError, setResendError] = useState('')
-
-  async function handleResend() {
-    setResendMessage('')
-    setResendError('')
-
-    if (!email.trim()) {
-      setResendError('Enter your email address above first.')
-      return
-    }
-
-    setResending(true)
-
-    try {
-      const { data } = await api.post('/auth/resend-verification', {
-        email: email.trim()
-      })
-      setResendMessage(data.message || 'Verification email requested.')
-    } catch (err) {
-      setResendError(
-        err.response?.data?.error || 'Could not request a verification email.'
-      )
-    } finally {
-      setResending(false)
-    }
-  }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -102,18 +73,6 @@ export default function Login() {
             {loading ? 'Authenticating…' : 'Sign in'}
           </button>
         </form>
-
-        <div className="auth-resend">
-          <button
-            type="button"
-            onClick={handleResend}
-            disabled={resending}
-          >
-            {resending ? 'Sending…' : 'Resend verification email'}
-          </button>
-          {resendMessage && <p className="form-success">{resendMessage}</p>}
-          {resendError && <p className="form-error">{resendError}</p>}
-        </div>
 
         <p className="auth-switch">
           New here? <Link to="/register">Create an account</Link>

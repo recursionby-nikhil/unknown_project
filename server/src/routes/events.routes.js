@@ -75,12 +75,6 @@ router.post('/:slug/register', requireAuth, async (req, res, next) => {
       })
     }
 
-    if (!req.user.emailVerifiedAt) {
-      return res.status(403).json({
-        error: 'Verify your email before registering'
-      })
-    }
-
     const event = await findOpenEvent(req.params.slug)
 
     if (!event) {

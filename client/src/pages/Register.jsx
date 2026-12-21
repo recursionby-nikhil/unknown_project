@@ -25,14 +25,11 @@ export default function Register() {
     setLoading(true)
 
     try {
-      const response = await register(form.fullName, form.email, form.password)
-      const emailSent = response?.data?.emailSent !== false
+      await register(form.fullName, form.email, form.password)
 
       navigate('/login', {
         state: {
-          message: emailSent
-            ? 'Account created. Check your email for the verification link.'
-            : 'Account created, but the verification email could not be sent. Use "Resend verification email" below in a moment.'
+          message: 'Account created. You can sign in now.'
         }
       })
     } catch (err) {

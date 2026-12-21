@@ -1258,39 +1258,6 @@ h1 {
   margin: 0 0 24px;
 }
 
-.auth-resend {
-  margin-top: 18px;
-  text-align: center;
-}
-
-.auth-resend button {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--dim);
-  font: inherit;
-  font-size: 15px;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
-
-.auth-resend button:hover:not(:disabled) {
-  color: var(--bone);
-}
-
-.auth-resend button:disabled {
-  opacity: 0.55;
-  cursor: progress;
-}
-
-.auth-resend .form-success,
-.auth-resend .form-error {
-  margin: 14px 0 0;
-}
-
 .field-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
